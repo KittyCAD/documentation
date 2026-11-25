@@ -6,7 +6,7 @@ sidebarPosition: 10
 
 The Top Bar is the always-visible bar at the top of Zoo Design Studio while you are working in a
 project. It gives you quick access to project navigation, undo and redo controls, the Command Bar,
-publishing, and account actions.
+publishing, sharing, and account actions.
 
 ## Left to Right Layout
 
@@ -67,9 +67,21 @@ and review workflow.
 
 ### Project Share Links
 
-Zoo Design Studio does not currently create direct project share links. To share a project publicly,
-publish it to Aquarium and use its public Aquarium URL after approval. Aquarium publishing is
-public and does not replace private or organization-restricted sharing.
+The `Share` button appears when you are signed in with an active Zoo organization. Open a cloud
+project, select `Share` in the Top Bar, then select `Copy link`. The dialog shows the library and
+**Current permissions**. Copying the link leaves the project's permissions unchanged.
+
+- For an organization cloud project, recipients sign in with a Zoo account that belongs to the owning
+  organization. The project creator can edit it, and other members can view it.
+- For a personal cloud project, the link opens for the project owner.
+- For a local project, the dialog shows guidance for sharing through an organization library.
+
+To share a local or personal cloud project with your organization, [duplicate the project](/docs/zoo-design-studio/features/data-management/project-libraries#duplicate-projects)
+into an organization library. Open the new copy and share its link. The original stays in its
+current library.
+
+Publishing to [Aquarium](/docs/zoo-design-studio/features/data-management/aquarium) provides a
+separate public URL for the approved project snapshot.
 
 ### User Menu
 
@@ -99,7 +111,8 @@ The Top Bar typically appears in this order:
 2. Undo, redo, and reload
 3. Command Bar
 4. Publish
-5. User menu
+5. Share (for organization members)
+6. User menu
 
 ## Platform and Layout Notes
 
