@@ -21,25 +21,25 @@ Watch the corner where the two lines meet. In an early version of Zoo Design Stu
   unframed
 />
 
-You can drag that corner on the canvas or edit its coordinates in KCL, Zoo’s modeling language. Either way, you’re editing the same model. For this sketch, KCL gives the solver starting positions and tells it to keep the two endpoints together. They could meet anywhere and satisfy that rule. We needed them to meet right under the cursor.
+You can drag that corner on the canvas or edit its coordinates in KCL, Zoo’s modeling language. Either way, you’re editing the same model. For this sketch, KCL gives the solver starting positions and tells it to keep the two endpoints together "coincident". They could meet anywhere and satisfy that rule, however it's important for UX that they meet right under the cursor ofcourse.
 
-The sketch is part of the same KCL program as the rest of the model. Every time KCL runs the sketch, it calls the solver. A lot of the challenge comes down to warm solves. Where we tell the solver to start affects whether the corner follows the cursor during the drag and whether the sketch keeps its shape the next time the program runs.
+The sketch is part of the same KCL program as the rest of the model. Every time KCL runs the sketch, it calls the solver. A lot of the challenge comes down to warm solves. Here warm solves means nudging our solver towards a particular solution, that is the same solution the user last saw, or the solution that puts their selected point under their cursor.
 
 In KCL you will find syntax like this
 ```kcl
 line1 = line(start = [var 0mm, var 0mm], end = [var 5mm, var 0mm])
 ```
 
-The `var` keyword is used to declare a value as a start, and that the solver is free to change its position, whereas constraints for the solver take the form
+The `var` keyword is used to declare a "start-value" or initial-guess, and that the solver is free to change its position, whereas constraints for the solver take the form
 ```kcl
 coincident([line1.start, arc1.end])
 // OR
 distance([line1.start, line1.end]) == 5
 ```
 
-The starting values affect the final sketch indirectly. A coordinate declared with `var` gives the solver a starting guess, and the constraints determine where it can end up. When you drag a point in a sketch that still has room to move, your intent is to move it to one of the many solutions that satisfy the existing constraints. One that happens to have the point stay under your cursor.
+The start-values affect the final sketch indirectly. A coordinate declared with `var` gives the solver a starting guess, and the constraints determine where it can end up. When you drag a point in a sketch that still has room to move, your intent is to get a solution to all the existing constraints, but still have it respect where you're dragging the point, that is nudging towards a parituclar result even though the drag position is not a formal constraint.
 
-Let's break it down, start with the free end of a line. The app takes the cursor position and edits the endpoint’s starting coordinates in KCL. We run just that sketch block, which calls our constraint solver, [ezpz](https://github.com/KittyCAD/ezpz). Then we re-draw the geometry it returns.
+Let's break it down, start with the free end of a line. The app takes the cursor position and edits the endpoint’s starting coordinates in KCL. We run just that sketch block, which calls our constraint solver, [ezpz](https://github.com/KittyCAD/ezpz). Then we re-draw the geometry it returns, (see gif below for live edited KCL).
 
 <ZoomableImage
   src="/documentation-assets/sketch-solve-nitty-gritty/mouse-move.svg"
@@ -49,9 +49,17 @@ Let's break it down, start with the free end of a line. The app takes the cursor
   unframed
 />
 
-Now grab the corner where the two endpoints meet. The app picks one of the two endpoints under the cursor. In our first attempt, we moved just that endpoint’s starting position to the cursor and left the other where it was. In this two-line sketch, the solver brought the endpoints together halfway between their starting positions. The corner only moved half as far as the cursor.
+<ZoomableImage
+  src="/documentation-assets/sketch-solve-nitty-gritty/free-endpoint-drag-with-kcl.gif"
+  alt="The free end of a line follows the cursor while its starting coordinates update in the KCL editor."
+  width="1728"
+  height="264"
+  unframed
+/>
 
-So we gave the cursor a constraint of its own. While you drag an endpoint, we [add temporary constraints](https://github.com/KittyCAD/modeling-app/pull/8991) that ask the solver to put its x and y coordinates at the cursor. We [added priorities to ezpz](https://github.com/KittyCAD/ezpz/pull/147) so it could satisfy the sketch’s own constraints first, then try the cursor target. In the two-line sketch, this got the whole corner under the cursor. If a point is fixed to the origin, it stays there.
+Grabbing the corner where the two endpoints meet. The app would pick only one of the two endpoints here. In our first attempt, we moved just that endpoint’s starting position to the cursor and left the other where it was. In this two-line sketch, the solver brought the endpoints together halfway between their starting positions, meaning the corner only moved half as far as the cursor.
+
+So we gave the cursor a constraint of its own. While you drag an endpoint, we [add temporary constraints](https://github.com/KittyCAD/modeling-app/pull/8991) that ask the solver to put its x and y coordinates at the cursor. We [added priorities to ezpz](https://github.com/KittyCAD/ezpz/pull/147) so it could satisfy the sketch’s own constraints first, then try the cursor target. In the two-line sketch, this got the whole corner under the cursor. If a point is fixed to the origin, it stays there, that is the sketch constraints win out, but if there's enough freedom in the sketch, we respect your cursor drag.
 
 <ZoomableImage
   src="/documentation-assets/sketch-solve-nitty-gritty/mouse-move-with-constraints.svg"
@@ -61,13 +69,21 @@ So we gave the cursor a constraint of its own. While you drag an endpoint, we [a
   unframed
 />
 
-That gave the solver a target. We were still giving it a starting shape with one endpoint at the cursor and the other back where it was, so it had to bring them together on every drag update. The next thing we did was have the app find the other points that have to share the grabbed endpoint’s position. Before solving, we [shift those points](https://github.com/KittyCAD/modeling-app/pull/10463), along with anything else you selected, by how far you moved the mouse. Now the solver starts with the corner moving together.
+That gave the solver a extra info it needed to nudge it towards the solution we wanted. We were still giving it a starting shape with one endpoint at the cursor and the other back in its original position, so it had to bring them together on every drag update. The next thing we did was have the app find the other points that share the grabbed endpoint’s position. Before solving, we [shift those points](https://github.com/KittyCAD/modeling-app/pull/10463), along with anything else you selected, by how far you moved the mouse. Now the solver starts with the corner moving together.
 
 We tried [giving the cursor constraints top priority](https://github.com/KittyCAD/modeling-app/pull/11382) and using each preview’s result as the starting point for the next solve. That exposed a problem with tangency. In KCL, an arc is defined by its center and two endpoints. When a line needs to touch that arc tangentially, ezpz works with a slightly different circle model based on center and radius. KCL adds a radius variable for the solver and constrains the arc’s two endpoints to stay that distance from the center.
 
-Our drag preview carried forward the solved values that appeared in the KCL source. The extra radius only existed inside the solve, so the next preview had to work out its starting value again. That could [leave the points and radius out of step](https://github.com/KittyCAD/modeling-app/pull/11640) from one frame to the next. Some sketches became less stable during a drag, so we [rolled back that version](https://github.com/KittyCAD/modeling-app/pull/11654).
+<ZoomableImage
+  src="/documentation-assets/sketch-solve-nitty-gritty/tangency-drag-regression.gif"
+  alt="As the corner is dragged, the tangent arc changes size abruptly and the attached lines jump off the canvas."
+  width="1200"
+  height="758"
+  unframed
+/>
 
-The version we landed makes the temporary constraint depend on what you grabbed. An endpoint gets a coordinate target. Grab the middle of a line or the body of an arc or circle, and the solver gets [a temporary point at the cursor](https://github.com/KittyCAD/modeling-app/pull/11750) and a "point-on-curve" constraint. If the solver can't produce a usable preview while you move the mouse, the app [keeps drawing the last good one](https://github.com/KittyCAD/modeling-app/pull/11167).
+Our drag preview carried forward the solved values that appeared in the KCL source. The extra radius only existed inside the solve, so the next preview had to work out its starting value again. That could [leave the points and radius out of step](https://github.com/KittyCAD/modeling-app/pull/11640) from one frame to the next. Some sketches became less stable during a drag (see gif above), so we [rolled back that version](https://github.com/KittyCAD/modeling-app/pull/11654).
+
+The solution we landed on makes the temporary constraint depend on what you grabbed. An endpoint gets a coordinate target. Grab the middle of a line or the body of an arc or circle, and the solver gets [a temporary point at the cursor](https://github.com/KittyCAD/modeling-app/pull/11750) and a "point-on-curve" constraint. If the solver can't produce a usable preview while you move the mouse, the app [keeps drawing the last good one](https://github.com/KittyCAD/modeling-app/pull/11167).
 
 While you’re dragging, the draft KCL contains the starting coordinates we fed into the solver, and the canvas shows the shape it calculated.
 
@@ -94,3 +110,11 @@ Back at the corner from the GIF, both endpoints have to move together. If one of
 So we [write the solved starting values back into KCL](https://github.com/KittyCAD/modeling-app/pull/11748) for the `var`s that changed, including points you never grabbed. The cursor constraints are temporary. The shape you landed on becomes the starting point the next time the sketch runs. That’s the warm solve we wanted.
 
 If you haven’t tried [Zoo Design Studio](https://app.zoo.dev/signin) with the code pane open, there’s something satisfying about dragging a corner and watching the coordinates change right beside the sketch.
+
+<ZoomableImage
+  src="/documentation-assets/sketch-solve-nitty-gritty/live-kcl-editing.gif"
+  alt="The sketch moves on the canvas while its coordinates update in the KCL editor beside it."
+  width="1800"
+  height="378"
+  unframed
+/>
