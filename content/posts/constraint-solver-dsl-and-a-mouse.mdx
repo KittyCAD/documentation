@@ -39,7 +39,7 @@ distance([line1.start, line1.end]) == 5
 
 The starting values affect the final sketch indirectly. A coordinate declared with `var` gives the solver a starting guess, and the constraints determine where it can end up. When you drag a point in a sketch that still has room to move, your intent is to move it to one of the many solutions that satisfy the existing constraints. One that happens to have the point stay under your cursor.
 
-Let's break it down, start with the free end of a line. The app takes the cursor position and edits the endpoint’s starting coordinates in KCL. We run just that sketch block, which calls our constraint solver, ezpz. Then we re-draw the geometry it returns.
+Let's break it down, start with the free end of a line. The app takes the cursor position and edits the endpoint’s starting coordinates in KCL. We run just that sketch block, which calls our constraint solver, [ezpz](https://crates.io/crates/ezpz). Then we re-draw the geometry it returns.
 
 <ZoomableImage
   src="/documentation-assets/sketch-solve-nitty-gritty/mouse-move.svg"
