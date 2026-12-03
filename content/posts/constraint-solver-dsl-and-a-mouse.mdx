@@ -23,7 +23,7 @@ Watch the corner where the two lines meet. In an early version of Zoo Design Stu
 
 You can drag that corner on the canvas or edit its coordinates in KCL, Zoo’s modeling language. Either way, you’re editing the same model. For this sketch, KCL gives the solver starting positions and tells it to keep the two endpoints together. They could meet anywhere and satisfy that rule. We needed them to meet right under the cursor.
 
-The sketch is part of the same program as the rest of the model. Each time KCL runs the sketch, it calls the solver. That’s where the phrase “warm solve” comes in. We need the program to give the solver a good starting shape for the next run.
+The sketch is part of the same KCL program as the rest of the model. Every time KCL runs the sketch, it calls the solver. A lot of the challenge comes down to warm solves. Where we tell the solver to start affects whether the corner follows the cursor during the drag and whether the sketch keeps its shape the next time the program runs.
 
 In KCL you will find syntax like this
 ```kcl
