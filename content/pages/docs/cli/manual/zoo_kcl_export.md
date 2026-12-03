@@ -16,7 +16,7 @@ Export a `kcl` file as any other supported CAD file format.
    <dd>The path to a directory to output the files</dd>
 
    <dt><code>-t/--output-format</code></dt>
-   <dd>A valid output file format<br/>Possible values: <code>fbx | glb | gltf | obj | ply | step | stl</code></dd>
+   <dd>A valid output file format<br/>Possible values: <code>fbx | glb | gltf | obj | ply | step | stl | sldprt</code></dd>
 
    <dt><code>--show-trace</code></dt>
    <dd>If true, print a link to this request's tracing data<br/>Default value: <code>false</code></dd>
