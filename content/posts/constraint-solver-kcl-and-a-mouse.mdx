@@ -18,6 +18,7 @@ Watch the corner where the two lines meet. In an early version of Zoo Design Stu
   alt="Dragging the shared corner of two sketch lines. The corner moves only partway toward the cursor."
   width="1004"
   height="810"
+  triggerClassName="my-6"
   unframed
 />
 
@@ -46,6 +47,7 @@ Let's start with the free end of a line. The app takes the cursor position and e
   alt="Mouse move edits draft KCL, runs the sketch block through ezpz, and draws geometry."
   width="296"
   height="464"
+  triggerClassName="my-6"
   unframed
 />
 
@@ -54,6 +56,7 @@ Let's start with the free end of a line. The app takes the cursor position and e
   alt="The free end of a line follows the cursor while its starting coordinates update in the KCL editor."
   width="1728"
   height="264"
+  triggerClassName="my-6"
   unframed
 />
 
@@ -66,6 +69,7 @@ So we gave the cursor a constraint of its own. While you drag an endpoint, we [a
   alt="Mouse move edits draft KCL and runs the sketch block. Temporary cursor constraints feed into ezpz, which returns geometry to draw."
   width="368"
   height="488"
+  triggerClassName="my-6"
   unframed
 />
 
@@ -78,6 +82,7 @@ We tried [giving the cursor constraints top priority](https://github.com/KittyCA
   alt="As the corner is dragged, the tangent arc changes size abruptly and the attached lines jump off the canvas."
   width="1200"
   height="758"
+  triggerClassName="my-6"
   unframed
 />
 
@@ -94,6 +99,7 @@ For a regular drag without snapping, releasing the mouse runs the last good drag
   alt="On mouse-up, the app reapplies the last good drag edit and runs the sketch block with ezpz and the temporary cursor constraints. The same result supplies the geometry to draw and the solved values to write back to KCL."
   width="368"
   height="496"
+  triggerClassName="my-6"
   unframed
 />
 
@@ -104,10 +110,11 @@ Back at the corner from the GIF, both endpoints have to move together. If one of
   alt="The shared corner follows the cursor while the far endpoint moves to preserve the line’s fixed length."
   width="966"
   height="738"
+  triggerClassName="my-6"
   unframed
 />
 
-So we [write the solved starting values back into KCL](https://github.com/KittyCAD/modeling-app/pull/11748) for the `var`s that changed, including points you never grabbed. The cursor constraints are temporary. The shape you landed on becomes the starting point the next time the sketch runs. That’s the warm solve we wanted.
+So we [write the solved starting values back into KCL](https://github.com/KittyCAD/modeling-app/pull/11748) for the vars that changed, including points you never grabbed. The cursor constraints are temporary. The shape you landed on becomes the starting point the next time the sketch runs. That’s the warm solve we wanted.
 
 
 
@@ -118,6 +125,7 @@ If you haven’t tried [Zoo Design Studio](https://app.zoo.dev/signin) with the 
   alt="The sketch moves on the canvas while its coordinates update in the KCL editor beside it."
   width="1800"
   height="378"
+  triggerClassName="my-6"
   unframed
 />
 
