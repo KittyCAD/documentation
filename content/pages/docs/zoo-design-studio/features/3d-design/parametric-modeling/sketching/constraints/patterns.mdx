@@ -1,0 +1,69 @@
+---
+title: Patterns
+excerpt: Repeat sketch elements along a line, arc, or circle using a guide and an instance count.
+sidebarPosition: 11
+---
+
+Pattern repeats selected sketch elements along a guide in the same sketch. The guide's geometry
+controls the pattern's span and direction. **Instances** includes the original geometry. A single
+KCL expression generates the copies and keeps their relationship to the source and guide:
+
+```kcl
+instances = pattern([first, middle, last], guide = guide, count = 6)
+```
+
+The returned arrays are ordered by instance. `instances[0]` contains the originals;
+`instances[1][0]` is the first source element in the second instance. These references can be used
+in ordinary sketch constraints.
+
+The first selected source is anchored at the guide's start. Its anchor is the point itself, a line
+or arc's start, a circle's center, or a spline's first control point. A circle guide begins at its
+start marker, and its instances repeat counterclockwise.
+
+1. While editing a sketch block, select the elements to repeat.
+2. Choose **Pattern** from the constraints menu.
+3. Set **Instances** to the total number of instances, from 2 to 100.
+4. Click a separate line, arc, or circle to use as the guide. The pattern is created immediately.
+
+While Pattern is active, Ctrl-click on Windows or Linux, or Command-click on macOS, adds source
+elements. Area selection can also collect sources. An unmodified click on a guide creates the
+pattern. Press Escape to leave the tool, including while editing the count.
+
+To change the count after creation, select the pattern constraint badge and edit **Instances**.
+Press Enter to apply the new count, or Escape to cancel. The compact pattern expression is retained.
+
+## Choose a guide
+
+- **Line:** evenly spaces the instances across the line's full length. Changing the guide's length
+  or direction changes the spacing or direction of the copies.
+- **Arc:** evenly spaces and rotates the instances across the arc's full sweep, following its
+  direction. The first and last placements use the ends of the sweep.
+- **Circle:** evenly spaces and rotates the instances around one full turn. The final instance
+  does not repeat the first placement at the seam.
+
+For a line or arc, the span is divided into one fewer interval than the instance count. A circle
+uses one interval per instance around its complete turn.
+
+## Dimension and edit the pattern
+
+Use ordinary sketch dimensions to control the guide and the spacing between instances. Dimensions
+can be added before creating the pattern or afterwards. For example, dimension a line guide's
+length, or place a distance dimension between corresponding points on neighboring instances.
+
+Change the guide's length, direction, radius, or sweep to update the copies through the sketch's
+constraints. The copies retain their relationship to the source and the guide as the sketch is
+edited.
+
+## Break a pattern or edit a copy
+
+Select the pattern constraint badge and choose **Break pattern** to dissolve the group. Its generated
+geometry becomes explicit sketch elements, and its instance arrays remain available for references.
+Surviving source/copy pairs retain guide-based mates while both the source and guide remain.
+
+Deleting a member, changing an instance's construction state, or making a local geometry override
+also materializes the group. A local geometry override releases that element's mate so the copy can
+be edited independently; a construction change keeps the mate. Other copies retain their relationships,
+and surviving endpoint joints retain their coincident constraints.
+
+Deleting an original releases that source's copies; deleting the guide removes its guide-based mates.
+After the group is materialized, its instance count can no longer be edited through the pattern badge.
