@@ -16,30 +16,29 @@ The returned arrays are ordered by instance. `instances[0]` contains the origina
 `instances[1][0]` is the first source element in the second instance. These references can be used
 in ordinary sketch constraints.
 
-The first selected source is anchored at the guide's start. Its anchor is the point itself, a line
-or arc's start, a circle's center, or a spline's first control point. A circle guide begins at its
-start marker, and its instances repeat counterclockwise.
+Original elements stay where they were drawn. Choosing a guide does not move them to its start
+or onto its curve. Add an ordinary coincident constraint or dimension when that relationship is wanted.
 
 1. While editing a sketch block, select the elements to repeat.
 2. Choose **Pattern** from the constraints menu.
 3. Set **Instances** to the total number of instances, from 2 to 100.
-4. Click a separate line, arc, or circle to use as the guide. The pattern is created immediately.
+4. Choose **Select guide** in the Pattern prompt.
+5. Click a separate line, arc, or circle to create the pattern.
 
-While Pattern is active, Ctrl-click on Windows or Linux, or Command-click on macOS, adds source
-elements. Area selection can also collect sources. An unmodified click on a guide creates the
-pattern. Press Escape to leave the tool, including while editing the count.
+During object selection, click or area-select the elements to repeat. Choose **Select guide** when
+the selection is complete. **Select objects** returns to object selection; **Cancel** or Escape
+leaves the tool.
 
 To change the count after creation, select the pattern constraint badge and edit **Instances**.
 Press Enter to apply the new count, or Escape to cancel. The compact pattern expression is retained.
 
 ## Choose a guide
 
-- **Line:** evenly spaces the instances across the line's full length. Changing the guide's length
-  or direction changes the spacing or direction of the copies.
-- **Arc:** evenly spaces and rotates the instances across the arc's full sweep, following its
-  direction. The first and last placements use the ends of the sweep.
-- **Circle:** evenly spaces and rotates the instances around one full turn. The final instance
-  does not repeat the first placement at the seam.
+- **Line:** translates copies by equal fractions of the vector from the guide's start to its end.
+  The last placement is one full guide vector from the original.
+- **Arc:** rotates copies about the guide's center by equal fractions of its full directed sweep.
+- **Circle:** rotates copies counterclockwise about the guide's center around one full turn,
+  without repeating the first placement at the seam.
 
 For a line or arc, the span is divided into one fewer interval than the instance count. A circle
 uses one interval per instance around its complete turn.
@@ -50,9 +49,9 @@ Use ordinary sketch dimensions to control the guide and the spacing between inst
 can be added before creating the pattern or afterwards. For example, dimension a line guide's
 length, or place a distance dimension between corresponding points on neighboring instances.
 
-Change the guide's length, direction, radius, or sweep to update the copies through the sketch's
-constraints. The copies retain their relationship to the source and the guide as the sketch is
-edited.
+Change a line guide's length or direction, or a curved guide's center or sweep, to update the copies.
+An arc or circle guide's radius does not automatically set the source's distance from that center.
+Use explicit coincidence or dimensions to relate the source to the guide when needed.
 
 ## Break a pattern or edit a copy
 
