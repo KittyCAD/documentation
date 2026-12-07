@@ -19,15 +19,15 @@ in ordinary sketch constraints.
 Original elements stay where they were drawn. Choosing a guide does not move them to its start
 or onto its curve. Add an ordinary coincident constraint or dimension when that relationship is wanted.
 
-1. While editing a sketch block, select the elements to repeat.
-2. Choose **Pattern** from the constraints menu.
-3. Set **Instances** to the total number of instances, from 2 to 100.
-4. Choose **Select guide** in the Pattern prompt.
+1. While editing a sketch block, choose **Pattern** from the constraints menu. Preselected elements are kept.
+2. Hold Shift and click the elements to repeat, or collect them with area selection.
+3. Release Shift when the source selection is complete. The prompt changes to choosing a guide.
+4. Set **Instances** to the total number of instances, from 2 to 100.
 5. Click a separate line, arc, or circle to create the pattern.
 
-During object selection, click or area-select the elements to repeat. Choose **Select guide** when
-the selection is complete. **Select objects** returns to object selection; **Cancel** or Escape
-leaves the tool.
+While Shift is held, clicks add source elements, including lines, arcs, or circles that could otherwise
+be used as guides. Press Shift again to add more objects before choosing the guide. Ctrl on Windows
+or Linux, or Command on macOS, also adds source elements. Escape leaves the tool.
 
 To change the count after creation, select the pattern constraint badge and edit **Instances**.
 Press Enter to apply the new count, or Escape to cancel. The compact pattern expression is retained.
@@ -53,14 +53,18 @@ Change a line guide's length or direction, or a curved guide's center or sweep, 
 An arc or circle guide's radius does not automatically set the source's distance from that center.
 Use explicit coincidence or dimensions to relate the source to the guide when needed.
 
+Drag an original element or any copy to edit the linked pattern. The corresponding geometry in all
+instances updates together, respecting dimensions and coincident joints. The guide stays in place
+during this drag, the group remains linked, and its count stays editable.
+
 ## Break a pattern or edit a copy
 
 Select the pattern constraint badge and choose **Break pattern** to dissolve the group. Its generated
 geometry becomes explicit sketch elements, and its instance arrays remain available for references.
 Surviving source/copy pairs retain guide-based mates while both the source and guide remain.
 
-Deleting a member, changing an instance's construction state, or making a local geometry override
-also materializes the group. A local geometry override releases that element's mate so the copy can
+Deleting a member, changing an instance's construction state, or applying a direct geometry override
+materializes the group. A direct geometry override releases that element's mate so the copy can
 be edited independently; a construction change keeps the mate. Other copies retain their relationships,
 and surviving endpoint joints retain their coincident constraints.
 
