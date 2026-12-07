@@ -416,17 +416,15 @@ stays fairly consistent, even with large adjustments to the number of duplicates
 
 ### 3.3 Intersection Algorithms
 
-Representing shapes as the interactions between other shapes is a fundamental approach to creating
-complex geometry. This can be subtractive (a machine tool that cuts away material), additive (the
-welding of two simpler shapes), or other intersections like projecting a specific curve onto a surface.
-These operations need to represented with precise mathematical representations and consistent results.
-This process enables designers to create complex geometries, ensures the accuracy of
-manufacturing processes, and facilitates the analysis of assemblies in engineering applications. The
-challenge lies in the mathematical complexity of accurately computing intersections, especially for
-intricate shapes or when surfaces are defined by parametric equations. Miscalculations can lead to
-manufacturing defects or design flaws. Applications of surface-surface intersection are widespread,
-including in automotive design, aerospace engineering, architectural modeling, and product design,
-where precise fitting and assembly of parts are crucial.
+Combining and modifying simpler shapes is a fundamental approach to creating complex geometry.
+Boolean operations such as union, intersection, and subtraction rely on finding where the boundaries
+of shapes meet. Trimming and blending surfaces also depend on accurate intersection calculations.
+These operations require precise mathematical representations and consistent results to support
+manufacturing processes and the analysis of assemblies. Computing intersections is mathematically
+challenging, especially for intricate shapes and parametrically defined surfaces. Miscalculations
+can lead to manufacturing defects or design flaws. Surface-surface intersection (SSI) is used in
+automotive design, aerospace engineering, architectural modeling, and product design, where precise
+fitting and assembly of parts are crucial.
 
 <figure>
     <img
@@ -464,14 +462,10 @@ complex surface designs are found.
 
 #### 3.3.1 Why NURBS?
 
-Non-Uniform Rational B-Splines (NURBS) are a mathematical representation widely used in computer
-graphics, CAD, and modeling for representing curves and surfaces. They provide great flexibility and
-precision in creating complex shapes, NURBS are defined by control points, which enhance design
-flexibility, and enable them to represent both standard geometric shapes (like lines and circles)
-and free-form surfaces. Additionally, their ability to easily scale and modify makes them an
-industry standard in any domain requiring high-quality surface representation. Some popular software
-packages that utilize NURBS for design and modeling include Autodesk Alias, Rhino, Siemens NX, and
-CATIA.
+Non-uniform rational B-splines (NURBS) are a mathematical representation widely used in computer
+graphics, CAD, and modeling for curves and surfaces. Defined by control points, weights, and knot
+vectors, they can represent both standard geometric shapes (like lines and circles) and free-form
+surfaces. Their flexibility makes them a common choice for high-quality surface modeling.
 
 <figure>
     <img
@@ -487,10 +481,9 @@ CATIA.
 
 #### 3.3.2 Intersections with NURBS
 
-Curve-curve intersection (CCI) and Surface-surface intersection (SSI) are critical operations in 
-CAD/CAM (Computer-Aided Design and Computer-Aided Manufacturing). 
-Boolean operations, trimming, blending, stenciling, and cut-away views for design and manufacturing
-are all the results of many intersections. These operations are illustrated in Figures 15 to 17.
+Curve-curve intersection (CCI) and surface-surface intersection (SSI) are critical operations in
+computer-aided design and manufacturing (CAD/CAM). They support operations such as Boolean
+operations, trimming, and blending, illustrated in Figures 15 to 17.
 
 <figure>
     <img
@@ -519,46 +512,44 @@ are all the results of many intersections. These operations are illustrated in F
     <figcaption>Figure 17: Blending.</figcaption>
 </figure>
 
+For transverse crossings, CCI finds isolated intersection points, while SSI finds intersection
+curves. Tangencies and coincident geometry require additional handling. A boundary representation
+(B-Rep) describes a solid using topological elements such as vertices, edges, and faces, together
+with their associated geometry. An edge can have a 3D curve in model space and 2D curves in the
+parameter spaces of adjacent surfaces. Keeping these representations consistent within a specified
+tolerance is a fundamental challenge for a CAD kernel.[^2]
 
-In the simplest case, CCI find the points of intersection
-between two curves and SSI finds the curves of intersection between two surfaces. For typical transverse
-crossings, these concepts are easy to represent (if difficult to calcuate at high precision). A B-Rep
-is composed of many curves and surfaces (edges and faces) which may have different representations.
-An edge can be defined by a 3D curve in model space as well as 2D curves in the parameter space of
-adjacent surfaces. Calculating and keeping these different representations correlated with high precision
-is one of the fundamental challenges of any CAD kernel. Additionally, since computers store these 
-geometric representations with finite-precision floating point numbers, a concept of tolerance must
-be introduced to handle small numerical inaccuracies inherent with these approximate numerical representations.
-Infinite precision number representations are available, but offer the classic time/space tradeoff
-where representing in memory and perfoming calculations quickly becomes prohibitively expensive.
+CAD kernels typically store and evaluate geometry using finite-precision floating-point numbers.
+Modeling tolerances account for rounding errors and geometric approximations, such as fitted
+intersection curves. Arbitrary-precision arithmetic can reduce rounding error, but requires more
+memory and computation as precision increases. It does not eliminate every source of approximation
+or make all numerical calculations exact.[^3]
 
-Once you introduce tolerance into intersection algorithms, they quickly become much more difficult
-to handle robustly and performantly with high accuracy. The intersection between two curves might
-now include complex regions of overlapping parameter ranges that lie within the modeling tolerance.
-What appeared initially to be a fairly straightforward 0-dimensional problem (points) now becomes 
-1-dimensional (for overlapping ranges) and with non-linear parameterizations, the full tolerance
-relationship is actually a 2-dimensional problem which becomes difficult to represent in a compact
-way, much less calculate. Surfaces introduce even more complexity.
+Handling tolerance while maintaining accuracy, robustness, and performance makes intersection
+algorithms difficult to design. Two curves may lie within the modeling tolerance over ranges
+of their parameters. For curves $C_1(u)$ and $C_2(v)$, all parameter pairs satisfying
+$\|C_1(u) - C_2(v)\| \le \varepsilon$ form a region in the two-dimensional $(u, v)$ parameter space,
+where $\varepsilon$ is the tolerance. Describing that region can be much more complex than listing
+isolated intersection points or intervals of coincident geometry, especially with nonlinear
+parameterizations. Two parametric surfaces introduce further complexity because each surface
+has two parameters.
 
 #### 3.3.3 Standard SSI Approaches for NURBS
 
-Intersecting meshes is perhaps the easiest and fastest SSI method for NURBS. It consists of making a
-polygonal mesh out of both surfaces and then using the polygonal approximations to intersect. To
-intersect polygonal meshes, one can use various computational geometry techniques. One common method
-is to bound volume hierarchies (BVH) to quickly eliminate pairs of triangles that do not intersect.
-After identifying potential intersection pairs, one performs more precise intersection tests using
-algorithms like the Möller-Trumbore polygon intersection algorithm. Libraries such as CGAL
-(Computational Geometry Algorithms Library) or the OpenMesh library can also facilitate these
-operations by providing tools to handle mesh data and perform planar intersection tests effectively.
-A disadvantage is the lack of accuracy which occasionally yields erroneous shapes. Polygonal
-intersection algorithms are commonly seen in polygon modelers like Sketchup or MeshLab, but seldom
-used in a higher level engineering CAD modeler.
+One approach to SSI is to approximate both surfaces with polygonal meshes and then intersect the
+meshes. Bounding volume hierarchies (BVHs) can quickly eliminate pairs of triangles that cannot
+intersect. The remaining candidates are tested for triangle-triangle intersections. The resulting
+intersection approximates that of the original surfaces, and its accuracy depends on the quality
+of the meshes. Mesh intersections can also provide starting points for methods that refine the
+result on the original surfaces.[^4]
 
-The most common technique for intersecting the surfaces directly is called marching. As seen in the
-figure below, it starts at a given point on the intersection and then computes the two surface
-normals from the surfaces. The cross product of the two normals produces a tangent along the
-intersection, which gives a direction step for marching and approximation of the intersection. This
-entire process is repeated many times to step out the approximate curve.
+A common technique for intersecting surfaces directly is called marching. As seen in the figure
+below, it starts at a point on the intersection and computes the two surface normals. For a
+transverse intersection, their cross product gives the tangent direction along the intersection
+curve. The algorithm steps in this direction and corrects the estimated point to lie on both
+surfaces within the required tolerance. Repeating these steps traces an approximation of the curve.
+Tangential intersections require special handling because the cross product vanishes when the
+normals are parallel.[^5]
 
 <figure>
     <img
@@ -570,28 +561,37 @@ entire process is repeated many times to step out the approximate curve.
     </figcaption>
 </figure>
 
-There are challenges to note with the non-analytic nature of SSI. Standard methods such as marching
-methods, have computational limitations and accuracy issues related to the fact that no general
-algebraic form for the intersection exists. It is a deeper subject, but SSI necessitates algorithms
-that are approximate.
+Some surface pairs have simple, exact intersection curves. General NURBS surface intersections,
+however, cannot always be represented exactly as NURBS curves. Practical methods therefore often
+trace and fit approximate curves within a specified tolerance, balancing accuracy, robustness, and
+computational cost.[^6]
 
-#### 3.3.4 Zoo's approach
+Our current production SSI algorithm combines several of these techniques to compute intersection
+curves. We replaced our initial brute-force GPU implementation with a CPU implementation. In our
+internal testing, the new implementation was nearly twice as fast and 10,000 times more accurate
+than its predecessor. We continue to improve how it handles tangential intersections and
+coincident geometry.
 
-Traditional CAD products are focused around a few industry standard CAD kernels that have had decades
-of effort invested into fixing and refining approaches to intersection. Zoo's biggest challenge and
-opportunity is to design completely new algorithms that offer the same high-precision, robust and
-high-performance results that mechanical engineers rely on. A lot has changed in the way modern software
-is developed (most commercial CAD kernels trace their roots back to a time before many people even knew
-what the internet was). Zoo is trying to leverage all the newest research and approaches (frontier AI) to
-rapidly prototype and experiment with new and innovative ways to approach the problem. We use hybrid
-algorithms split work between CPUs and GPUs where it makes sense. Our vertically integrated product means we
-own the full technology stack and can rapidly monitor changes in production and use it to fix issues and
-guide development priorities that are actively impacting the models customers are making with our software.
-We have a lot to learn as we continue to prototype, develop and explore new ways of solving the problems
-that matter to our customers. We can't claim to have solved this yet and the algorithms we have today will 
-likely change significantly in the future, but we're excited about the possibilities and hope you are too
-because the best is yet to come.
+#### 3.3.4 Zoo's Approach
+
+Established CAD kernels benefit from decades of work refining intersection algorithms. Zoo has an
+opportunity to revisit those historical decisions in light of advances in hardware, software tools,
+and research. We aim to develop new approaches that meet the standards of precision, robustness,
+and performance that mechanical engineers rely on. We draw on current research and tools, including
+frontier AI models, to rapidly prototype and evaluate new algorithms that meet our customers'
+evolving needs, including rapid AI-assisted design and manufacturing.
+
+Our vertically integrated product lets us monitor how changes to the engine affect models in
+production. We use those observations to fix issues and prioritize work that matters to customers.
+We still have much to learn as we prototype, develop, and test new approaches. We have not solved
+every intersection challenge, and our algorithms will likely change significantly as we learn.
+We're excited about the possibilities and look forward to sharing what comes next.
 
 ## 4 References
 
 [^1]: L. Piegl and W. Tiller, The NURBS Book. Berlin: Springer-Verlag, 1997.
+[^2]: Open CASCADE Technology, [IntTools_Curve Class Reference](https://www.occt3d.com/dev/doc/refman/html/class_int_tools___curve.html).
+[^3]: mpmath, [Precision and representation issues](https://mpmath.org/doc/current/technical.html).
+[^4]: CGAL, [Fast Intersection and Distance Computation (AABB Tree)](https://doc.cgal.org/latest/AABB_tree/); N. M. Patrikalakis, T. Maekawa, and W. Cho, Shape Interrogation for Computer Aided Design and Manufacturing, [Subdivision methods](https://web.mit.edu/hyperbook/Patrikalakis-Maekawa-Cho/node108.html).
+[^5]: N. M. Patrikalakis, T. Maekawa, and W. Cho, Shape Interrogation for Computer Aided Design and Manufacturing, [Marching methods](https://web.mit.edu/hyperbook/Patrikalakis-Maekawa-Cho/node109.html).
+[^6]: J. Shen, J. Kosinka, M. A. Sabin, and N. A. Dodgson, [Conversion of trimmed NURBS surfaces to Catmull–Clark subdivision surfaces](https://pure.rug.nl/ws/portalfiles/portal/50575974/Conversion_of_trimmed_NURBS.pdf), Computer Aided Geometric Design 31 (2014), 486–498, Section 2.1.
