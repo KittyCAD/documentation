@@ -17,7 +17,7 @@ tags: ['Geometry Engine']
 ## 1 Introduction
 
 A CAD engine (often called a CAD kernel) is responsible for representing the model geometry such as
-B-Rep, NURBS, CSG etc., and for executing the common operations performed by CAD software such as
+B-Rep, NURBS, CSG, etc., and for executing the common operations performed by CAD software such as
 extrusion, revolution, lofting, etc. CAD engines come in many different flavors, depending mostly on
 the application domain.
 
@@ -25,16 +25,16 @@ SketchUp, for example, grew out of the architectural design community who apprec
 easy-to-learn, intuitive interface. Architects could quickly ‘sketch up’ an idea and access a
 variety of rendering modes suited to their needs. In order to achieve such a flexible and easily
 understandable user interface, SketchUp relied on polygons as geometric primitives. Precision,
-complex surfacing, full solid modeling (knowing inside from outside) were not supported initially.
-Most building designs did not require such tools. Even boolean operations of union, intersection and
+complex surfacing, and full solid modeling (knowing inside from outside) were not supported initially.
+Most building designs did not require such tools. Even boolean operations of union, intersection, and
 difference had minimal (polygonal) support and lacked robustness.
 
-In contrast, Siemens NX had roots in aerospace (McDonnell Douglas). Sophisticated curved surfaces
+In contrast, Siemens NX had roots in aerospace (McDonnell Douglas). Sophisticated curved surface
 geometries like airfoils or turbine blades were fundamental and were often the start point for
-design. Precision could mean the difference between success or failure. Robust solid modeling
+design. Precision could mean the difference between success and failure. Robust solid modeling
 underpinned critical mass properties and physics simulations. The user interface was, as a result,
 much deeper and more intricate, often requiring years to fully master. (The user license was, as a
-consequence, far more expensive).
+consequence, far more expensive.)
 
 <figure>
     <img
@@ -68,10 +68,10 @@ consequence, far more expensive).
     </figcaption>
 </figure>
 
-Over the years both modelers have migrated towards each other; SketchUp has added limited surfaces
-and some aspects of solid modeling, while Siemens have improved UI and visualization tools. There is
+Over the years, both modelers have migrated towards each other; SketchUp has added limited surfaces
+and some aspects of solid modeling, while Siemens has improved UI and visualization tools. There is
 only so much that can be done, however, with fundamentally different mathematical algorithms and
-code bases. Also the expectations of the user communities vary wildly, driven by years of training
+code bases. Also, the expectations of the user communities vary wildly, driven by years of training
 and use.
 
 We have highlighted only two modelers; the entire landscape of modeling is huge, diverse, and
@@ -79,7 +79,7 @@ application focussed.
 
 ### 1.1 Motivation: Why Build a CAD Engine?
 
-Traditionally, so many people look up at a mountain and say "that's too tall, and it has already
+Traditionally, so many people look up at a mountain and say, "That's too tall, and it has already
 been climbed, so why bother?" It is difficult to gain additional insight about how to solve existing
 problems differently if one lacks the perspective from the journey to and from the top of that
 mountain. Perhaps the established route of ascent is crumbling. Is there a more efficient way to the
@@ -95,26 +95,26 @@ our customers with surgical precision that the rest of the industry lacks.
 
 ### 1.2 A Comparison Between CAD and Game Engines
 
-What could a CAD engine possibly have to do with a game engine? As the late 90’s came to a close,
+What could a CAD engine possibly have to do with a game engine? As the late ’90s came to a close,
 hardware accelerator cards, driven by chips today better known as GPUs, began to become widely
 available to PC consumers. These magical little devices allowed PC software to render far more 3D
 polygons than previously possible at interactive speeds. This paradigm shift in technology occurred
-_well over a decade_ after most of the CAD kernel software that we still use today has been written.
-A few years later, graphics hardware manufacturers began allowing general purpose programming on
-GPUs (GPGPU). It turns out, many of the geometric operations needed by CAD algorithms lend
+_well over a decade_ after most of the CAD kernel software that we still use today had been written.
+A few years later, graphics hardware manufacturers began allowing general-purpose programming on
+GPUs (GPGPU). It turns out that many of the geometric operations needed by CAD algorithms lend
 themselves naturally to the massively parallel nature of GPU computing. Furthermore, it turns out
 that the techniques needed to _render_ the CAD display are identical to the techniques used by 3D
 video game engines to render the game world. Additionally, the low-level mechanics of managing
 compute shaders to do complex work on the GPU are fundamentally the same between CAD software, 3D
-modeling software, and game engine software. While over the last several decades, gaming has pushed
+modeling software, and game engine software. While, over the last several decades, gaming has pushed
 the state of the art in 3D graphics rendering alongside GPU computing, CAD software has not.
 
 Most existing CAD programs today allow you to quickly create more content than they can efficiently
 render in a few steps. Ask any engineer who has driven their CAD program too hard, and they’ll share
 their stories of frustration. At Zoo, we believe the GPU has been under-leveraged on _both sides_ of
-the CAD engine pipeline: The geometry engine and the rendering engine. If either of these systems
-are bottlenecked, the user experience is going to suffer. Our research is centered around employing
-modern techniques from _all_ fields of computer science, to design a more performant CAD engine.
+the CAD engine pipeline: the geometry engine and the rendering engine. If either of these systems
+is bottlenecked, the user experience is going to suffer. Our research is centered around employing
+modern techniques from _all_ fields of computer science to design a more performant CAD engine.
 
 ### 1.3 CAD Software Performance
 
@@ -124,12 +124,12 @@ authoring tool is only as fast as the sum of its components. If any of those com
 then the software is slow. Generally, modern CAD software is a combination of legacy CAD kernels
 wrapped by programming languages and frameworks that are liberal with compute resource usage. For
 example, if every 3D edge in your model requires the creation of a C# object to store its ID, then
-the software is now using up more significantly memory than is required to efficiently store that
+the software is now using up significantly more memory than is required to efficiently store that
 information.
 
 This type of systemic bloat often results in simple CAD operations using far more computational
 resources than are strictly required to perform the task at hand. Running all of this software on
-anything but the highest performance computer hardware can be a recipe for performance problems that
+anything but the highest-performance computer hardware can be a recipe for performance problems that
 significantly degrade the user experience.
 
 Another factor contributing to CAD software performance challenges is the 'combinatorial curse'
@@ -180,7 +180,7 @@ its way backwards from a densely tesselated structure of faceted faces through c
 optimization. This is a costly operation that can result in inaccuracies with needlessly complex
 results.
 
-Additionally, Implicit modeling usually requires a large 3D compute space. This is usually in the
+Additionally, implicit modeling usually requires a large 3D compute space. This is usually in the
 form of a 3D grid or spatial tree data structure in which the amount of sheer compute work grows
 polynomially ($N^3$) with the size of the structure you're working on. While various compute-space
 optimizations help mitigate this problem, ultimately SDF has a scaling problem that runs up against
@@ -202,12 +202,12 @@ the limited resource of GPU memory needed to run these types of algorithms quick
 ### 3.1 Sweeps
 
 Sweeping a shape about a general trajectory curve is a commonly performed CAD operation. It is no
-trivial task to implement general sweeps for CAD. However it can be helpful to break it down into
+trivial task to implement general sweeps for CAD. However, it can be helpful to break it down into
 individual steps as a window into how such a feature is implemented within the KittyCAD engine.
 
 {/*GENERAL CASE*/}
 
-Generally speaking a Sweep is a general extrusion of a section curve about a general trajectory
+Generally speaking, a sweep is a general extrusion of a section curve about a general trajectory
 curve[^1].
 
 $$S(u, v) = T(v) + M(v)C(u)$$
@@ -217,7 +217,7 @@ Where:
 - $C(u)$ is the closed profile curve.
 - $T(v)$ is a general trajectory curve.
 - $M(v)$ is a general orientation function used to correctly orient the section as it sweeps across
-    the trajectory. It is general, and could be valued as either a 3x3 orthonormal matrix or a
+    the trajectory. It is general and could be valued as either a 3x3 orthonormal matrix or a
     quaternion.
 
 To be usable in a CAD engine, $S(u, v)$ must be computable in NURBS form[^1]:
@@ -228,7 +228,7 @@ $$S(u, v) = \frac{\sum_{i=0}^{n} \sum_{j=0}^{m} N_{i,p}(u)N_{j,q}(v)w_{i,j} \mat
 Where:
 
 - $P_{i,j} = T_j + Q_i$.
-- $w_{i,j} = w_{i}^C w_j^T$
+- $w_{i,j} = w_{i}^C w_j^T$.
 
 As an example, consider constructing a semi-circular profile curve. This curve can be described
 programmatically as follows:
@@ -240,7 +240,7 @@ path->addArc(center, sz / 3.0, 270, 450);
 path->close();
 ```
 
-Which yields:
+This yields:
 
 <figure>
     <img
@@ -256,7 +256,7 @@ Which yields:
 {/*SIMPLIFIED CASES*/}
 
 If $T(v)$ is a perpendicular straight line, then $S(u,v)$ simplifies to an extrusion surface with
-$M(v)=i$ for all $v$. Similarly, if $T(v)$ is an arc, then $S(u,v)$ will be the surface of
+$M(v)=i$ for all $v$. Similarly, if $T(v)$ is an arc, then $S(u,v)$ will be a surface of
 revolution.
 
 Figure 5 and Figure 6 illustrate the case where a sweep simplifies to an extrusion.
@@ -326,9 +326,9 @@ resulting solid that is yielded by performing a loft operation on the transforme
     <figcaption>Figure 9: Resulting swept solid.</figcaption>
 </figure>
 
-The astute reader might notice that the trajectory curve from figure 7 can be decomposed into a
+The astute reader might notice that the trajectory curve from Figure 7 can be decomposed into a
 series of straight lines and arcs. Thus, in cases where higher-order surface continuity is not
-globally required, this sweep can be re-expressed as a combination of extrusion and revolutions with
+globally required, this sweep can be re-expressed as a combination of extrusions and revolutions with
 much less computational work.
 
 It is worth noting that individual swept surfaces must be combined topologically to form a valid
@@ -341,7 +341,7 @@ and $B$ is the number of path components in the trajectory (4 in our example). T
 trivially converted to untrimmed square B-Rep faces with edges that lie on the boundaries of their
 respective evaluated surfaces. For open trajectory curves, two additional end-cap faces are added
 which correspond to the oriented section instances at the very beginning and very end of the sweep
-trajectory. Finally, all of these separate faces are combined to a solid manifold B-Rep via a join
+trajectory. Finally, all of these separate faces are combined into a solid manifold B-Rep via a join
 algorithm which merges all faces with coincident edges.
 
 <figure>
@@ -351,14 +351,14 @@ algorithm which merges all faces with coincident edges.
         title=""
     />
     <figcaption>
-        Figure 10 - The swept solid B-Rep formed as a combination of extrudes
-        and revolves as a join of 10 separate faces
+        Figure 10: The swept solid B-Rep formed as a combination of extrudes
+        and revolves as a join of 10 separate faces.
     </figcaption>
 </figure>
 
 Another issue with sweeps along the trajectory is that of managing the curvature of the trajectory
-curve. If the curve turns too abruptly it can undesirably cause the surface to self intersect, that
-is, to overlap with itself. This can be controlled by limiting the curve’s maximum curvature where
+curve. If the curve turns too abruptly, it can undesirably cause the surface to self-intersect, that
+is, to overlap with itself. This can be controlled by limiting the curve’s maximum curvature, where
 the curvature $\kappa$ is given by
 
 $$\kappa(t) = \frac{|\mathbf{r}'(t) \times \mathbf{r}''(t)|}{|\mathbf{r}'(t)|^3}$$
@@ -368,9 +368,9 @@ parameterization of the curve:
 
 $$r(t) = \langle x(t), y(t), z(t) \rangle$$
 
-For specific applications it is helpful to segment the trajectory curve such that each piece does
-not exceed the max curvature chosen on the max size of the sweep cross section. In this way
-intermediate interpolation stages are placed at segment endpoints which guarantees no foldovers of
+For specific applications, it is helpful to segment the trajectory curve such that each piece does
+not exceed the max curvature chosen based on the max size of the sweep cross section. In this way,
+intermediate interpolation stages are placed at segment endpoints, which guarantees no foldovers of
 the sweep. The figure below shows a curve segmented into different colors by a given max curvature.
 
 <figure>
@@ -381,8 +381,8 @@ the sweep. The figure below shows a curve segmented into different colors by a g
     />
     <figcaption>
         Figure 11: Segments computed both analytically and with finite
-        differences. Analytical segments are solid, with finite difference
-        dotted. This shows that the faster finite difference method is very
+        differences. Analytical segments are solid, while finite difference
+        segments are dotted. This shows that the faster finite difference method is very
         close to the analytical one.
     </figcaption>
 </figure>
@@ -402,9 +402,9 @@ the sweep. The figure below shows a curve segmented into different colors by a g
 
 It’s not unusual for a mechanical design engineer to want to place many duplicates of an object in a
 circle, array, line, or otherwise semi-uniform placement. Hand placement is tedious and often
-inaccurate, hence the need for a more automated way to duplicate geometry uniformly. Since its
-development, Zoo’s patterns have been highly used and many requests for ways to expand the usage of
-patterns have been made - they are just that powerful!
+inaccurate, hence the need for a more automated way to duplicate geometry uniformly. Since their
+development, Zoo’s patterns have been highly used, and many requests for ways to expand the usage of
+patterns have been made; they are just that powerful!
 
 The underlying mathematics of patterns consists of transformation matrices that are produced using
 the user’s inputs. These operations aren’t super costly, with respect to runtime and memory, when
@@ -454,7 +454,7 @@ as aerospace, automotive, and consumer product design. The importance lies in se
         maintaining general structural integrity and aesthetic appeal.
 - Collaboration.
   - In complex projects, teams need to coordinate and work simultaneously. Having a consistent and
-        precise model ensures that everyone is aligned, reduces miscommunication and enhances
+        precise model ensures that everyone is aligned, reduces miscommunication, and enhances
         collaboration across various disciplines.
 
 Overall, consistent precision modeling underpins innovation and efficiency in industries where
@@ -521,7 +521,7 @@ tolerance is a fundamental challenge for a CAD kernel.[^2]
 
 CAD kernels typically store and evaluate geometry using finite-precision floating-point numbers.
 Modeling tolerances account for rounding errors and geometric approximations, such as fitted
-intersection curves. Arbitrary-precision arithmetic can reduce rounding error, but requires more
+intersection curves. Arbitrary-precision arithmetic can reduce rounding error but requires more
 memory and computation as precision increases. It does not eliminate every source of approximation
 or make all numerical calculations exact.[^3]
 
