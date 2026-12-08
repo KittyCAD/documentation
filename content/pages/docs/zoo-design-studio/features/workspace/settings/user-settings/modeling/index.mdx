@@ -102,13 +102,15 @@ Notes:
 Releasing Ctrl, Left, or Right after rotation while keeping Middle held switches to zoom.
 Release Middle and press it again to start a fresh gesture.
 
-CATIA overrides **Camera Orbit**: rotation is spherical inside a central oval and trackball outside
-it, switching as the cursor crosses the boundary. The oval spans 80% of the scene's width and height.
-The blue oval below illustrates this region; the boundary is not drawn in the app.
+CATIA overrides **Camera Orbit**. When rotation starts, a cursor inside the central oval selects
+spherical rotation; a cursor outside selects trackball. That style stays fixed while Middle remains
+held, even if the cursor crosses the oval or you switch to zoom and back. Release Middle to choose
+again. The oval spans 80% of the scene's width and height. The blue oval below illustrates where
+to start each style; the boundary is not drawn in the app.
 
 <FramedImage
   src="/documentation-assets/docs/zoo-design-studio/features/workspace/settings/catia-orbit-boundary.png"
-  alt="Scene screenshot with a blue oval marking the spherical rotation region for CATIA controls; outside the oval uses trackball rotation."
+  alt="Scene screenshot with a blue oval marking where to start spherical rotation for CATIA controls; starting outside selects trackball."
   aspect="1734 / 1382"
   maxHeightPx={460}
 />
@@ -129,8 +131,8 @@ Projection method applied to the 3D view, perspective or orthographic.
 ### Camera Orbit
 
 Choose spherical or trackball rotation. When **Mouse Controls** is set to **CATIA**, this dropdown
-is disabled because CATIA selects the orbit from the cursor position. Your saved Camera Orbit
-preference applies again when you switch to another mouse scheme.
+is disabled because CATIA selects the orbit from the cursor position when rotation starts. Your saved
+Camera Orbit preference applies again when you switch to another mouse scheme.
 
 ### Gizmo Type
 
