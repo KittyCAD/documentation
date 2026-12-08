@@ -3,7 +3,7 @@ title: 'Zoo CAD Engine Overview'
 shortTitle: 'Geometry Engine'
 excerpt: |
     A summary of the motivations and methodologies behind the Zoo CAD Engine.
-coverImage: '/documentation-assets/research/zoo-banner.png'
+coverImage: '/documentation-assets/zoo-banner.png'
 date: '2025-05-20T01:00:00.000Z'
 author:
     name: Mike Farrell & Alyn Rockwood
@@ -186,9 +186,6 @@ polynomially ($N^3$) with the size of the structure you're working on. While var
 optimizations help mitigate this problem, ultimately SDF has a scaling problem that runs up against
 the limited resource of GPU memory needed to run these types of algorithms quickly.
 
-{/* TODO: Address Mike's comment. */}
-{/* Have others review and scrutinize this. Certain ppl will argue against certain points here pretty hard. */}
-
 <figure>
     <img
         alt="Zoo Design Studio: A B-Rep system"
@@ -204,8 +201,6 @@ the limited resource of GPU memory needed to run these types of algorithms quick
 Sweeping a shape about a general trajectory curve is a commonly performed CAD operation. It is no
 trivial task to implement general sweeps for CAD. However it can be helpful to break it down into
 individual steps as a window into how such a feature is implemented within the KittyCAD engine.
-
-{/*GENERAL CASE*/}
 
 Generally speaking a Sweep is a general extrusion of a section curve about a general trajectory
 curve[^1].
@@ -253,8 +248,6 @@ Which yields:
     </figcaption>
 </figure>
 
-{/*SIMPLIFIED CASES*/}
-
 If $T(v)$ is a perpendicular straight line, then $S(u,v)$ simplifies to an extrusion surface with
 $M(v)=i$ for all $v$. Similarly, if $T(v)$ is an arc, then $S(u,v)$ will be the surface of
 revolution.
@@ -280,8 +273,6 @@ Figure 5 and Figure 6 illustrate the case where a sweep simplifies to an extrusi
     />
     <figcaption>Figure 6: Completed sweep (extrusion).</figcaption>
 </figure>
-
-{/*MORE COMPLEX CASES*/}
 
 In the case where $T(v)$ is curved and general, the swept surface can be constructed by a skinned
 interpolation of cross sections.
