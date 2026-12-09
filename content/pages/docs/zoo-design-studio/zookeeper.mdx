@@ -158,13 +158,51 @@ The selector keeps unavailable modes visible so users can see what an upgraded p
   </div>
 </div>
 
-## What's Coming Next
+## Using multiple agents
 
-The agent described above is only the beginning. An upcoming capability will extend both its reach and its usefulness.
+Multiple Zookeepers can work across several projects at the same time. Start a
+task in one project, then open another project and start a task there. Keep
+Design Studio open while the tasks run, otherwise they will stop.
 
-- **Fleets of agents** will make it possible to manage a team of Zookeeper agents working concurrently. Agents can be assigned to different features, components, or projects in parallel, or coordinate to complete a single task faster.
+### From the Projects view
 
-This feature will expand the bandwidth between the designer’s intent and the system that represents it.
+<FramedImage
+  src="/documentation-assets/pages/zookeeper/multi-agent-projects.png"
+  alt="Project cards showing Zookeeper questions, completed tasks, and a follow-up prompt"
+  aspect="966 / 305"
+  maxHeightPx={305}
+/>
+
+Type a prompt at the bottom of a project card and click the send arrow. The card
+will show the current status of the prompt. You can hover over the state to see
+the prompt.  Hover over **Question** to make a quick-response pop up. When the
+task is done, click **Next** to send a follow-up in the same chat.
+
+Additional prompts can be queued by pressing on the plus (+) button.
+
+A prompt can be cancelled by pressing the (x) button.
+
+Projects here are sorted by most recently updated / touched.
+
+### From the Modeling view
+
+<FramedImage
+  src="/documentation-assets/pages/zookeeper/multi-agent-modeling.png"
+  alt="The Modeling drawer showing Zookeeper chats grouped by project"
+  aspect="592 / 937"
+  maxHeightPx={720}
+/>
+
+While modeling, hover over a project thumbnail in the drawer on the right to see
+its chats. Select a chat to open it, or click the new chat button to start a
+separate chat for that project.
+
+You can click on the current project to toggle the chat pane.
+
+A project can have several chats, but only one may run at a time. All chats in a
+project share the same model files.
+
+Projects in the drawer are sorted by most recently updated / touched.
 
 ## CAD as Collaboration
 

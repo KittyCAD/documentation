@@ -7,7 +7,7 @@ A project library is just a way of grouping projects in Zoo Design Studio. The Z
 
 On desktop, there are two kinds of libraries available today:
 - **Local** libraries are views into a folder on your computer. When you open a project from a Local library, you are literally editing your own files. This is good, because we think you should own your files!
-- **Cloud** libraries group projects saved to your Zoo account or owned by your organization. Opening a cloud project loads its files into memory, and edits save directly to the cloud. Use a Local library when you want files stored in a folder on your computer.
+- **Cloud** libraries group projects saved to your Zoo account or owned by your organization. On Home, organization-owned libraries use the shared cloud icon. Opening a cloud project loads its files into memory, and edits save directly to the cloud. Use a Local library when you want files stored in a folder on your computer.
 - We are experimenting with more kinds of libraries, but one that will come soon is a Recents library type, which will simply be a way of grouping the projects you've opened most recently. If you have other ways of sourcing and grouping projects that you would like to see, reach out to us on our [support forum](https://community.zoo.dev/).
 
 When you open Zoo Design Studio as a desktop app, you should see one Local library and one cloud library available to you right away.
@@ -29,11 +29,28 @@ While signed in and online, select **Create cloud library** under **Cloud Librar
 Enter a library name in the Command Bar. **Personal** is the default. Organization admins can
 choose their organization under **Owner**. Review and confirm.
 
+### Rename or describe a cloud library
+
+Open the three-dot menu next to the library name on Home or on its library page. For a library you
+can manage, choose **Rename library** or **Set library description**. In the Command Bar, the
+commands are named **Rename cloud library** and **Set library description**.
+
+The description appears below the library heading and supports Markdown. Submit an empty
+description to clear it.
+
+<FramedImage
+  src="/documentation-assets/docs/zoo-design-studio/features/data-management/project-libraries/cloud-library-actions-dark.webp"
+  alt="Team Designs library in dark mode with a Markdown description, a View-only project badge, and the open actions menu"
+  aspect="970 / 500"
+  maxHeightPx={440}
+/>
+
 ### Delete a cloud library
 
-Right-click the library name on Home or the heading on its library page, then choose **Delete library**. On Home you can also run **Delete cloud library** from the Command Bar.
-
-Delete is available for empty named libraries you own or administer for your active organization. Review and confirm in the Command Bar. **Personal Cloud** and libraries managed by Zoo services stay in place.
+Before deleting a named cloud library you manage, move or delete all its projects. Choose
+**Delete library** from its three-dot menu or run **Delete cloud library** from the Command Bar.
+Review and confirm the deletion. **Personal Cloud** and libraries managed by Zoo services stay in
+place.
 
 ## Create a Project in a Library
 
@@ -45,6 +62,18 @@ For every new project you create, it will be placed in one of your libraries. Yo
   aspect="576 / 244"
   maxHeightPx={320}
 />
+
+### Move cloud projects
+
+To move a cloud project you can edit, right-click its card on Home or on a library page and select
+**Move project**. You can also run **Move project** from the Command Bar on Home, or select it under
+**Library** in the open project's **Share** dialog. Choose a destination cloud library, review the
+change, and confirm.
+
+A move keeps the same project link and version history. To move between personal and organization
+libraries, switch to the relevant organization before starting. Moving into an organization library
+gives its members access. Moving an organization project you created to a personal library removes
+organization access.
 
 ### Duplicate projects
 
