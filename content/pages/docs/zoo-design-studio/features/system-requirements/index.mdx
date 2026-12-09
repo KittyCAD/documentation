@@ -1,6 +1,6 @@
 ---
 title: System Requirements
-excerpt: Supported platforms and Zoo Design Studio Stream behavior in Zoo Design Studio.
+excerpt: Supported platforms, graphics, and connectivity for Zoo Design Studio.
 sidebarPosition: 9
 ---
 
@@ -17,12 +17,13 @@ access operating-system folders and applications.
 - Linux
 - Web browser
 
-## Zoo Design Studio Stream
+## Graphics and Connectivity
 
-[Zoo Design Studio Stream](/docs/zoo-design-studio/features/system-requirements/zoo-stream) runs the
-interactive CAD engine session on our cloud compute infrastructure and streams the rendered viewport
-back to your computer. This means Zoo Design Studio is not limited by the CAD hardware inside your
-local machine, though a stable network connection is still important for responsive modeling.
+Zoo Design Studio renders the 3D viewport on your device by default. The viewport uses WebGPU or
+WebGL 2, and its performance depends on your device's graphics hardware.
+
+Modeling requires an internet connection. The Zoo Geometry Engine runs in the cloud and computes
+the geometry displayed in the viewport.
 
 ## Platform Differences
 
