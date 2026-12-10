@@ -1,0 +1,42 @@
+---
+title: Mirror
+excerpt: Create mirrored sketch elements about a line and preserve their symmetric mates.
+sidebarPosition: 10
+---
+
+Mirror creates reflected copies of selected sketch elements and keeps each copy paired with its
+original. The axis can be any line in the sketch, including an offset or angled construction line.
+Points, lines, arcs, circles, and control point splines are supported.
+
+1. Select the elements to copy while editing a sketch block.
+2. Choose **Mirror** from the constraints menu.
+3. Click the line that defines the mirror axis.
+
+To add source elements while the tool is active, hold Ctrl on Windows or Linux, or Command on macOS,
+while clicking. An unmodified click on a separate line confirms the axis. Area selection can also
+collect source elements.
+
+Select the mirror constraint badge and choose **Break mirror** to dissolve the group. The geometry
+stays in place, and every surviving original/copy pair retains symmetric point constraints with
+respect to the same axis. Deleting an element from either side also dissolves its group and preserves
+the other surviving pairs. Deleting the axis removes these relationships.
+
+Surviving endpoints retain their coincident joints when the group is broken, including when an
+original segment is deleted and its mirrored copy remains in the sketch.
+
+Break the mirror group before trimming one of its members or its axis.
+
+In KCL, a mirror group records explicit original/copy pairs:
+
+```kcl
+@settings(kclVersion = 3.0)
+profile = sketch(on = XY) {
+  axis = line(start = [0mm, -10mm], end = [0mm, 10mm], construction = true)
+  original = line(start = [5mm, 1mm], end = [7mm, 3mm])
+  copy = line(start = [var -5mm, var 1mm], end = [var -7mm, var 3mm])
+  mirror([[original, copy]], axis = axis)
+}
+```
+
+For existing pairs that need a symmetry relationship, see
+[Symmetry](/docs/zoo-design-studio/features/3d-design/parametric-modeling/sketching/constraints/symmetry).
