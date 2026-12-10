@@ -4,7 +4,8 @@ excerpt: Import geometry and project data into Zoo Design Studio.
 sidebarPosition: 0
 ---
 
-Bring external CAD files, 3D models, and KCL code into Zoo Design Studio in two steps:
+To bring external CAD files, 3D models, or KCL code into an existing project, follow the two steps
+below. To create a project from a folder or ZIP archive, see [Import a project](#import-a-project).
 
 1. [Add files to your project](#add-file-to-project) using drag and drop, the Local Drive picker, or KCL Samples.
 2. [Import a file into your model](#import-into-a-model) using the **Import** command.
@@ -27,6 +28,36 @@ model's KCL code so its geometry can appear in the Scene.
     </div>
 </div>
 
+## Import a project
+
+**Import project** creates a new project in a library from a folder or ZIP archive. The source
+needs at least one `.kcl` file. A `project.toml` file is optional.
+
+1. Select **Import project** on Home or run it from the Command Bar. On desktop, you can also
+   choose **File → Import Project**.
+2. Under **Project source**, select **Browse** to choose a folder, or drag a folder or ZIP onto
+   the field.
+
+   <FramedImage
+     src="/documentation-assets/docs/zoo-design-studio/features/data-management/import/project-source-dark.webp"
+     alt="Import project command in dark mode showing Project source, Browse, and the folder or ZIP drop instructions"
+     aspect="596 / 220"
+     maxHeightPx={220}
+   />
+
+3. Choose a destination under **Library** if prompted, then review and confirm. The browser
+   supports cloud libraries. The desktop app also supports Local libraries.
+
+You can start the same command by dropping a folder or ZIP into a library’s project area on Home
+or on its library page. This preselects the source and destination.
+
+<FramedImage
+  src="/documentation-assets/docs/zoo-design-studio/features/data-management/import/library-zip-drop-dark.webp"
+  alt="Workshop Designs library outlined in blue in dark mode while a ZIP is dragged over its project area"
+  aspect="964 / 489"
+  maxHeightPx={420}
+/>
+
 ## Add File to Project
 
 Choose one of the methods below to add files from your computer or the sample library.
@@ -39,8 +70,8 @@ Drag and drop and the **Local Drive** picker are available in both the browser a
 3. Drag supported files or folders from your computer's file manager (such as Finder or Windows File Explorer) into **Project Files**. Drop them onto a project folder to add them there.
 4. Confirm that the files appear in **Project Files**.
 
-For ZIP archives, unzip them on your computer first, then drag the extracted files and folders into
-**Project Files**. Keep the folder structure intact so relative file references continue to work.
+To add files from a ZIP to an open project, unzip it first. Drag the extracted files and folders
+into **Project Files**. Keep the folder structure intact so relative file references continue to work.
 
 ### Local Drive Picker
 
