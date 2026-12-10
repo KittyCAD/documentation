@@ -16,6 +16,10 @@ The returned arrays are ordered by instance. `instances[0]` contains the origina
 `instances[1][0]` is the first source element in the second instance. These references can be used
 in ordinary sketch constraints.
 
+A closed boundary can include original and patterned segments. Exit the sketch, choose a solid
+feature such as **Extrude**, and select the enclosed region. The generated KCL uses indexed references to
+the pattern instances, so the feature stays linked to the pattern.
+
 Original elements stay where they were drawn. Choosing a guide does not move them to its start
 or onto its curve. Add an ordinary coincident constraint or dimension when that relationship is wanted.
 
