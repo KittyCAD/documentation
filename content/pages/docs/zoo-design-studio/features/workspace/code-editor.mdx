@@ -17,6 +17,38 @@ It also opens project text files selected in the
 - Edit UTF-8 project text files up to 1 MiB with automatic saving. Markdown files have syntax
   highlighting; other non-KCL text files use plain text editing.
 
+## Saving and renaming in the project shell
+
+With the experimental project shell enabled, new files start as Untitled buffers.
+Before the first save, the tab's mode menu offers every available editor mode.
+After saving, the filename determines which modes remain available.
+
+Press **Cmd+S** (macOS) or **Ctrl+S** (Windows/Linux) to save an Untitled buffer.
+Enter a path relative to the open project, such as `parts/drafts/notes.md`, then
+press **Enter**. Missing folders are created automatically. Press **Escape** or
+click away to cancel and keep the draft.
+
+If the name has no extension, the selected mode suggests one. For example,
+saving as `notes` in Markdown mode creates `notes.md`. If neither the mode nor
+the editor language provides a filename hint, `.kcl` is added. Newly saved files
+appear in **Open Editor** without reopening the project.
+
+Double-click an editor tab, or press **F2** with the editor or its tab focused,
+to rename its file using the same path input. Renaming moves the underlying file
+and keeps unsaved edits and editor history. It also creates missing folders in
+the destination path. Renaming the project's configured default file updates
+its path in `project.toml`, preserving other unsaved settings edits and their
+undo history.
+
+First saves and renames must stay inside the project and cannot replace an
+existing file. Paths containing hidden files or folders, such as `.notes.md` or
+`.drafts/notes.md`, are rejected. If the path is invalid or the file operation
+fails, correct the path and try again. If the file moves but updating
+`project.toml` fails, the app reports that settings error separately.
+
+These workflows apply to local and cloud projects. Save and Rename shortcuts can
+be remapped or unbound in **Keyboard Shortcuts**.
+
 ## What You Cannot Do
 
 - Treat point-and-click edits as separate from code. In Zoo Design Studio, KCL remains the source
