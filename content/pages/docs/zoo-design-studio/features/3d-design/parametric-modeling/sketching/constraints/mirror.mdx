@@ -8,13 +8,14 @@ Mirror creates reflected copies of selected sketch elements and keeps each copy 
 original. The axis can be any line in the sketch, including an offset or angled construction line.
 Points, lines, arcs, circles, and control point splines are supported.
 
-1. Select the elements to copy while editing a sketch block.
-2. Choose **Mirror** from the constraints menu.
-3. Click the line that defines the mirror axis.
+1. While editing a sketch block, choose **Mirror** from the constraints menu. Preselected elements are kept.
+2. Hold Shift and select the elements to copy, then release Shift to choose an axis.
+3. Click a separate line that defines the mirror axis.
 
-To add source elements while the tool is active, hold Ctrl on Windows or Linux, or Command on macOS,
-while clicking. An unmodified click on a separate line confirms the axis. Area selection can also
-collect source elements.
+The prompt stays on source selection while Shift is held, so clicking a line adds it to the sources
+instead of confirming the axis. Press Shift again to add more source elements. Ctrl on Windows or
+Linux, or Command on macOS, also adds source elements. An unmodified click on a separate line confirms
+the axis. Area selection can also collect source elements. Escape leaves the tool.
 
 Select the mirror constraint badge and choose **Break mirror** to dissolve the group. The geometry
 stays in place, and every surviving original/copy pair retains symmetric point constraints with
