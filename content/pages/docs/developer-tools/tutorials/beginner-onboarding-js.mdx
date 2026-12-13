@@ -85,6 +85,11 @@ send modeling commands, and provide TypeScript types. Export responses are
 binary MsgPack messages, so the script uses `@msgpack/msgpack` to decode the
 exported STEP file. Node.js provides the native WebSocket runtime.
 
+If you use the native `WebSocket` API without `@kittycad/lib`, send the text
+frame `{"type":"headers","headers":{"Authorization":"Bearer YOUR-API-TOKEN"}}`
+as soon as the connection to `/ws/modeling/commands` opens, before sending any
+commands. The `token` query parameter does not authenticate the session.
+
 ## Write the script
 
 Create a file named `create_green_cube.ts` and paste in this script:
