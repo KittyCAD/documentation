@@ -23,3 +23,5 @@ Ask usage questions and send us feedback in [Discussions](https://github.com/Kit
 
 Report bugs or search for existing feature requests in our [issue
 tracker](https://github.com/KittyCAD/cli/issues)
+
+For direct help from the Zoo team, email [support@zoo.dev](mailto:support@zoo.dev).
