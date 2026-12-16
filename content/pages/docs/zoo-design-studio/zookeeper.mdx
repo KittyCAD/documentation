@@ -219,6 +219,37 @@ project share the same model files.
 
 Projects in the drawer are sorted by most recently updated / touched.
 
+## Migrate to latest KCL version
+
+Zookeeper can migrate your KCL 2.0 project to KCL 3.0 **for free**, without
+using your Credits.
+
+The **Migrate to KCL 3** button appears when the file you run declares
+`kclVersion = 2.0`.
+
+<FramedImage
+  src="/documentation-assets/pages/zookeeper/migrate-to-kcl-3.png"
+  alt="Zookeeper chat panel with the Migrate to KCL 3 button next to the send arrow"
+  aspect="832 / 376"
+  maxHeightPx={188}
+/>
+
+Zookeeper updates your project, including imported KCL files, and compares
+the migrated model's geometry with the original. For details about the
+language changes, see [Migrating to KCL 3.0](/docs/kcl-lang/migrating-to-kcl-3).
+
+> You can make up to five migration attempts across all your projects in any
+> 24-hour period. Attempts that fail final validation don't count toward this
+> limit. Restoring does not refund a migration attempt. Follow-up prompts are
+> billed normally.
+
+### Restore your original files
+
+You can undo a migration until you send another prompt in the same project.
+In the migration chat, select **Restore original files**, then **Restore files**.
+This undoes all changes to the original files since migration began, including
+your edits and any partial changes from a failed or canceled migration.
+
 ## CAD as Collaboration
 
 Taken together, these capabilities change how CAD systems are used.
