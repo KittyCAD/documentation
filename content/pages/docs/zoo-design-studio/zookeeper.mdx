@@ -49,6 +49,39 @@ The value here is coordination. Conversation captures intent explicitly, instead
 
 In traditional workflows, much of this context is lost—buried in meeting notes, emails, or institutional memory. By treating conversation as a first-class interface, we can keep intent close to the geometry it informs.
 
+## Migrate to KCL 3
+
+Zookeeper can migrate your KCL 2.0 project to KCL 3.0 **for free**, without
+using your Zookeeper credits.
+
+Open the project in Zoo Design Studio and select **Migrate to KCL 3** in the
+Zookeeper chat panel. The button appears when the file you run declares
+`kclVersion = 2.0`.
+
+<FramedImage
+  src="/documentation-assets/pages/zookeeper/migrate-to-kcl-3.png"
+  alt="Zookeeper chat panel with the Migrate to KCL 3 button next to the send arrow"
+  aspect="832 / 376"
+  maxHeightPx={188}
+/>
+
+Zookeeper updates your project, including imported KCL files, and compares
+the migrated model's geometry with the original. For details about the
+language changes, see [Migrating to KCL 3.0](/docs/kcl-lang/migrating-to-kcl-3).
+
+> You can make up to five migration attempts across all your projects in any
+> 24-hour period. Attempts that fail final validation don't count toward this
+> limit. Follow-up prompts are billed normally.
+
+### Restore your original files
+
+Zookeeper edits files as it works, so you may see changes even if you cancel
+or the migration fails. To undo the changes, select **Restore original files**
+in the same chat, then **Restore files**. This also overwrites any later edits
+to those files.
+
+The restore option disappears when you send another prompt in the project.
+
 ## Turning Intent into Geometry
 
 Conversation alone does not make a part.
