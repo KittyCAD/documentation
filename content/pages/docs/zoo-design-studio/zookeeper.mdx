@@ -75,12 +75,13 @@ language changes, see [Migrating to KCL 3.0](/docs/kcl-lang/migrating-to-kcl-3).
 
 ### Restore your original files
 
-Zookeeper edits files as it works, so you may see changes even if you cancel
-or the migration fails. To undo the changes, select **Restore original files**
-in the same chat, then **Restore files**. This also overwrites any later edits
-to those files.
+You can undo a migration until you send another prompt in the same project.
+In the chat where you started the migration, select **Restore original files**,
+then **Restore files** to confirm.
 
-The restore option disappears when you send another prompt in the project.
+Restoring undoes all changes to the original files since the migration began.
+This includes your own edits and any partial changes from a failed or canceled
+migration. Zookeeper keeps any new files you added.
 
 ## Turning Intent into Geometry
 
