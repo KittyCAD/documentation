@@ -25,43 +25,43 @@ So why are so many engineering teams wary of E2E tests? And how do we embrace th
 - **Code CAD:** Programmatic design using our [KCL](https://zoo.dev/docs/kcl) modeling language.
 - **Agentic CAD:** Generation and analysis with [Zookeeper](https://zoo.dev/docs/zoo-design-studio/zookeeper), our AI agent.
 
-We write end-to-end tests for all three.
+We write end-to-end tests to verify all three modes work in sync.
 
-Our tests launch real instances of ZDS, interact with the application using actual mouse and keyboard inputs, establish connections to our remote geometry engine, communicate with the machine learning services that power Zookeeper, and verify the resulting behavior and geometry.
+Our tests launch real instances of ZDS, interact with the application using actual mouse and keyboard inputs, establish connections to our remote geometry engine, and communicate with the service that powers Zookeeper.
 
 We do this across multiple operating systems, in web browsers, and using our packaged desktop application.
 
 Both ZDS and KCL are open source, so you don't have to take our word for it. You can explore our application, language implementation, and automated test suites in the [GitHub repository](https://github.com/KittyCAD/modeling-app).
 
-We also write unit tests and use mocks where appropriate. These are valuable tools for verifying individual components, but they aren't a substitute for exercising the entire system. Our customers don't interact with mocked versions of our infrastructure, and neither does our full test suite.
+TODO: remove?) We also write unit tests and use mocks where appropriate. These are valuable tools for verifying individual components, but they aren't a substitute for exercising the entire system. Our customers don't interact with mocked versions of our infrastructure, and neither does our full test suite.
 
-## The end-to-end testing Catch-22
+## The end-to-end testing catch-22
 
 The very things that make E2E tests valuable also make them difficult to run reliably.
 
-A true end-to-end test is nondeterministic by definition. Network latency, resource contention, asynchronous operations, remote service availability, and differences between operating systems can all influence the outcome of a test.
+A true E2E test is nondeterministic by definition. Network latency, resource contention, asynchronous operations, remote service availability, and differences between operating systems can all influence the outcome of a test.
 
-This creates a Catch-22 for engineering teams:
+This creates a catch-22 for engineering teams:
 
 - We need E2E tests to confidently ship reliable software.
 - E2E tests introduce nondeterminism into our CI pipelines.
-- Nondeterministic test failures prevent us from shipping software.
+- Nondeterministic test failures prevent us from shipping.
 
-(TODO: remove) The easiest way out of this situation is to write fewer automated tests and rely on slow, manual release checklists. That is not a reliable way to catch regressions and incompatible with the pace Zoo wants to innovate.
+(TODO: remove?) The easiest way out of this situation is to write fewer automated tests and rely on slow, manual release checklists. That is not a reliable way to catch regressions and incompatible with the pace Zoo wants to innovate.
 
 We experienced this tension firsthand at Zoo. Engineers were manually retrying failed CI jobs, often without knowing whether a failure was related to their changes. We lacked visibility into which tests were causing the most disruption, and we didn't have a good escape hatch when a problematic test prevented otherwise unrelated work from shipping.
 
-Rather than reduce automated testing, we built a service for collecting, analyzing, and acting on automated test results. A public fork of this Test Analysis Bot (TAB) is available in this [GitHub repository](https://github.com/KittyCAD/test-analysis-bot-public).
+Rather than reduce automated testing, we built a service for collecting, analyzing, and acting on automated test results. A public fork of this Test Analysis Bot (TAB) is available as a [GitHub repository](https://github.com/KittyCAD/test-analysis-bot-public).
 
-There are three particularly important ways we use this infrastructure at Zoo.
+There are three particularly important ways we integrate this tool into our testing infrastructure at Zoo.
 
 ## 1. Taking the pulse of our infrastructure
 
-We run our E2E test suites every hour, regardless of whether anyone has changed the code.
+We run our end-to-end test suites every hour, regardless of whether anyone has changed the code.
 
 This serves two purposes: continuously exercising our deployed infrastructure through synthetic user interactions and establishing a historical baseline for the reliability of our tests.
 
-Traditional infrastructure monitoring can tell us whether a service is running, how much memory it's consuming, or how quickly it's responding to requests. Our E2E tests tell us something different: whether someone can actually use our product.
+(TODO: remove?) Traditional monitoring can tell us whether a service is running, how much memory it's consuming, or how quickly it's responding to requests. Our E2E tests tell us something different: whether someone can actually use our product.
 
 By collecting test results over time, TAB gives us visibility into the reliability of our entire test suite. We can identify our least reliable tests, observe changes in failure rates, and prioritize improvements based on how much disruption individual tests are causing.
 
@@ -127,7 +127,7 @@ A change to our geometry engine can introduce a regression in ZDS without a sing
 
 Even with excellent visibility into test reliability, we still need an answer to the original Catch-22: what happens when an unreliable test prevents us from shipping?
 
-Sometimes fixing a problematic test immediately isn't practical. The underlying issue might require a substantial investigation, be caused by a 3rd-party outage, or be completely unrelated to the work an engineer is trying to ship.
+Sometimes fixing a problematic test immediately isn't practical. The underlying issue might need a substantial investigation, stem from a 3rd-party outage, or have nothing to do with the work an engineer is trying to ship.
 
 The traditional escape hatch is to skip or comment out the test. The problem with commented-out tests is that they rot. They stop providing useful information, become incompatible with changes to the application, and are eventually forgotten.
 
@@ -165,15 +165,11 @@ But the complexity of our product is precisely why we invest so heavily in testi
 
 Our testing infrastructure has helped us catch regressions before they reach customers, identify scaling and stability issues, reduce the time engineers spend investigating failures, and focus our efforts on the tests that need the most attention.
 
-It's also become useful beyond ZDS. We use TAB across our geometry engine, machine learning services, API, and website.
-
 In the spirit of building in the open, you can explore the source code for both the product we're testing and the infrastructure we've built to test it:
 
-- [ZDS and KCL](https://github.com/KittyCAD/modeling-app)
-- [TAB](https://github.com/KittyCAD/test-analysis-bot-public)
+- [Zoo Design Studio](https://github.com/KittyCAD/modeling-app)
+- [Test Analysis Bot](https://github.com/KittyCAD/test-analysis-bot-public)
 
 We don't run fewer E2E tests because they're difficult to manage. We build infrastructure that makes it practical to run more of them.
 
-And we continue to ship major new functionality across our entire CAD platform every single week.
-
-Because if we don't test our product, our customers will.
+All of this enables us to continue to ship major new functionality across our entire CAD platform every single week.
