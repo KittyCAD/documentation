@@ -33,7 +33,7 @@ We do this across multiple operating systems, in web browsers, and using our pac
 
 Both ZDS and KCL are open source, so you don't have to take our word for it. You can explore our application, language implementation, and automated test suites in the [GitHub repository](https://github.com/KittyCAD/modeling-app).
 
-TODO: remove?) We also write unit tests and use mocks where appropriate. These are valuable tools for verifying individual components, but they aren't a substitute for exercising the entire system. Our customers don't interact with mocked versions of our infrastructure, and neither does our full test suite.
+(TODO: remove?) We also write unit tests and use mocks where appropriate. These are valuable tools for verifying individual components, but they aren't a substitute for exercising the entire system. Our customers don't interact with mocked versions of our infrastructure, and neither does our full test suite.
 
 ## The end-to-end testing catch-22
 
@@ -47,13 +47,13 @@ This creates a catch-22 for engineering teams:
 - E2E tests introduce nondeterminism into our CI pipelines.
 - Nondeterministic test failures prevent us from shipping.
 
-(TODO: remove?) The easiest way out of this situation is to write fewer automated tests and rely on slow, manual release checklists. That is not a reliable way to catch regressions and incompatible with the pace Zoo wants to innovate.
+(TODO: remove?) The easiest way out of this situation is to write fewer automated tests and rely on slow, manual release checklists. That is not a reliable way to catch regressions, and it's incompatible with the pace at which Zoo wants to innovate.
 
 We experienced this tension firsthand at Zoo. Engineers were manually retrying failed CI jobs, often without knowing whether a failure was related to their changes. We lacked visibility into which tests were causing the most disruption, and we didn't have a good escape hatch when a problematic test prevented otherwise unrelated work from shipping.
 
 Rather than reduce automated testing, we built a service for collecting, analyzing, and acting on automated test results. A public fork of this Test Analysis Bot (TAB) is available as a [GitHub repository](https://github.com/KittyCAD/test-analysis-bot-public).
 
-There are three particularly important ways we integrate this tool into our testing infrastructure at Zoo.
+There are three important ways we integrate this tool into our testing infrastructure at Zoo.
 
 ## 1. Taking the pulse of our infrastructure
 
@@ -87,7 +87,7 @@ This continuous testing has helped us identify scaling and stability issues in o
 
 ### Separating signal from noise
 
-Historical test data becomes particularly valuable when reviewing the results of a Pull Request (PR).
+Historical test data becomes especially valuable when reviewing the results of a Pull Request (PR).
 
 When a test fails on a branch, the first question an engineer usually asks is whether their changes caused the failure. Without historical context, answering that question often involves digging through previous CI runs or simply retrying the failed job and hoping for a different outcome.
 
@@ -125,9 +125,9 @@ A change to our geometry engine can introduce a regression in ZDS without a sing
 
 ## 3. Disable the gate, not the test
 
-Even with excellent visibility into test reliability, we still need an answer to the original Catch-22: what happens when an unreliable test prevents us from shipping?
+Even with excellent visibility into test reliability, we still need an answer to the original catch-22: what happens when an unreliable test prevents us from shipping?
 
-Sometimes fixing a problematic test immediately isn't practical. The underlying issue might need a substantial investigation, stem from a 3rd-party outage, or have nothing to do with the work an engineer is trying to ship.
+Sometimes fixing a problematic test immediately isn't practical. The underlying issue might need a substantial investigation, stem from a third-party outage, or have nothing to do with the work an engineer is trying to ship.
 
 The traditional escape hatch is to skip or comment out the test. The problem with commented-out tests is that they rot. They stop providing useful information, become incompatible with changes to the application, and are eventually forgotten.
 
