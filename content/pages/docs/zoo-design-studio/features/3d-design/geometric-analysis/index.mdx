@@ -1,17 +1,15 @@
 ---
 title: Geometric Analysis
-excerpt: Measure model edges in Zoo Design Studio without changing the model.
+excerpt: Inspect edge lengths, distances, and whole-body properties in Zoo Design Studio.
 sidebarPosition: 6
 ---
 
-Geometric Analysis tools help you inspect model geometry while you work. Use the Measure tool to
-check edge lengths directly in the scene without adding dimensions, editing sketches, or changing
-the KCL source.
+Use Measure to check lengths and distances in the scene or inspect a solid body's surface area,
+volume, and center of mass without changing the model.
 
 ## Open Measure
 
-Click the ruler icon in the lower-right status bar to open Measure. Zoo Design Studio enters measure
-mode and shows a Measure panel in the Modeling Area.
+Click the ruler icon in the lower-right status bar to open the Measure panel in the Modeling Area.
 
 <FramedImage
     src="/documentation-assets/docs/zoo-design-studio/features/3d-design/geometric-analysis/measure-tool-status-bar.webp"
@@ -25,9 +23,11 @@ mode and shows a Measure panel in the Modeling Area.
 
 ## Measure Edge Length
 
-With Measure open, select an edge in the scene. The selected edge is highlighted, and the Measure
-panel shows its length in the current project units. Measure supports both straight edges and curved
-edges such as arcs.
+With Measure open, select one solid edge in the scene. The panel shows the length in the current
+project units. You can measure straight and curved edges, including arcs.
+
+If a visible sketch overlaps the edge, use the eye control on the sketch's row in the Feature Tree
+to hide it. Clear the selection, then select the solid edge again.
 
 <FramedImage
     src="/documentation-assets/docs/zoo-design-studio/features/3d-design/geometric-analysis/measure-straight-edge.webp"
@@ -49,7 +49,17 @@ edges such as arcs.
     Example: Measuring the length of an arc or curved edge
 </div>
 
-## Current Support
+## Measure Distance
 
-Measure currently supports edge length. Support for radius, diameter, area, and volume measurements
-will be added later.
+Select a solid edge or face in the scene, then hold **Shift** and select a second solid edge or face.
+Choose **X**, **Y**, or **Z** in the Measure panel to measure along that axis. When the distance
+varies across the selected geometry, the panel shows the minimum and maximum. **3D** distance is
+unavailable for these selections.
+
+## Measure a Solid Body
+
+With Measure open, click one body in the [Bodies pane](/docs/zoo-design-studio/features/workspace/body-pane)
+below the Feature Tree. The panel shows the body's total surface area, volume, and center of mass
+(**CoM**) in the current project units.
+
+Measure does not report individual face area, radius, or diameter.
