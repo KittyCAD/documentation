@@ -37,7 +37,7 @@ Snapshot a render of a `kcl` file as any supported image format.
    <dd>Which style of camera to use for snapshots<br/>Possible values: <code>ortho | perspective</code><br/>Default value: <code>ortho</code></dd>
 
    <dt><code>--camera-padding</code></dt>
-   <dd>How much padding to use when zooming before the screenshot. Positive padding will zoom out, negative padding will zoom in (and therefore crop). e.g. padding = 0.2 means the view will span 120% of the object(s) bounding box, and padding = -0.2 means the view will span 80% of the object(s) bounding box<br/>Default value: <code>0.1</code></dd>
+   <dd>How much padding to use when zooming before the screenshot. Positive padding will zoom out, negative padding will zoom in (and therefore crop). e.g. padding = 0.2 means the view will span 120% of the object(s) bounding box, and padding = -0.2 means the view will span 80% of the object(s) bounding box. To measure the silhouette's pixel offsets in a PNG with a transparent background, count fully transparent columns from the left (X) and rows from the bottom (Y), even when padding is zero.<br/>Default value: <code>0.1</code></dd>
 
    <dt><code>-d/--debug</code></dt>
    <dd>Print debug info<br/>Default value: <code>false</code></dd>
