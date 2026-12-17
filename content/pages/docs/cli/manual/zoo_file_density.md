@@ -13,7 +13,7 @@ Get the density of an object in a CAD file.
    <dd>The path to the input file. If you pass `-` as the path, the file will be read from stdin</dd>
 
    <dt><code>-s/--src-format</code></dt>
-   <dd>A valid source file format<br/>Possible values: <code>acis | catia | creo | fbx | gltf | inventor | nx | obj | parasolid | ply | sldprt | step | stl</code></dd>
+   <dd>A valid source file format<br/>Possible values: <code>acis | catia | creo | fbx | gltf | inventor | nx | obj | parasolid | ply | sldprt | step | stl | rhino</code></dd>
 
    <dt><code>-m/--material-mass</code></dt>
    <dd>Material mass</dd>
@@ -25,7 +25,7 @@ Get the density of an object in a CAD file.
    <dd>Output format<br/>Possible values: <code>json | yaml | table</code></dd>
 
    <dt><code>-u/--output-unit</code></dt>
-   <dd>Output unit<br/>Possible values: <code>lb-ft3 | kg-m3</code></dd>
+   <dd>Output unit<br/>Possible values: <code>lb:ft3 | kg:m3</code></dd>
 
    <dt><code>-d/--debug</code></dt>
    <dd>Print debug info<br/>Default value: <code>false</code></dd>
