@@ -1,32 +1,24 @@
 ---
 title: From Zoo Design Studio
-excerpt: Upload STEP, STP, or standalone KCL files directly in Zoo Design Studio, or request a quote from a saved KCL project.
+excerpt: Request a quote for one or more KCL parts from a saved Zoo Design Studio project and see which files go to Zoo Cloud.
 sidebarPosition: 1
 ---
 
-Open **Manufacture** in Zoo Design Studio (ZDS).
-You can upload files directly or choose parts from a KCL project.
+In Zoo Design Studio (ZDS), you can request a quote for **KCL models in a project**.
+Your job stays linked to the saved version you submit, even as you keep editing.
 
-## Upload files directly
-
-Drag your files onto **Drop part files here** or select **Choose file** to browse your computer.
-You can upload files without saving or moving a project to Zoo Cloud.
-
-- **STEP or STP:** Choose up to 100 files together, with one solid body per file.
-  If you need several identical parts, add the file once and set the quantity.
-- **Standalone KCL:** Choose one KCL file that runs on its own.
-  If it imports other KCL files or you want to submit several KCL parts together, open the project in ZDS.
-
-For example, to request a quote for a [hinge](/docs/manufacturing/preparing-parts), drop `leaf.step` and `pin.step` together.
-Set the quantity to two leaves and one pin, then [review your request](#request-your-quote).
+Have STEP or STP files? [Upload them to the Zoo Manufacturing web portal](https://zoo.dev/manufacturing/portal), even if you opened them in ZDS.
 
 ## Choose parts from a KCL project
 
-Open the project and select your first KCL model in **Project Files**.
+Open your KCL project in ZDS and choose **Manufacture**.
+If you have just one KCL file, add it to a project first or [upload it on its own through the portal](/docs/manufacturing/requesting-a-quote/web-portal) if it runs without other files.
+
+Select your first KCL model in **Project Files**.
 Use **Add part** to select more models from the same saved version of the project.
 If your design is an assembly, [Zookeeper can help you prepare the individual parts](/docs/manufacturing/preparing-parts#prepare-a-manufacturing-quote-with-zookeeper).
 
-Zoo Manufacturing uses a saved cloud version of your design so you can see exactly what you submitted, even if you keep editing afterward.
+## Which cloud project will I use?
 
 - **If you've submitted this design before**, find the job in **Recent Jobs** and select **Open project**.
   This opens the working design, so check for any edits you've made since your last request.
