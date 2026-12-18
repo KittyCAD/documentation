@@ -1,7 +1,7 @@
 ---
 title: 'Zookeeper: The Conversational CAD Agent For Parametric Modeling'
 shortTitle: 'Zookeeper'
-excerpt: 'How Zookeeper uses KCL, sketch constraints, and feedback from the Zoo CAD engine to preserve design intent as you edit a model.'
+excerpt: 'Zookeeper is the conversational CAD agent built into Zoo Design Studio. Our goal in developing Zookeeper is to speed up CAD workflows, automate the toil in design work, and enable designers and engineers of all skill levels to more efficiently produce manufacturable, high-quality 3D designs.'
 coverImage: '/documentation-assets/meta-images/research-zookeeper.png'
 date: '2026-02-05'
 author:
@@ -12,8 +12,6 @@ ogImage:
 tags: ['Zookeeper']
 ---
 
-*Updated December 18, 2026*
-
 ## Introduction: What is Zookeeper?
 
 Zookeeper is the conversational CAD agent built into Zoo Design Studio. Our goal in developing Zookeeper is to speed up CAD workflows, automate the toil in design work, and enable designers and engineers of all skill levels to more efficiently produce manufacturable, high-quality 3D designs.
@@ -22,65 +20,52 @@ Zoo Design Studio is our flagship 3D CAD application. It hosts a unique and flex
 
 In this article, we will explore the development decisions behind Zookeeper and highlight the challenges in developing a system that automates the design of parametric, 3D boundary representation models.
 
-## Background: Boundary representation (B-Rep) for engineering applications
+## Background: Boundary Representation (B-Rep) for Engineering Applications
 
-A boundary representation (B-Rep) describes the faces, edges, and vertices of a solid and how they connect. For a drilled hole, a CAD engine can represent the wall as a cylindrical surface and the rims as circles. A triangle mesh approximates that same wall with flat facets.
+Many people, particularly those from outside the physical engineering disciplines, associate the phrase "3D model" with a polygonal mesh -- essentially, a collection of connected triangles. CAD tools often use a boundary representation (B-Rep), which describes the faces, edges, and vertices of a solid and how they connect.
 
-![A circle and sphere shown as a boundary representation, an implicit surface, a mesh, and a point cloud.](/documentation-assets/research/zookeeper/geometric_representations.png)
+![A Comparison of Geometry Representation Schemes](/documentation-assets/research/zookeeper/geometric_representations.png)
 
-A machinist can use the cylindrical face to find a bore's axis and diameter. A slicer can use a mesh to prepare a part for 3D printing. Zookeeper itself uses a mesh to screen parts for thin walls or narrow gaps ahead of filament 3D printing or three-axis CNC machining. Our [overview of CAD file formats](/research/a-practical-overview-of-cad-file-formats) explores these tradeoffs.
+Three differences matter when working with these representations in CAD.
 
-Consider a mounting plate 100 mm wide with two holes, each centered 15 mm from the nearest end. If we widen the plate to 120 mm and keep the pair centered, the **design intent** determines where the holes go. To fit an existing frame, the centers must stay 70 mm apart. For brackets that move with the ends of the plate, the centers must stay 15 mm from the ends.
+- **Precision**: A B-Rep can represent a hole with a cylindrical surface and circular edges. A triangle mesh approximates that surface with flat facets.
 
-<ZoomableImage
-  src="/documentation-assets/research/zookeeper/mounting-plate.svg"
-  alt="On the 100 mm plate, hole centers are 70 mm apart and 15 mm from each end. On a 120 mm plate, fixing the spacing gives 25 mm end offsets. Fixing the offsets gives 90 mm spacing."
-  width="760"
-  height="432"
-  triggerClassName="my-6"
-/>
+- **Editing**: Need to adjust a fillet radius or resize a hole? In a parametric model, it's often as straightforward as updating a parameter. The B-Rep alone may omit the original sketch constraints and feature history.
 
-From the plate's B-Rep we can measure the hole spacing and the distance from each hole to the nearest end. The geometry alone leaves open which dimension the designer intended to control. In a parametric model, we can record that decision in the sketch constraints and the expressions that drive them.
+- **Workflow compatibility**: B-Rep is the standard representation for many CAD and CAM tools. Meshes are also widely used for simulation and 3D printing.
 
-## Research: Why is CAD hard to solve with AI?
+## Research: Why is CAD hard to solve with AI
 
-One way to compare approaches to 3D generation is to ask what each model produces. [PointFlow](https://arxiv.org/abs/1906.12320) and [Point-E](https://arxiv.org/abs/2212.08751) generate point clouds. [DreamFusion](https://arxiv.org/abs/2209.14988) optimizes a neural radiance field using guidance from a text-to-image model. [Magic3D](https://arxiv.org/abs/2211.10440) refines a coarse 3D model into a high-resolution textured mesh.
+Progress in Generative AI has accelerated rapidly across all domains in recent years. Before the popularity of the [transformer](https://arxiv.org/abs/1706.03762) architecture, early ML models from the mid-2010s could generate rudimentary images via [Variational Autoencoders](https://arxiv.org/abs/1312.6114) (VAEs) and [Generative Adversarial Networks](https://arxiv.org/abs/1406.2661) (GANs), or could generate short snippets of text via [Recurrent Neural Networks](https://www.cs.toronto.edu/~bonner/courses/2014s/csc321/readings/sutskever2011icml.pdf) (RNNs). 3D model generation lagged behind because it requires more compute to process the additional dimension, and because high-quality annotated training data is harder to curate for 3D models, compared to images and text.
+
+[PointFlow](https://arxiv.org/abs/1906.12320) and [Point-E](https://arxiv.org/abs/2212.08751) generate point clouds. [DreamFusion](https://arxiv.org/abs/2209.14988) optimizes a neural radiance field using guidance from a text-to-image model. [Magic3D](https://arxiv.org/abs/2211.10440) refines a coarse 3D model into a high-resolution textured mesh.
 
 Two approaches to CAD generation illustrate a distinction that matters for editing. [BrepGen](https://arxiv.org/abs/2401.15563) uses transformer-based diffusion to generate a B-Rep directly. [DeepCAD](https://arxiv.org/abs/2105.09492) uses a transformer to generate a sequence of CAD operations, such as sketching a profile and extruding it.
 
-Even if we know the designer sketched two circles and cut them through the plate, we still have to choose how to dimension that sketch. Should the constraint refer to the other hole or to the edge of the plate? A system that can ask about the mating part can use the answer to choose between two equally plausible sketches.
+But using AI to generate geometry is not enough to support the design of real, physical 3D objects. CAD modeling is an intent-based workflow. Designers construct models feature-by-feature, by sketching profiles and extruding them into the third dimension, while defining constraints, dimensions and relationships between sketch segments and 3D bodies. A robust AI system for CAD must be able to generate a coherent design intent, and must be able to produce follow-up edits to the design while preserving the intent. This is why most generative 3D research fails to lead to useful tools for working designers and engineers.
 
 ## Development: From Text-to-CAD to Zookeeper
 
-We initially explored generating B-Reps directly from text. Around the same time, we were developing [KCL](/research/introducing-kcl), the parametric language behind Zoo Design Studio. As large language models got better at writing code, we saw an opportunity. We could give a language model the KCL that defines a part, ask it to edit the code, and run the result in the [Zoo CAD engine](/research/zoo-cad-engine-overview).
+Three years ago, when our team began researching and prototyping our own generative AI solution to complement our [CAD engine](https://zoo.dev/research/zoo-cad-engine-overview) and [3D modeling application](https://zoo.dev/design-studio), we initially pursued direct Text-to-B-Rep generation methods similar to those cited above. Two developments ultimately inspired us to change course: First was the evolution of our first-class design language, [KCL](https://zoo.dev/research/introducing-kcl), as the definition of geometry and design intent in our modeling app. Second was the rising capability and popularity of Large Language Models (LLMs) in 2023. We considered how LLMs were beginning to show accuracy in writing code, how easy it was to prototype and iterate with LLMs, and how LLMs were becoming increasingly widespread and capable at a rapid pace.
 
-We launched [Text-to-CAD](/blog/introducing-text-to-cad) in December 2023. The first version took a prompt and returned a model you could download as a STEP file. In May 2025, [Zoo Design Studio 1.0 brought parametric KCL generation](/blog/whats-new-august) into the modeling environment. You could change a dimension yourself and rebuild the part.
+We launched [Text-to-CAD](/blog/introducing-text-to-cad) in December 2023. The first version took a prompt and returned a model you could download as a STEP file. In May 2025, [Zoo Design Studio 1.0 brought parametric KCL generation](/blog/whats-new-august) into the modeling environment.
 
-The next challenge was handling a follow-up request. Between prompts, you might move a hole in the sketch editor or change a dimension in code. We needed an agent that could inspect the current project, ask about a missing requirement, and try an edit. We shipped Zookeeper in [Zoo Design Studio 1.1.0](https://github.com/KittyCAD/modeling-app/releases/tag/v1.1.0) in December 2025 and [announced it publicly](/blog/announcing-zookeeper) in February 2026.
+As time went on, and conversational agents such as ChatGPT, Claude and Gemini gained popularity, we knew we wanted to evolve Text-to-CAD into a more helpful AI assistant -- one that could be communicated with in a conversational style, as if it were a human teammate, with more flexible modes of understanding and greater agency to reason about intent, take action across the modeling workflow, ask clarifying questions, and iteratively create, modify and validate designs in closer collaboration with the user. We shipped Zookeeper in [Zoo Design Studio 1.1.0](https://github.com/KittyCAD/modeling-app/releases/tag/v1.1.0) in December 2025 and [announced it publicly](/blog/announcing-zookeeper) in February 2026.
 
 ## Implementation: What is an agent?
 
-An agent can use tools in a loop. In Zookeeper, a language model chooses a tool, reads the result, and uses that feedback to decide what to do next. Here's how that can work when you select the mounting plate and give Zookeeper a little more context.
+In the context of AI, the most basic form of an agent is a Machine Learning model that can use tools in a loop. Typically, this loop looks like: Plan -> Act (call tools) -> Observe results -> Update the plan -> Repeat until done. Zookeeper is similar to other agentic programming tools such as Codex and Claude Code, in that it is powered by LLMs with strict context management. Zookeeper differentiates itself from other agents with additional tools for connecting to the Zoo CAD engine, writing, executing and debugging KCL, and analyzing 3D models via visual snapshots and computational tools for engineering, such as center of mass location, mass calculation, and surface area and volume measurements. Zookeeper is designed to behave like an engineer: It searches for and reads documentation as it works, it frequently executes the model to check for errors, and it reviews the geometry via multi-view snapshots.
 
-> Widen this plate to 120 mm. It still needs to bolt to the same frame. Keep the two through holes centered as a pair.
+We are constantly optimizing Zookeeper's toolbox, so for an up-to-date description of its tools, you can prompt Zookeeper to list them:
 
-1. **Read the design.** Design Studio connects your selection to the relevant KCL source. Zookeeper can inspect the sketch, look up dimensions defined in other project files, and consult the KCL documentation. If the sketch already fixes the spacing and centers the pair, changing the width may be enough.
-2. **Express the constraint.** If the sketch instead fixes each end offset at 15 mm, changing the width alone would move the holes apart. Zookeeper can give the spacing its own parameter, `holeSpacing = 70mm`, and drive each end offset with `(plateWidth - holeSpacing) / 2`. At 120 mm wide, that gives 25 mm on each side.
-3. **Run the project.** Zookeeper checks the KCL, executes it in the CAD engine, and reads the sketch constraint report. The solver can flag conflicting constraints or geometry that's still free to move. If the old 15 mm constraint conflicts with the new one, Zookeeper can revise the sketch and run it again.
-4. **Inspect the result.** Zookeeper can request an overview and close-ups from the same run. A view from above helps check the layout. A view from below can reveal that a cut stopped short of the far face. Both a blind hole and a through hole can build successfully.
+![Zookeeper's toolbox](/documentation-assets/research/zookeeper/tools.png)
 
-The engine can also report volume, surface area, and center of mass. Supply a material density with units and you can ask Zookeeper to compare the mass of the original plate with the wider one.
+## Roadmap: What's next
 
-You can record a requirement that applies to every revision in the project's [`AGENTS.md` file](/docs/zoo-design-studio/features/ml-ai/project-instructions). For example, “Keep the mounting holes 70 mm apart so the plate fits the existing frame.” The constraint tells the solver what to preserve. The note tells Zookeeper why.
+Since we published this article in February 2026, we've added support for several of the workflows on our roadmap.
 
-## Roadmap: What's next?
+- You can [**attach images and documents**](/blog/whats-new-mar-2026) to a Zookeeper prompt, including a photo of a sketch or a dimensioned PDF.
+- For **reverse engineering**, Zookeeper can inspect a STEP or STL file and use it as a reference to build a new, editable KCL model. The [imported geometry stays read-only](/docs/zoo-design-studio/features/data-management/import#imported-geometry-behavior). Zookeeper infers the parameters and constraints, so check critical dimensions against the source.
+- [**Multi-chat**](/docs/zoo-design-studio/zookeeper#using-multiple-agents) lets you run tasks in parallel across projects while Zoo Design Studio stays open. Chats in the same project share model files, so only one can run at a time.
 
-When we published this article in February 2026, image attachments were next on our roadmap. You can now [attach a photo of a sketch or a dimensioned PDF](/blog/whats-new-mar-2026) to a prompt.
-
-If you have a STEP or STL model of the plate, Zookeeper can inspect it from several angles and use it as a reference to build a new, editable KCL model. The [imported geometry stays read-only](/docs/zoo-design-studio/features/data-management/import#imported-geometry-behavior). The original feature history may be missing. Zookeeper has to infer the new sketch constraints, so tell it which dimensions matter and check them against the source.
-
-To explore both mounting arrangements in parallel, use [Multi-chat](/docs/zoo-design-studio/zookeeper#using-multiple-agents) with a separate project for each variant. Keep Design Studio open while the tasks run. Chats in the same project share the model files, so only one can run at a time.
-
-How should we evaluate a reconstruction when several models match the reference? One useful test is to change a dimension again. Widen both plates to 140 mm and measure the results. On the frame version, check that the hole centers are still 70 mm apart and now 35 mm from each end. On the bracket version, the centers should stay 15 mm from each end, now 110 mm apart. That second edit reveals which design intent each model captured.
-
-[Try Zookeeper in Zoo Design Studio](/design-studio) or explore the [Zookeeper guide](/docs/zoo-design-studio/zookeeper).
+[Follow us](https://x.com/zoodotdev) for updates, or try [Zoo Design Studio](https://zoo.dev/design-studio) for free to get started with Zookeeper.
