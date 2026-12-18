@@ -14,7 +14,8 @@ If the STEP or STP file is the one you want made, [upload it to the web portal](
 
 ## Choose parts from a KCL project
 
-Open your KCL project in ZDS and choose **Manufacture**.
+Open your KCL project in ZDS and click **+** in the **Manufacturing** pane to start a new quote.
+This opens **Parts** in the **Manufacture** workspace with no model selected.
 Even if you have just one KCL file, add it to a project first.
 If you prefer to use the [web portal](/docs/manufacturing/requesting-a-quote/web-portal), export the part as STEP.
 
@@ -44,7 +45,10 @@ New quote requests go through **Parts → Shipping → Review**.
    For [threaded holes](/docs/manufacturing/preparing-parts#threaded-holes-and-drawings), include the thread callouts in the PDF.
    **Do not model the threads themselves.**
    Select **Add part** to add the configured part to the job.
-   Repeat for each part from the same saved project version, then select **Next**.
+   Repeat for each distinct model from the same saved project version.
+   For more copies of a part you've already added, select its row, change **Quantity**, and choose **Save part**.
+   Each model file appears once in the job.
+   When the list is ready, select **Next**.
 2. **Shipping:** Enter or select a delivery address and choose a shipping option for the job.
    Select **Next** to continue to Review.
 3. **Review:** Check the parts, drawings, and delivery details.
