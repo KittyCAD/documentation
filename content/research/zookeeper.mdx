@@ -56,14 +56,41 @@ As time went on, and conversational agents such as ChatGPT, Claude and Gemini ga
 
 An agent uses tools in a loop. In Zookeeper, a language model chooses a tool, reads the result, and uses that feedback to decide what to do next.
 
-Suppose you select a mounting plate in Zoo Design Studio. It's 100 mm wide and 6 mm thick, with two through holes along its centerline. Each hole center is 15 mm from the nearest end.
+Suppose you select a mounting plate in Zoo Design Studio. It's 100 mm wide, 40 mm deep, and 6 mm thick. Two through holes, each 12 mm in diameter, lie along the plate's centerline. Each hole center is 15 mm from the nearest end.
 
-> Make this plate 120 mm wide and 10 mm thick. Keep the holes centered as a pair with the same spacing so they fit the existing frame. Both holes still need to go all the way through.
+> Make this plate 120 mm wide and 10 mm thick. Leave the depth at 40 mm. Keep the two through holes centered as a pair, with the same diameter and spacing so the plate fits the existing frame.
 
 1. **Read the design.** Design Studio links your selection to the relevant KCL source. Zookeeper can trace the dimensions through the project files and consult the KCL documentation. In this sketch, the two 15 mm offsets put the hole centers 70 mm apart. Widening the plate with those offsets fixed would move the centers 90 mm apart.
 2. **Edit the KCL.** Zookeeper can preserve the original spacing by setting `holeSpacing = 70mm` and replacing the fixed offsets with `(plateWidth - holeSpacing) / 2`, which gives 25 mm on each side of the wider plate.
 3. **Run the project.** Zookeeper executes the KCL in the Zoo CAD engine and reads the sketch constraint report. If the solver finds conflicting constraints or geometry that's still free to move, Zookeeper can revise the sketch and run it again. A sketch with the wrong spacing can still be fully constrained, so Zookeeper also needs to check the dimensions against your request.
 4. **Inspect the geometry.** Zookeeper can request an overview and close-ups from the same run. A hole cut to a fixed depth of 6 mm would still look correct from above. A view from below would reveal the missing opening. Zookeeper can then tie the cut depth to the plate thickness parameter, rerun the project, and inspect the result.
+
+These snapshots from the Zoo CAD engine show both versions at the same scale. The plate grows by 10 mm at each end while the hole centers stay 70 mm apart. The captions list width × depth × thickness.
+
+<div className="my-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
+  <figure style={{ margin: 0, minWidth: 0 }}>
+    <ZoomableImage
+      src="/documentation-assets/research/zookeeper/plate-before.png"
+      alt="Original plate, 100 mm wide, 40 mm deep and 6 mm thick, with two 12 mm through holes on 70 mm centers and a 0.1 mm top face flatness callout."
+      width="1800"
+      height="1280"
+    />
+    <figcaption><strong>Before</strong> · 100 × 40 × 6 mm</figcaption>
+  </figure>
+  <figure style={{ margin: 0, minWidth: 0 }}>
+    <ZoomableImage
+      src="/documentation-assets/research/zookeeper/plate-after.png"
+      alt="Revised plate, 120 mm wide, 40 mm deep and 10 mm thick, with the same two 12 mm through holes on 70 mm centers and the same 0.1 mm flatness callout."
+      width="1800"
+      height="1280"
+    />
+    <figcaption><strong>After</strong> · 120 × 40 × 10 mm</figcaption>
+  </figure>
+</div>
+
+Both views include the same geometric dimensioning and tolerancing (GD&T) callout for [flatness](/docs/kcl-std/functions/std-gdt-flatness). In this example, the boxed `.1` specifies that the finished top face must fit between two parallel planes 0.1 mm apart.
+
+<a href="/documentation-assets/research/zookeeper/mounting-plate.kcl" download="mounting-plate.kcl">Download the KCL model</a> and set `revised` to `false` for the original plate or `true` for the wider one.
 
 The engine can also report volume, surface area, and center of mass. If you supply a material density with units, you can ask Zookeeper to compare the mass of the two versions.
 
