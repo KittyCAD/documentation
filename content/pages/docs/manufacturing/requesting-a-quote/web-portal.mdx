@@ -1,10 +1,10 @@
 ---
 title: From the web portal
-excerpt: Upload multiple STEP or STP parts or one standalone KCL file to request a Zoo Manufacturing quote without Zoo Design Studio.
+excerpt: Upload one or more STEP or STP files to request a Zoo Manufacturing quote without Zoo Design Studio.
 sidebarPosition: 2
 ---
 
-Use the [Zoo Manufacturing web portal](https://zoo.dev/manufacturing/portal) for STEP or STP files, or to upload a standalone KCL file without opening Zoo Design Studio.
+Use the [Zoo Manufacturing web portal](https://zoo.dev/manufacturing/portal) to request a quote for STEP or STP files.
 You choose exactly which files to upload, so the rest of your project can stay where it is.
 
 > **Tip:** If your STEP file is an unchanged export of a KCL design, you can [request a quote from the KCL project in Studio](/docs/manufacturing/requesting-a-quote/zds).
@@ -12,11 +12,9 @@ You choose exactly which files to upload, so the rest of your project can stay w
 
 ## Which files should I upload?
 
-- **STEP or STP:** Upload one file per part, with one solid body in each file.
-  You can include up to 100 parts in one job.
-- **KCL:** You can upload one KCL file if it runs on its own.
-  If it needs other files, or you'd like to include several models, export each part as STEP and check the exported models first.
-  You can't mix KCL and STEP files in the same upload.
+Upload one STEP or STP file per distinct part, with one solid body in each file.
+You can include up to 100 parts in one job.
+If you're starting with KCL, export each finished part as STEP and check the exported models before uploading.
 
 For the [hinge example](/docs/manufacturing/preparing-parts), upload `leaf.step` and `pin.step` together.
 Set the quantity to two for the leaf and one for the pin.
