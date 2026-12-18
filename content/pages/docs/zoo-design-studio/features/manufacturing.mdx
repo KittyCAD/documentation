@@ -1,30 +1,26 @@
 ---
 title: Request a manufacturing quote
-excerpt: Prepare one or more parts in Zoo Design Studio, choose a saved project, and request a quote from Zoo Manufacturing.
-sidebarPosition: 3
+excerpt: Prepare parts with Zookeeper, request a Zoo Manufacturing quote in Studio or online, and authorize an AI agent to submit STEP, STP, or KCL files.
+sidebarPosition: 4
 ---
 
-Open **Manufacture** in Zoo Design Studio (ZDS) to request a quote for one or more parts.
+Request a quote for one or more parts from **Zoo Manufacturing**.
+You can submit from [Zoo Design Studio (ZDS)](#request-a-quote-in-zoo-design-studio) or upload files directly to the [Zoo Manufacturing web portal](https://zoo.dev/manufacturing/portal).
+If you use an AI agent with browser access, see [how to submit on someone’s behalf](#request-a-quote-with-an-ai-agent).
 Requesting a quote does not place an order.
-These instructions apply to versions of ZDS with the **Zoo Manufacturing** workspace controls.
 
-## Choose the right project
+## Prepare a manufacturing quote with Zookeeper
 
-Zoo Manufacturing uses a saved cloud version so you can see exactly what you submitted.
-If you have already submitted this design, find the job under **Recent Jobs** and select **Open project**.
-This opens the working project, which can be newer than the submitted version.
-Check the model before you request another quote.
+[Zookeeper](/docs/zoo-design-studio/zookeeper) can help you identify the parts to make, organize your KCL project, and check what to select.
+Open your project in ZDS and try asking:
 
-- **Local project:** **Save and submit** creates a separate cloud project from the saved files and requests a quote.
-  Save any edits you want included first.
-  Review the file count: the copy includes project files you didn't select as parts.
-  Your local folder stays on your computer and does not sync with the cloud copy.
-  Continue working in the cloud project that opens after submission.
-  Submitting again from the local folder can create another copy.
-- **Personal Cloud:** If you are submitting on your own account, save your changes and use the existing cloud project.
-  You don't need another copy.
+> Help me prepare this hinge for a Zoo Manufacturing quote.
+> I need two identical leaves and one pin.
+> Check which files produce one solid each, keep the assembly working, and tell me which files and quantities to select.
+> Ask me before editing anything.
 
-If ZDS asks you to choose an **Organization library**, [check who will own the project](/docs/zoo-design-studio/features/data-management/project-libraries#manufacturing-and-project-ownership) before confirming.
+Review the proposed parts and any checks Zookeeper couldn't complete.
+You choose the destination and submit the request in ZDS.
 
 ## Prepare the parts
 
@@ -44,14 +40,34 @@ For example, a hinge with two identical leaves and one pin needs two part files:
 
 These filenames are examples.
 If your `main.kcl` already produces just the part you need, use it directly.
-For a new KCL job, choose models from the same saved project version.
+For a new KCL job in ZDS, choose models from the same saved project version.
 KCL helpers in the project can supply shared geometry and dimensions.
 For imported CAD geometry, use individual STEP or STP files in the upload flow rather than a KCL wrapper.
 Keep those uploads separate from saved KCL selections.
 
-## Request the quote
+## Request a quote in Zoo Design Studio
 
-1. In **Manufacture**, select your first model and use **Add part** for each additional model.
+### Choose the right project
+
+ZDS uses a saved cloud version so you can see exactly what you submitted.
+If you have already submitted this design, find the job under **Recent Jobs** and select **Open project**.
+This opens the working project, which can be newer than the submitted version.
+Check the model before you request another quote.
+
+- **Local project:** **Save and submit** creates a separate cloud project from the saved files and requests a quote.
+  Save any edits you want included first.
+  Review the file count: the copy includes project files you didn't select as parts.
+  Your local folder stays on your computer and does not sync with the cloud copy.
+  Continue working in the cloud project that opens after submission.
+  Submitting again from the local folder can create another copy.
+- **Personal Cloud:** If you are submitting on your own account, save your changes and use the existing cloud project.
+  You don't need another copy.
+
+If ZDS asks you to choose an **Organization library**, [check who will own the project](/docs/zoo-design-studio/features/data-management/project-libraries#manufacturing-and-project-ownership) before confirming.
+
+### Select parts and submit
+
+1. Open **Manufacture** in ZDS, select your first model, and use **Add part** for each additional model.
 2. Check the material, finish, quantity, notes, and optional supporting PDFs for each part.
 3. Enter or select a delivery address and choose shipping.
 4. Select **Submit** or **Review job**, depending on your starting point.
@@ -64,11 +80,12 @@ Your project may have been saved even if the request did not finish.
 
 ## Submit through the web portal
 
-If you can't find **Manufacture** or can't finish in ZDS, sign in to [your manufacturing jobs](https://zoo.dev/account/manufacturing) with the same account first.
-If the job is listed, open it there instead of submitting a second request.
+If you prefer to submit without ZDS, use the [Zoo Manufacturing web portal](https://zoo.dev/manufacturing/portal).
+You can upload individual parts without copying or moving your entire project.
 
-1. Open the [Zoo Manufacturing portal](https://zoo.dev/manufacturing/portal).
-2. If the form accepts multiple files, upload one **STEP** or **STP** model per distinct part, up to 100 parts in a single job.
+1. Sign in to the portal.
+   If you already tried to submit, check [your manufacturing jobs](https://zoo.dev/account/manufacturing) under the same account before trying again.
+2. Upload one **STEP** or **STP** model per distinct part, up to 100 parts in a single job.
    Each file must contain one solid body.
    For the hinge example, upload `leaf.step` and `pin.step` together and set their quantities to 2 and 1.
    Do not upload the assembly.
@@ -82,15 +99,30 @@ If the job is listed, open it there instead of submitting a second request.
    Review each model, drawing and quantity, then select **Submit Job**.
    Check [your jobs](https://zoo.dev/account/manufacturing) for confirmation.
 
-**Only see a single-model upload?**
-Submitting each file separately creates separate jobs.
-If you need one multi-part quote, return to ZDS or contact support before splitting the request.
+### Request a quote with an AI agent
+
+An AI agent with browser access can follow the [web portal steps](#submit-through-the-web-portal) on behalf of a user who authorizes it.
+Have the user sign in directly and confirm which files may be uploaded.
+
+1. Confirm whether the user wants a new quote or a revision of an existing job.
+   For a revision, open the existing job.
+2. Show the user one row per part with the filename, quantity, material, finish, notes, and any drawing.
+   Ask for missing choices and have the user confirm delivery and shipping in the portal.
+3. Get approval for the exact quote request before selecting **Submit Job**.
+   Permission to request a quote does not authorize a purchase.
+4. Report the confirmed job link or identifier to the user.
+   If confirmation is missing, check [manufacturing jobs](https://zoo.dev/account/manufacturing) before retrying.
+   Stop if the result is still uncertain.
+
+## Change an existing job
+
+### Web portal
 
 Uploading a new job does not revise an existing cloud-linked job.
 To revise an eligible multi-part upload, open the existing job and replace only the files that changed.
 Confirm that any PDFs you keep still match the replacement model.
 
-## Change an existing job
+### Zoo Design Studio
 
 Saving an edit in ZDS does not update a submitted job.
 Open the linked cloud project, make your changes, and save them.
