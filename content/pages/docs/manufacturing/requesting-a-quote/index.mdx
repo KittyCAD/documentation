@@ -4,11 +4,24 @@ excerpt: Choose how to submit a Zoo Manufacturing quote request from a saved pro
 sidebarPosition: 2
 ---
 
-Choose the [Zoo Manufacturing web portal](https://zoo.dev/manufacturing/portal) for STEP or STP files, even if they're already in a Zoo Design Studio (ZDS) project.
-You don't need to create, copy, or move a project to upload them.
+If you designed your part in KCL, you can skip the export!
+[Request a quote in Zoo Design Studio (ZDS)](/docs/manufacturing/requesting-a-quote/zds) using the saved KCL model.
+Your job stays linked to the version you submitted, so you can revise it later without exporting another file.
 
-In [ZDS](/docs/manufacturing/requesting-a-quote/zds), you request a quote from a saved KCL project.
-That way you can keep editing your design and come back to the same project for revisions.
+If you already have a STEP or STP file from a supplier or another CAD tool, [upload it directly to the Zoo Manufacturing web portal](https://zoo.dev/manufacturing/portal).
+You don't need to create, copy, or move a project.
+
+## Choosing between KCL and STEP
+
+Suppose you have both `bracket.kcl` and `bracket.step`.
+Which one has the changes you want made?
+
+- If the STEP is an unchanged export of the KCL design you want, select `bracket.kcl` in ZDS.
+- If you edited the STEP elsewhere and those changes are only in `bracket.step`, upload that file to the portal.
+- If your KCL model imports STEP geometry, [export the finished part](/docs/manufacturing/preparing-parts#prepare-step-files-for-the-web-portal) and use the portal.
+
+If you're unsure, open both models and check the features and dimensions that matter to you.
+Matching filenames alone can't tell you which version to submit.
 
 ## Where can I submit my parts?
 
@@ -21,7 +34,7 @@ That way you can keep editing your design and come back to the same project for 
 | Multiple KCL parts | Select them from the same saved project version | Export each part as STEP |
 
 You can [upload up to 100 STEP or STP models](/docs/manufacturing/requesting-a-quote/web-portal) in one job.
-If you have both KCL and STEP parts and want one quote, export the KCL parts as STEP first.
+If you need one quote for different parts in both formats, export the KCL parts as STEP first.
 You can't mix STEP and KCL files in the same request.
 
 If you'd like help submitting online, [an AI agent with browser access](/docs/manufacturing/requesting-a-quote/ai-agents) can prepare the request and submit it with your approval.

@@ -43,9 +43,11 @@ Keep any files they use for shared geometry or dimensions in the project, but le
 
 ## Prepare STEP files for the web portal
 
-If you already have STEP or STP files, [upload them to the Zoo Manufacturing web portal](https://zoo.dev/manufacturing/portal).
-This also applies when a KCL file imports a STEP model.
-If you've changed the shape in KCL, export the finished part as STEP so the quote reflects your changes.
+You can [upload a finished STEP or STP file](https://zoo.dev/manufacturing/portal) without importing it into ZDS.
+
+If your KCL model imports a STEP file and adds features, export the finished part as a new STEP file.
+For example, if you added two holes to an imported bracket, the original STEP won't include them.
+Reopen the new export and check that both holes are there before uploading it.
 
 For the hinge, export one leaf and one pin.
 Open each file to check its size and shape, then [upload both models together](/docs/manufacturing/requesting-a-quote/web-portal).
