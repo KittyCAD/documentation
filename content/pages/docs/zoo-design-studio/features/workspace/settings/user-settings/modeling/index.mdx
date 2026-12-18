@@ -1,11 +1,11 @@
 ---
 title: Modeling
-excerpt: Configure navigation, display, grid, and modeling behavior in Zoo Design Studio.
+excerpt: Configure viewport rendering, back-face color, navigation, and modeling preferences in Zoo Design Studio.
 sidebarPosition: 1
 ---
 
-The `Modeling` section contains user-level defaults for units, viewport display, navigation, grid
-behavior, and sketching preferences.
+Open your avatar menu and choose **User settings**. On the **User** tab, select **Modeling**.
+These preferences apply across projects.
 
 ## Included Settings
 
@@ -17,9 +17,20 @@ Set the default length unit setting value to give any new files.
 
 Whether to highlight edges of 3D objects.
 
+### Use Local Renderer
+
+**Use Local Renderer** is on by default. Your device draws the 3D viewport. When you turn it off,
+the Zoo Geometry Engine renders the view in the cloud and streams it to your device as video.
+Both modes require an [internet connection](/docs/zoo-design-studio/features/system-requirements#graphics-and-connectivity)
+because the engine computes the geometry in the cloud.
+
+If **Restart to apply** appears after you change this setting, click it to reload Zoo Design Studio
+with the new renderer.
+
 ### Back-Face Color
 
-Default backface color for surfaces. For details, see
+Click the **Backface Color** swatch to choose how the backs of surfaces appear in the viewport.
+The default is cyan (`#00D5FF`). If a transparent object looks blue, see
 [Back-Face Color for Surfaces](/docs/zoo-design-studio/features/workspace/settings/user-settings/modeling/back-face-color-for-surfaces).
 
 ### Mouse Controls

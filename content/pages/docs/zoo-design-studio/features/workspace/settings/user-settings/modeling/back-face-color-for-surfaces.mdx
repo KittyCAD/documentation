@@ -1,9 +1,33 @@
 ---
 title: Back-Face Color for Surfaces
-excerpt: Display front- and back-face orientation on surfaces in Zoo Design Studio.
+excerpt: Identify the back of a surface and check why transparent objects can look blue in Zoo Design Studio.
 sidebarPosition: 0
 ---
 
-Back-face coloring makes surface normal direction visible at a glance. This is useful when inspecting
-open surfaces, imported sheet geometry, and downstream surfacing operations that depend on face
-orientation.
+Orbit around an open surface or an imported sheet to check its orientation. The surface normal
+points out of the front face. Zoo Design Studio shows the back face in cyan (`#00D5FF`) by default.
+
+## Why transparent objects can look blue
+
+At less than 100% opacity, you can see back faces through the front of a body. For example, an
+amber bottle can show a blue tint around the rim or shoulders. The tint can shift as you orbit.
+
+When [Use Local Renderer](/docs/zoo-design-studio/features/workspace/settings/user-settings/modeling#use-local-renderer)
+is on, the viewport uses one back-face color for all bodies. This applies even if you set a
+different `backfaceColor` for an individual body in
+[`appearance`](/docs/kcl-std/functions/std-solid-appearance).
+
+## Check the tint without editing the model
+
+**Backface Color** is a display preference shared across projects. Changing it leaves the model's
+geometry and [Appearance](/docs/zoo-design-studio/features/workspace/appearance) settings unchanged.
+
+1. Open **Settings → User → Modeling** and note the hex value next to **Backface Color**.
+2. Click the color swatch and choose a contrasting color, such as bright red.
+3. Close Settings and orbit the model. If the tint changes to match the swatch, you're seeing
+   back faces.
+4. Return to **Backface Color** and use the swatch to restore the color you noted. To restore the
+   default cyan, hover over the setting and click the reset icon (**Roll back to match default**).
+
+To reduce the tint on clear parts, try a neutral gray. This also makes it harder to tell the two
+sides of a gray surface apart.
