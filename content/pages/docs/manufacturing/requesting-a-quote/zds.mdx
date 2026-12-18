@@ -1,13 +1,30 @@
 ---
 title: From Zoo Design Studio
-excerpt: Request a Zoo Manufacturing quote in ZDS, choose a cloud library, and understand which files are saved or moved.
+excerpt: Upload STEP, STP, or standalone KCL files directly in Zoo Design Studio, or request a quote from a saved KCL project.
 sidebarPosition: 1
 ---
 
-Open your project in Zoo Design Studio (ZDS) and choose **Manufacture**.
-If your design is an assembly, [Zookeeper can help you prepare the individual parts](/docs/manufacturing/preparing-parts#prepare-a-manufacturing-quote-with-zookeeper).
+Open **Manufacture** in Zoo Design Studio (ZDS).
+You can upload files directly or choose parts from a KCL project.
 
-## Which project should I use?
+## Upload files directly
+
+Drag your files onto **Drop part files here** or select **Choose file** to browse your computer.
+You can upload files without saving or moving a project to Zoo Cloud.
+
+- **STEP or STP:** Choose up to 100 files together, with one solid body per file.
+  If you need several identical parts, add the file once and set the quantity.
+- **Standalone KCL:** Choose one KCL file that runs on its own.
+  If it imports other KCL files or you want to submit several KCL parts together, open the project in ZDS.
+
+For example, to request a quote for a [hinge](/docs/manufacturing/preparing-parts), drop `leaf.step` and `pin.step` together.
+Set the quantity to two leaves and one pin, then [review your request](#request-your-quote).
+
+## Choose parts from a KCL project
+
+Open the project and select your first KCL model in **Project Files**.
+Use **Add part** to select more models from the same saved version of the project.
+If your design is an assembly, [Zookeeper can help you prepare the individual parts](/docs/manufacturing/preparing-parts#prepare-a-manufacturing-quote-with-zookeeper).
 
 Zoo Manufacturing uses a saved cloud version of your design so you can see exactly what you submitted, even if you keep editing afterward.
 
@@ -24,7 +41,7 @@ If ZDS asks you to choose an **Organization library**, [check what will move and
 
 ## Request your quote
 
-1. Select your first model and choose **Add part** for each additional model.
+1. Review the list of parts and check that each model contains one solid body.
 2. Choose a quantity, material, and finish for each part.
    Add any notes and attach each PDF drawing to the part it describes.
 3. Enter or select a delivery address and choose a shipping option.
@@ -33,9 +50,10 @@ If ZDS asks you to choose an **Organization library**, [check what will move and
    Both **Save and submit** and **Move and submit** send your quote request.
 5. Look for **Quote requested** and find your job in **Recent Jobs**.
 
-If you started with a local project, continue working in the cloud project that opens after you submit.
+If you used **Save and submit** for a local project, continue working in the cloud project that opens after you submit.
 Starting again from the local folder can create another copy.
 
-> **Tip:** If you lose your connection, check **Recent Jobs** and your cloud library before trying again.
-> ZDS may have saved your project even if the quote request didn't go through.
+> **Tip:** If you lose your connection, check **Recent Jobs** before trying again.
+> If you were saving or moving a project, check the destination library too.
+> Your project may already be there.
 > If you see the job, [open it to make changes](/docs/manufacturing/jobs-and-revisions).
