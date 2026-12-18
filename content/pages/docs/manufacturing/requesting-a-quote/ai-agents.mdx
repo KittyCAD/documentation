@@ -1,0 +1,22 @@
+---
+title: With an AI agent
+excerpt: Submit a Zoo Manufacturing quote request on a user’s behalf with a browser agent, confirm approval, and avoid duplicate submissions.
+sidebarPosition: 3
+---
+
+An AI agent with browser access can request a quote through the [Zoo Manufacturing portal](https://zoo.dev/manufacturing/portal) on behalf of a user who authorizes it.
+Have the user sign in directly and confirm which files may be uploaded.
+
+1. Confirm whether the user wants a new quote or a revision of an existing job.
+   For a revision, [open the existing job](/docs/manufacturing/jobs-and-revisions).
+2. Check the [web portal file requirements](/docs/manufacturing/requesting-a-quote/web-portal).
+   Show the user one row per part with the filename, quantity, material, finish, notes, and any drawing.
+   Ask for missing choices and have the user confirm delivery and shipping in the portal.
+3. Get approval for the exact quote request before selecting **Submit Job**.
+   Permission to request a quote does not authorize a purchase.
+4. Report the confirmed job link or identifier to the user.
+   If confirmation is missing, check [manufacturing jobs](https://zoo.dev/account/manufacturing) before retrying.
+   Stop if the result is still uncertain.
+
+For help organizing KCL files in Zoo Design Studio, [ask Zookeeper to prepare the parts](/docs/manufacturing/preparing-parts#prepare-a-manufacturing-quote-with-zookeeper).
+You confirm any cloud project changes and submit the request yourself in Studio.

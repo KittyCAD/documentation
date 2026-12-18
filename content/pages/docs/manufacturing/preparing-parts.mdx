@@ -1,0 +1,45 @@
+---
+title: Preparing your parts
+excerpt: Organize KCL, STEP, and STP files for a multi-part Zoo Manufacturing quote, including repeated parts, shared dimensions, and drawings.
+sidebarPosition: 1
+---
+
+Choose a model file that produces **one finished solid part** for each distinct item.
+Check each model by opening it on its own.
+Hiding parts of an assembly does not separate them into individual models.
+
+For example, in Zoo Design Studio (ZDS), a hinge with two identical leaves and one pin needs two part files:
+
+| Project file | What to do |
+| --- | --- |
+| `main.kcl` | Use the full assembly to check fit. Leave it out of the quote. |
+| `parts/leaf.kcl` | Select this part and set quantity to **2**. |
+| `parts/pin.kcl` | Select this part and set quantity to **1**. |
+| `shared/dims.kcl` | Keep shared dimensions in the project. Do not select them as a part. |
+| `drawings/leaf.pdf` | Optionally attach this drawing to the leaf. |
+
+These filenames are examples.
+If your `main.kcl` already produces just the part you need, use it directly.
+For a new KCL job in ZDS, choose models from the same saved project version.
+KCL helpers in the project can supply shared geometry and dimensions.
+For imported CAD geometry, use individual STEP or STP files in the upload flow rather than a KCL wrapper.
+Keep those uploads separate from saved KCL selections.
+
+## Prepare a manufacturing quote with Zookeeper
+
+[Zookeeper](/docs/zoo-design-studio/zookeeper) can help you identify the parts to make, organize your KCL project, and check what to select.
+Open your project in ZDS and try asking:
+
+> Help me prepare this hinge for a Zoo Manufacturing quote.
+> I need two identical leaves and one pin.
+> Check which files produce one solid each, keep the assembly working, and tell me which files and quantities to select.
+> Ask me before editing anything.
+
+Review the proposed parts and any checks Zookeeper couldn't complete.
+When ready, [request a quote from ZDS](/docs/manufacturing/requesting-a-quote/zds).
+
+## Prepare STEP files for the web portal
+
+Export one solid per STEP or STP file and reopen each file to check its size and shape.
+For the hinge, export a single leaf and a single pin.
+[Upload both models together](/docs/manufacturing/requesting-a-quote/web-portal) and set the quantities to two leaves and one pin.

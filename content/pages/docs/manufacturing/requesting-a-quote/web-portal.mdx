@@ -1,0 +1,26 @@
+---
+title: From the web portal
+excerpt: Upload multiple STEP or STP parts or one standalone KCL file to request a Zoo Manufacturing quote without Zoo Design Studio.
+sidebarPosition: 2
+---
+
+If you prefer to submit without Zoo Design Studio, use the [Zoo Manufacturing web portal](https://zoo.dev/manufacturing/portal).
+You can upload individual parts without copying or moving your entire project.
+
+1. Sign in to the portal.
+   If you already tried to submit, check [your manufacturing jobs](https://zoo.dev/account/manufacturing) under the same account before trying again.
+2. Upload one **STEP** or **STP** model per distinct part, up to 100 parts in a single job.
+   Each file must contain one solid body.
+   For the [hinge example](/docs/manufacturing/preparing-parts), upload `leaf.step` and `pin.step` together and set their quantities to 2 and 1.
+   Do not upload the assembly.
+3. For **KCL**, submit one standalone file by itself, without STEP files.
+   To include multiple KCL parts in one portal request, export each part separately as STEP and check the exported models before uploading.
+4. Set the material and finish for each part, or apply the same choices to all parts.
+   Check each quantity and add any notes and supporting PDFs to the correct part.
+   A single-model submission accepts one PDF.
+   For threaded holes, identify the holes and thread specifications in a drawing rather than modeling the threads.
+5. Enter delivery details and select shipping.
+   Review each model, drawing and quantity, then select **Submit Job**.
+   Check [your jobs](https://zoo.dev/account/manufacturing) for confirmation.
+
+If you need to replace a submitted model, [revise the existing job](/docs/manufacturing/jobs-and-revisions).
