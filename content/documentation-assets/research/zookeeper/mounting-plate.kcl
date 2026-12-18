@@ -13,8 +13,7 @@ plateThickness = if revised {
 } else {
   6mm
 }
-holeDiameterMm = 12
-holeDiameter = holeDiameterMm * 1mm
+holeDiameter = 12mm
 
 // The original sketch fixes the end offsets. The revision fixes the spacing.
 holeSpacing = 70mm
@@ -65,21 +64,15 @@ plate = extrude(
 )
   |> appearance(color = "#81CDF5", metalness = 0, roughness = 55)
 
-// Illustrative flatness requirement on the upper face.
+// Show the two dimensions that change and the spacing that stays fixed.
 labelSize = 6.5mm
-gdt::flatness(
-  faces = [top],
-  tolerance = 0.1mm,
-  precision = 1,
-  framePosition = [-25mm, -48mm],
-  framePlane = XY,
-  fontSize = labelSize,
-)
 gdt::distance(
   edges = [
-    { sideFaces = [outline.tags.back, top] }
+    {
+      sideFaces = [outline.tags.front, bottom]
+    }
   ],
-  framePosition = [0mm, 51mm],
+  framePosition = [0mm, -20mm],
   framePlane = XY,
   fontSize = labelSize,
 )
@@ -101,25 +94,6 @@ gdt::distance(
     sideFaces = [outline.tags.rightHole, top]
   },
   framePosition = [0mm, 40mm],
-  framePlane = XY,
-  fontSize = labelSize,
-)
-gdt::distance(
-  edges = [
-    { sideFaces = [outline.tags.left, top] }
-  ],
-  framePosition = [0mm, -20mm],
-  framePlane = XY,
-  fontSize = labelSize,
-)
-gdt::annotation(
-  edges = [
-    {
-      sideFaces = [outline.tags.rightHole, top]
-    }
-  ],
-  annotation = "2X Ø" + string::toString(holeDiameterMm),
-  framePosition = [-1mm, -49mm],
   framePlane = XY,
   fontSize = labelSize,
 )
