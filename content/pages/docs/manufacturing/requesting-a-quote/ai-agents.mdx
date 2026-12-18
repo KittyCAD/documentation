@@ -1,22 +1,31 @@
 ---
 title: With an AI agent
-excerpt: Submit a Zoo Manufacturing quote request on a user’s behalf with a browser agent, confirm approval, and avoid duplicate submissions.
+excerpt: Ask a browser agent to prepare a Zoo Manufacturing quote request, review the parts, and approve the request before the agent submits it.
 sidebarPosition: 3
 ---
 
-An AI agent with browser access can request a quote through the [Zoo Manufacturing portal](https://zoo.dev/manufacturing/portal) on behalf of a user who authorizes it.
-Have the user sign in directly and confirm which files may be uploaded.
+You can ask an AI agent with browser access to help you request a quote through the [Zoo Manufacturing web portal](https://zoo.dev/manufacturing/portal).
+Sign in yourself and tell the agent which files it's allowed to upload.
 
-1. Confirm whether the user wants a new quote or a revision of an existing job.
-   For a revision, [open the existing job](/docs/manufacturing/jobs-and-revisions).
-2. Check the [web portal file requirements](/docs/manufacturing/requesting-a-quote/web-portal).
-   Show the user one row per part with the filename, quantity, material, finish, notes, and any drawing.
-   Ask for missing choices and have the user confirm delivery and shipping in the portal.
-3. Get approval for the exact quote request before selecting **Submit Job**.
-   Permission to request a quote does not authorize a purchase.
-4. Report the confirmed job link or identifier to the user.
-   If confirmation is missing, check [manufacturing jobs](https://zoo.dev/account/manufacturing) before retrying.
-   Stop if the result is still uncertain.
+For example, you could ask:
 
-For help organizing KCL files in Zoo Design Studio, [ask Zookeeper to prepare the parts](/docs/manufacturing/preparing-parts#prepare-a-manufacturing-quote-with-zookeeper).
-You confirm any cloud project changes and submit the request yourself in Studio.
+> Get me a quote for two leaves and one pin using `leaf.step` and `pin.step`.
+> Show me the parts and quantities, ask about anything I haven't specified, and wait for my approval before submitting.
+
+## How to submit on someone's behalf
+
+1. Ask whether the user wants a new quote or a change to an existing request.
+   For a change, [open the original job](/docs/manufacturing/jobs-and-revisions).
+2. Check the [file requirements](/docs/manufacturing/requesting-a-quote/web-portal) and upload only the files the user approved.
+3. Show the user one row per part with its filename, quantity, material, finish, notes, and any drawing.
+   Ask about missing details and have the user confirm delivery and shipping in the portal.
+4. Wait for the user's approval of the exact request before selecting **Submit Job**.
+   Permission to request a quote doesn't include permission to place an order.
+5. Share the job link or job ID once the portal confirms the request.
+   If you don't see a confirmation, check the [Manufacturing dashboard](https://zoo.dev/account/manufacturing).
+   If you still can't tell whether the request went through, stop and tell the user before trying again.
+
+## Working in Zoo Design Studio?
+
+[Zookeeper can help you organize your KCL files](/docs/manufacturing/preparing-parts#prepare-a-manufacturing-quote-with-zookeeper).
+In Studio, you confirm any changes to your cloud project and submit the request yourself.

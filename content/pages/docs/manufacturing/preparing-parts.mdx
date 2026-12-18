@@ -4,30 +4,32 @@ excerpt: Organize KCL, STEP, and STP files for a multi-part Zoo Manufacturing qu
 sidebarPosition: 1
 ---
 
-Choose a model file that produces **one finished solid part** for each distinct item.
-Check each model by opening it on its own.
-Hiding parts of an assembly does not separate them into individual models.
+You can include several different parts in one quote.
+Give each part its own model file with **one solid body**.
+If you need more than one of the same part, select the model once and set the quantity.
 
-For example, in Zoo Design Studio (ZDS), a hinge with two identical leaves and one pin needs two part files:
+## Example: A hinge with two leaves and a pin
+
+A hinge with two identical leaves and one pin needs three pieces, but only two models.
+Here's one way to organize the files in Zoo Design Studio (ZDS):
 
 | Project file | What to do |
 | --- | --- |
-| `main.kcl` | Use the full assembly to check fit. Leave it out of the quote. |
-| `parts/leaf.kcl` | Select this part and set quantity to **2**. |
-| `parts/pin.kcl` | Select this part and set quantity to **1**. |
-| `shared/dims.kcl` | Keep shared dimensions in the project. Do not select them as a part. |
-| `drawings/leaf.pdf` | Optionally attach this drawing to the leaf. |
+| `main.kcl` | Keep the assembly here so you can check how the hinge fits together. |
+| `parts/leaf.kcl` | Select the leaf and set the quantity to **2**. |
+| `parts/pin.kcl` | Select the pin and set the quantity to **1**. |
+| `shared/dims.kcl` | Keep shared dimensions here so both models can use them. |
+| `drawings/leaf.pdf` | If you have a drawing for the leaf, attach it to the leaf. |
 
-These filenames are examples.
-If your `main.kcl` already produces just the part you need, use it directly.
-For a new KCL job in ZDS, choose models from the same saved project version.
-KCL helpers in the project can supply shared geometry and dimensions.
-For imported CAD geometry, use individual STEP or STP files in the upload flow rather than a KCL wrapper.
-Keep those uploads separate from saved KCL selections.
+You can use your own filenames.
+If `main.kcl` already makes just the part you need, go ahead and select it.
+
+Open each model on its own to check that it builds just the part you want made.
+Hiding the other parts in an assembly won't separate them into individual models.
 
 ## Prepare a manufacturing quote with Zookeeper
 
-[Zookeeper](/docs/zoo-design-studio/zookeeper) can help you identify the parts to make, organize your KCL project, and check what to select.
+[Zookeeper](/docs/zoo-design-studio/zookeeper) can help you split an assembly into individual parts while keeping your assembly working.
 Open your project in ZDS and try asking:
 
 > Help me prepare this hinge for a Zoo Manufacturing quote.
@@ -35,11 +37,14 @@ Open your project in ZDS and try asking:
 > Check which files produce one solid each, keep the assembly working, and tell me which files and quantities to select.
 > Ask me before editing anything.
 
-Review the proposed parts and any checks Zookeeper couldn't complete.
-When ready, [request a quote from ZDS](/docs/manufacturing/requesting-a-quote/zds).
+Look over the parts Zookeeper suggests and follow up on any checks it couldn't complete.
+When you [request a quote from ZDS](/docs/manufacturing/requesting-a-quote/zds), select the KCL models from the same saved version of your project.
+Keep any files they use for shared geometry or dimensions in the project, but leave them off the parts list.
 
 ## Prepare STEP files for the web portal
 
-Export one solid per STEP or STP file and reopen each file to check its size and shape.
-For the hinge, export a single leaf and a single pin.
-[Upload both models together](/docs/manufacturing/requesting-a-quote/web-portal) and set the quantities to two leaves and one pin.
+If you imported CAD geometry into KCL, upload the individual STEP or STP files directly rather than the KCL file that imports them.
+Keep STEP uploads separate from saved KCL models.
+
+For the hinge, export one leaf and one pin.
+Open each file to check its size and shape, then [upload both files together](/docs/manufacturing/requesting-a-quote/web-portal).
