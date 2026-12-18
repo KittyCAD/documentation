@@ -1,0 +1,103 @@
+---
+title: Request a manufacturing quote
+excerpt: Prepare one or more parts in Zoo Design Studio, choose a saved project, and request a quote from Zoo Manufacturing.
+sidebarPosition: 3
+---
+
+Open **Manufacture** in Zoo Design Studio (ZDS) to request a quote for one or more parts.
+Requesting a quote does not place an order.
+These instructions apply to versions of ZDS with the **Zoo Manufacturing** workspace controls.
+
+## Choose the right project
+
+Zoo Manufacturing uses a saved cloud version so you can see exactly what you submitted.
+If you have already submitted this design, find the job under **Recent Jobs** and select **Open project**.
+This opens the working project, which can be newer than the submitted version.
+Check the model before you request another quote.
+
+- **Local project:** **Save and submit** creates a separate cloud project from the saved files and requests a quote.
+  Save any edits you want included first.
+  Review the file count: the copy includes project files you didn't select as parts.
+  Your local folder stays on your computer and does not sync with the cloud copy.
+  Continue working in the cloud project that opens after submission.
+  Submitting again from the local folder can create another copy.
+- **Personal Cloud:** If you are submitting on your own account, save your changes and use the existing cloud project.
+  You don't need another copy.
+
+If ZDS asks you to choose an **Organization library**, [check who will own the project](/docs/zoo-design-studio/features/data-management/project-libraries#manufacturing-and-project-ownership) before confirming.
+
+## Prepare the parts
+
+Choose a model file that produces **one finished solid part** for each distinct item.
+Check each model by opening it on its own.
+Hiding parts of an assembly does not separate them into individual models.
+
+For example, a hinge with two identical leaves and one pin needs two part files:
+
+| Project file | What to do |
+| --- | --- |
+| `main.kcl` | Use the full assembly to check fit. Leave it out of the quote. |
+| `parts/leaf.kcl` | Select this part and set quantity to **2**. |
+| `parts/pin.kcl` | Select this part and set quantity to **1**. |
+| `shared/dims.kcl` | Keep shared dimensions in the project. Do not select them as a part. |
+| `drawings/leaf.pdf` | Optionally attach this drawing to the leaf. |
+
+These filenames are examples.
+If your `main.kcl` already produces just the part you need, use it directly.
+For a new KCL job, choose models from the same saved project version.
+KCL helpers in the project can supply shared geometry and dimensions.
+For imported CAD geometry, use individual STEP or STP files in the upload flow rather than a KCL wrapper.
+Keep those uploads separate from saved KCL selections.
+
+## Request the quote
+
+1. In **Manufacture**, select your first model and use **Add part** for each additional model.
+2. Check the material, finish, quantity, notes, and optional supporting PDFs for each part.
+3. Enter or select a delivery address and choose shipping.
+4. Select **Submit** or **Review job**, depending on your starting point.
+   Check the project, destination, and files before confirming.
+   **Save and submit** and **Move and submit** both send a quote request.
+5. Look for **Quote requested** and the job in **Recent Jobs**.
+
+If you lose the connection before you see confirmation, check Recent Jobs and your cloud library before trying again.
+Your project may have been saved even if the request did not finish.
+
+## Submit through the web portal
+
+If you can't find **Manufacture** or can't finish in ZDS, sign in to [your manufacturing jobs](https://zoo.dev/account/manufacturing) with the same account first.
+If the job is listed, open it there instead of submitting a second request.
+
+1. Open the [Zoo Manufacturing portal](https://zoo.dev/manufacturing/portal).
+2. If the form accepts multiple files, upload one **STEP** or **STP** model per distinct part, up to 100 parts in a single job.
+   Each file must contain one solid body.
+   For the hinge example, upload `leaf.step` and `pin.step` together and set their quantities to 2 and 1.
+   Do not upload the assembly.
+3. You can also submit a single standalone **KCL** file by itself.
+   To include multiple KCL parts in one portal request, export each part separately as STEP and check the exported models before uploading.
+4. Set the material and finish for each part, or apply the same choices to all parts.
+   Check each quantity and add any notes and supporting PDFs to the correct part.
+   A single-model submission accepts one PDF.
+   For threaded holes, identify the holes and thread specifications in a drawing rather than modeling the threads.
+5. Enter delivery details and select shipping.
+   Review each model, drawing and quantity, then select **Submit Job**.
+   Check [your jobs](https://zoo.dev/account/manufacturing) for confirmation.
+
+**Only see a single-model upload?**
+Submitting each file separately creates separate jobs.
+If you need one multi-part quote, return to ZDS or contact support before splitting the request.
+
+Uploading a new job does not revise an existing cloud-linked job.
+To revise an eligible multi-part upload, open the existing job and replace only the files that changed.
+Confirm that any PDFs you keep still match the replacement model.
+
+## Change an existing job
+
+Saving an edit in ZDS does not update a submitted job.
+Open the linked cloud project, make your changes, and save them.
+In **Recent Jobs**, open the job and choose **Revise job** if available.
+Replace only the parts you want to change.
+Unchanged parts can keep their previously submitted versions.
+Review the full list and confirm whether each drawing still applies.
+Submitting a revision invalidates any existing quote.
+
+If you can't revise the job, contact support from the job page before creating another request.
