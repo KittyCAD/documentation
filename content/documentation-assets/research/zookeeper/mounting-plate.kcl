@@ -1,0 +1,117 @@
+@settings(kclVersion = 3.0, defaultLengthUnit = mm)
+
+// Set revised to false to see the original mounting plate.
+revised = true
+plateWidth = if revised {
+  120mm
+} else {
+  100mm
+}
+plateDepth = 40mm
+plateThickness = if revised {
+  10mm
+} else {
+  6mm
+}
+holeDiameterMm = 12
+holeDiameter = holeDiameterMm * 1mm
+
+// The original sketch fixes the end offsets. The revision fixes the spacing.
+holeSpacing = 70mm
+endOffset = if revised {
+  (plateWidth - holeSpacing) / 2
+} else {
+  15mm
+}
+
+profile = sketch(on = XY) {
+  front = line(start = [var -50mm, var -20mm], end = [var 50mm, var -20mm])
+  right = line(start = [var 50mm, var -20mm], end = [var 50mm, var 20mm])
+  back = line(start = [var 50mm, var 20mm], end = [var -50mm, var 20mm])
+  left = line(start = [var -50mm, var 20mm], end = [var -50mm, var -20mm])
+  coincident([front.end, right.start])
+  coincident([right.end, back.start])
+  coincident([back.end, left.start])
+  coincident([left.end, front.start])
+  horizontal(front)
+  vertical(right)
+  horizontal(back)
+  vertical(left)
+  horizontalDistance([ORIGIN, front.start]) == -plateWidth / 2
+  verticalDistance([ORIGIN, front.start]) == -plateDepth / 2
+  horizontalDistance([front.start, front.end]) == plateWidth
+  verticalDistance([right.start, right.end]) == plateDepth
+
+  leftHole = circle(start = [var -29mm, var 0mm], center = [var -35mm, var 0mm])
+  rightHole = circle(start = [var 41mm, var 0mm], center = [var 35mm, var 0mm])
+  horizontalDistance([front.start, leftHole.center]) == endOffset
+  horizontalDistance([rightHole.center, front.end]) == endOffset
+  verticalDistance([ORIGIN, leftHole.center]) == 0mm
+  verticalDistance([ORIGIN, rightHole.center]) == 0mm
+  verticalDistance([leftHole.center, leftHole.start]) == 0mm
+  verticalDistance([rightHole.center, rightHole.start]) == 0mm
+  radius(leftHole) == holeDiameter / 2
+  radius(rightHole) == holeDiameter / 2
+}
+hide(profile)
+
+// The circular loops inside the outer profile leave both holes open through the extrusion.
+outline = region(segments = [profile.front, profile.right])
+plate = extrude(
+  outline,
+  length = plateThickness,
+  tagStart = $bottom,
+  tagEnd = $top,
+)
+  |> appearance(color = "#81CDF5", metalness = 0, roughness = 55)
+
+// Compare the plate dimensions, hole spacing and diameter.
+labelSize = 6.5mm
+gdt::distance(
+  edges = [
+    { sideFaces = [outline.tags.back, top] }
+  ],
+  framePosition = [0mm, 51mm],
+  framePlane = XY,
+  fontSize = labelSize,
+)
+gdt::distance(
+  edges = [
+    {
+      sideFaces = [outline.tags.front, outline.tags.right]
+    }
+  ],
+  framePosition = [-16mm, -21mm],
+  framePlane = XZ,
+  fontSize = labelSize,
+)
+gdt::distance(
+  from = {
+    sideFaces = [outline.tags.leftHole, top]
+  },
+  to = {
+    sideFaces = [outline.tags.rightHole, top]
+  },
+  framePosition = [0mm, 40mm],
+  framePlane = XY,
+  fontSize = labelSize,
+)
+gdt::distance(
+  edges = [
+    { sideFaces = [outline.tags.left, top] }
+  ],
+  framePosition = [0mm, -20mm],
+  framePlane = XY,
+  fontSize = labelSize,
+)
+gdt::annotation(
+  edges = [
+    {
+      sideFaces = [outline.tags.rightHole, top]
+    }
+  ],
+  annotation = "2X Ø" + string::toString(holeDiameterMm),
+  framePosition = [-7mm, -47mm],
+  framePlane = XY,
+  fontSize = labelSize,
+)
