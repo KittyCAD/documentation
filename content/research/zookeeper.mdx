@@ -16,21 +16,11 @@ tags: ['Zookeeper']
 
 ## Introduction: What is Zookeeper?
 
-Zookeeper is the conversational CAD agent built into [Zoo Design Studio](/design-studio). You can ask it to create a model, review a design, or change a feature you select in the viewport. You can keep working on the same design with point-and-click tools, in code, or in conversation.
+Zookeeper is the conversational CAD agent built into Zoo Design Studio. Our goal in developing Zookeeper is to speed up CAD workflows, automate the toil in design work, and enable designers and engineers of all skill levels to more efficiently produce manufacturable, high-quality 3D designs.
 
-Consider a mounting plate 100 mm wide with two holes along its centerline. Each hole center is 15 mm from the nearest end. You ask Zookeeper to widen the plate to 120 mm and keep the pair centered. How far apart should the holes be?
+Zoo Design Studio is our flagship 3D CAD application. It hosts a unique and flexible CAD workflow by enabling users to seamlessly switch between point-and-click modeling and defining and editing geometry and annotations as code. Zookeeper extends that hybrid workflow by introducing AI-assisted modeling: it can create new models, inspect existing projects, understand what is selected, answer questions, and perform design reviews.
 
-If the plate bolts to an existing frame, the hole centers need to stay 70 mm apart. If the holes locate two brackets that move with the ends of the plate, each center should stay 15 mm from its end. That puts the centers 90 mm apart.
-
-<ZoomableImage
-  src="/documentation-assets/research/zookeeper/mounting-plate.svg"
-  alt="On the 100 mm plate, hole centers are 70 mm apart and 15 mm from each end. On a 120 mm plate, fixing the spacing gives 25 mm end offsets. Fixing the offsets gives 90 mm spacing."
-  width="760"
-  height="432"
-  triggerClassName="my-6"
-/>
-
-Both designs start with identical geometry. The difference only shows up when you change a dimension. Which relationships should survive an edit, and why? That's what we mean by **design intent**. Preserving it as you work is a central challenge in building Zookeeper.
+In this article, we will explore the development decisions behind Zookeeper and highlight the challenges in developing a system that automates the design of parametric, 3D boundary representation models.
 
 ## Background: Boundary representation (B-Rep) for engineering applications
 
@@ -39,6 +29,16 @@ A boundary representation (B-Rep) describes the faces, edges, and vertices of a 
 ![A circle and sphere shown as a boundary representation, an implicit surface, a mesh, and a point cloud.](/documentation-assets/research/zookeeper/geometric_representations.png)
 
 A machinist can use the cylindrical face to find a bore's axis and diameter. A slicer can use a mesh to prepare a part for 3D printing. Zookeeper itself uses a mesh to screen parts for thin walls or narrow gaps ahead of filament 3D printing or three-axis CNC machining. Our [overview of CAD file formats](/research/a-practical-overview-of-cad-file-formats) explores these tradeoffs.
+
+Consider a mounting plate 100 mm wide with two holes, each centered 15 mm from the nearest end. If we widen the plate to 120 mm and keep the pair centered, the **design intent** determines where the holes go. To fit an existing frame, the centers must stay 70 mm apart. For brackets that move with the ends of the plate, the centers must stay 15 mm from the ends.
+
+<ZoomableImage
+  src="/documentation-assets/research/zookeeper/mounting-plate.svg"
+  alt="On the 100 mm plate, hole centers are 70 mm apart and 15 mm from each end. On a 120 mm plate, fixing the spacing gives 25 mm end offsets. Fixing the offsets gives 90 mm spacing."
+  width="760"
+  height="432"
+  triggerClassName="my-6"
+/>
 
 From the plate's B-Rep we can measure the hole spacing and the distance from each hole to the nearest end. The geometry alone leaves open which dimension the designer intended to control. In a parametric model, we can record that decision in the sketch constraints and the expressions that drive them.
 
