@@ -54,11 +54,18 @@ As time went on, and conversational agents such as ChatGPT, Claude and Gemini ga
 
 ## Implementation: What is an agent?
 
-In the context of AI, the most basic form of an agent is a Machine Learning model that can use tools in a loop. Typically, this loop looks like: Plan -> Act (call tools) -> Observe results -> Update the plan -> Repeat until done. Zookeeper is similar to other agentic programming tools such as Codex and Claude Code, in that it is powered by LLMs with strict context management. Zookeeper differentiates itself from other agents with additional tools for connecting to the Zoo CAD engine, writing, executing and debugging KCL, and analyzing 3D models via visual snapshots and computational tools for engineering, such as center of mass location, mass calculation, and surface area and volume measurements. Zookeeper is designed to behave like an engineer: It searches for and reads documentation as it works, it frequently executes the model to check for errors, and it reviews the geometry via multi-view snapshots.
+An agent uses tools in a loop. In Zookeeper, a language model chooses a tool, reads the result, and uses that feedback to decide what to do next.
 
-We are constantly optimizing Zookeeper's toolbox, so for an up-to-date description of its tools, you can prompt Zookeeper to list them:
+Suppose you select a mounting plate in Zoo Design Studio. It's 100 mm wide and 6 mm thick, with two through holes along its centerline. Each hole center is 15 mm from the nearest end.
 
-![Zookeeper's toolbox](/documentation-assets/research/zookeeper/tools.png)
+> Make this plate 120 mm wide and 10 mm thick. Keep the holes centered as a pair with the same spacing so they fit the existing frame. Both holes still need to go all the way through.
+
+1. **Read the design.** Design Studio links your selection to the relevant KCL source. Zookeeper can trace the dimensions through the project files and consult the KCL documentation. In this sketch, the two 15 mm offsets put the hole centers 70 mm apart. Widening the plate with those offsets fixed would move the centers 90 mm apart.
+2. **Edit the KCL.** Zookeeper can preserve the original spacing by setting `holeSpacing = 70mm` and replacing the fixed offsets with `(plateWidth - holeSpacing) / 2`, which gives 25 mm on each side of the wider plate.
+3. **Run the project.** Zookeeper executes the KCL in the Zoo CAD engine and reads the sketch constraint report. If the solver finds conflicting constraints or geometry that's still free to move, Zookeeper can revise the sketch and run it again. A sketch with the wrong spacing can still be fully constrained, so Zookeeper also needs to check the dimensions against your request.
+4. **Inspect the geometry.** Zookeeper can request an overview and close-ups from the same run. A hole cut to a fixed depth of 6 mm would still look correct from above. A view from below would reveal the missing opening. Zookeeper can then tie the cut depth to the plate thickness parameter, rerun the project, and inspect the result.
+
+The engine can also report volume, surface area, and center of mass. If you supply a material density with units, you can ask Zookeeper to compare the mass of the two versions.
 
 ## Roadmap: What's next
 
