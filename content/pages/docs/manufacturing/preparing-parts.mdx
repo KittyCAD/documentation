@@ -1,6 +1,6 @@
 ---
 title: Preparing your parts
-excerpt: Organize KCL, STEP, and STP files for a multi-part Zoo Manufacturing quote, including repeated parts, shared dimensions, and drawings.
+excerpt: Organize KCL, STEP, and STP files for a multi-part Zoo Manufacturing quote, including repeated parts, shared dimensions, and drawings for threaded holes.
 sidebarPosition: 1
 ---
 
@@ -26,6 +26,21 @@ If `main.kcl` already makes just the part you need, go ahead and select it.
 
 Open each model on its own to check that it builds just the part you want made.
 Hiding the other parts in an assembly won't separate them into individual models.
+
+## Threaded holes and drawings
+
+Most parts won't need a drawing.
+If your part needs threaded holes, attach a PDF drawing to that part in your quote request.
+**Do not model the threads themselves.**
+
+Identify each hole and give its thread size and pitch.
+For a blind hole, include the required thread depth.
+Check that the drawing matches the model you're submitting.
+For example, if only the hinge leaves need threads, attach the drawing to the leaf, not the pin.
+
+You can check the [thread sizes in the Zoo Manufacturing FAQ](https://zoo.dev/manufacturing#faq-holes-and-threads).
+If you're unsure about a particular thread, email [manufacturing@support.zoo.dev](mailto:manufacturing@support.zoo.dev) or [use the Zoo support form](https://zoo.dev/contact?type=support).
+Include the thread callout, depth, and material if you know them.
 
 ## Prepare a manufacturing quote with Zookeeper
 
