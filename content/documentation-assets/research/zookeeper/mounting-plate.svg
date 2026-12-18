@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="760" height="432" viewBox="0 0 760 432" role="img" aria-labelledby="title desc">
+  <title id="title">Two ways to widen a mounting plate</title>
+  <desc id="desc">All dimensions are in millimeters. Widening the plate from 100 to 120 with the hole spacing fixed at 70 increases each end offset from 15 to 25. Fixing the offsets at 15 increases the hole spacing to 90.</desc>
+  <defs>
+    <style>
+      text { font-family: Arial, Helvetica, sans-serif; fill: #172c36; font-size: 20px; }
+      .label { font-size: 21px; font-weight: bold; }
+      .width { font-size: 18px; fill: #48606b; }
+      .fixed { fill: #006f61; font-weight: bold; }
+      .plate { fill: #eaf2f5; stroke: #223d48; stroke-width: 2; }
+      .dim { stroke: #5b747e; stroke-width: 1.25; fill: none; }
+    </style>
+    <g id="hole">
+      <circle r="16" fill="white" stroke="#223d48" stroke-width="2"/>
+      <path d="M-23 0H23 M0 -23V23" stroke="#48606b" stroke-width="1.25"/>
+    </g>
+    <g id="end">
+      <path d="M0 43V8 M-4 22L4 14" class="dim"/>
+    </g>
+    <g id="center">
+      <path d="M0 58V8 M-4 22L4 14" class="dim"/>
+      <use xlink:href="#hole" y="86"/>
+    </g>
+    <g id="wide">
+      <rect class="plate" x="-240" y="48" width="480" height="76"/>
+      <path class="dim" d="M-246 18H246"/>
+      <use xlink:href="#end" x="-240"/>
+      <use xlink:href="#end" x="240"/>
+    </g>
+  </defs>
+  <rect width="760" height="432" fill="white"/>
+  <path d="M26 144H734 M26 288H734" stroke="#d4e0e4"/>
+  <text class="width" x="28" y="40">Dimensions in mm</text>
+  <g transform="translate(0 8)">
+    <text class="label" x="28" y="81">Original plate</text>
+    <text class="width" x="28" y="107">100 mm wide</text>
+    <g transform="translate(472 0)" text-anchor="middle">
+      <rect class="plate" x="-200" y="48" width="400" height="76"/>
+      <path class="dim" d="M-206 18H206"/>
+      <use xlink:href="#end" x="-200"/>
+      <use xlink:href="#end" x="200"/>
+      <use xlink:href="#center" x="-140"/>
+      <use xlink:href="#center" x="140"/>
+      <text x="-170" y="41">15</text>
+      <text y="41">70</text>
+      <text x="170" y="41">15</text>
+    </g>
+  </g>
+  <g transform="translate(0 152)">
+    <text class="label" x="28" y="81">Fixed spacing</text>
+    <text class="width" x="28" y="107">120 mm wide</text>
+    <g transform="translate(472 0)" text-anchor="middle">
+      <use xlink:href="#wide"/>
+      <use xlink:href="#center" x="-140"/>
+      <use xlink:href="#center" x="140"/>
+      <path d="M-140 18H140" stroke="#007f6d" stroke-width="3"/>
+      <text x="-190" y="41">25</text>
+      <text class="fixed" y="41">70</text>
+      <text x="190" y="41">25</text>
+    </g>
+  </g>
+  <g transform="translate(0 296)">
+    <text class="label" x="28" y="81">Fixed end offsets</text>
+    <text class="width" x="28" y="107">120 mm wide</text>
+    <g transform="translate(472 0)" text-anchor="middle">
+      <use xlink:href="#wide"/>
+      <use xlink:href="#center" x="-180"/>
+      <use xlink:href="#center" x="180"/>
+      <path d="M-240 18H-180 M180 18H240" stroke="#007f6d" stroke-width="3"/>
+      <text class="fixed" x="-210" y="41">15</text>
+      <text y="41">90</text>
+      <text class="fixed" x="210" y="41">15</text>
+    </g>
+  </g>
+</svg>
