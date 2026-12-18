@@ -5,8 +5,8 @@ sidebarPosition: 0
 ---
 
 Use Zoodle to create a new part when a quick marked-up viewport communicates the design faster than a
-long text description. Frame the view, draw the important dimensions and features, attach the marked
-image, and then ask Zookeeper to generate the part.
+long text description. Frame the view, draw the important dimensions and features, and then ask
+Zookeeper to generate the part.
 
 ## 1. Click Zoodle
 
@@ -32,15 +32,14 @@ or faces that matter, and use arrows when direction is important.
   maxHeightPx={560}
 />
 
-## 3. Add the prompt and send it
+If the part depends on depth, orientation, or a hidden face, click **Attach to chat** to save the
+current view to your draft, then adjust the viewport and make another markup from a clearer angle.
+
+## 3. Add the prompt and run it
 
 Add a short prompt in the chat box. If the markup already contains the key dimensions, a prompt like
-"Make this part" can be enough. Choose a reasoning mode that matches the task, then send your message
-to include the open markup.
-
-If the part depends on depth, orientation, or a hidden face, select **Attach to chat** in the Zoodle
-toolbar to stage the current view. Adjust the viewport, open Zoodle again, and draw the next view.
-You can include both images in the same message.
+"Make this part" can be enough. Choose a reasoning mode that matches the task, then send it.
+Zookeeper receives the open drawing with the current model context.
 
 <FramedImage
   src="/documentation-assets/docs/zoo-design-studio/features/ml-ai/zoodle/zoodle-prompt-composer.webp"
