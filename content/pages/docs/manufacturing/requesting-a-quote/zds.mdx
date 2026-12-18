@@ -18,8 +18,6 @@ Open your KCL project in ZDS and choose **Manufacture**.
 Even if you have just one KCL file, add it to a project first.
 If you prefer to use the [web portal](/docs/manufacturing/requesting-a-quote/web-portal), export the part as STEP.
 
-Select your first KCL model in **Project Files**.
-Use **Add part** to select more models from the same saved version of the project.
 If your design is an assembly, [Zookeeper can help you prepare the individual parts](/docs/manufacturing/preparing-parts#prepare-a-manufacturing-quote-with-zookeeper).
 
 ## Which cloud project will I use?
@@ -38,16 +36,28 @@ If Studio won't let you move the project, check your access with the project own
 
 ## Request your quote
 
-1. Review the list of parts and check that each model contains one solid body.
-2. Choose a quantity, material, and finish for each part.
-   Add any notes and attach each PDF drawing to the part it describes.
+New quote requests go through **Parts → Shipping → Review**.
+
+1. **Parts:** Choose a saved KCL model from **Project Files**.
+   Each model should contain one solid body.
+   Set its quantity, material, and finish, add any notes, and attach any supporting PDFs from the project.
    For [threaded holes](/docs/manufacturing/preparing-parts#threaded-holes-and-drawings), include the thread callouts in the PDF.
    **Do not model the threads themselves.**
-3. Enter or select a delivery address and choose a shipping option.
-4. Check your parts and files, then select **Submit** or **Review job**, depending on where you started.
-   If ZDS asks you to save or move your project, check the destination first.
-   Both **Save and submit** and **Move and submit** send your quote request.
+   Select **Add part** to add the configured part to the job.
+   Repeat for each part from the same saved project version, then select **Next**.
+2. **Shipping:** Enter or select a delivery address and choose a shipping option for the job.
+   Select **Next** to continue to Review.
+3. **Review:** Check the parts, drawings, and delivery details.
+   Imported KCL helper files appear here automatically.
+   You don't need to add them as parts.
+   Select **Confirm and submit**.
+4. If Studio prompts you to save or move the project, check the destination and confirm with **Save and submit** or **Move and submit**.
+   Choose **Cancel** to return to Review.
+   If the saved cloud project is already eligible, Studio sends the quote request without a save or move.
 5. Look for **Quote requested** and find your job in **Recent Jobs**.
+
+If you're changing a submitted job, follow the [revision steps](/docs/manufacturing/jobs-and-revisions#revising-a-job-from-zoo-design-studio).
+Revisions skip Shipping and keep the job's existing delivery details.
 
 If you used **Save and submit** for a local project, continue working in the cloud project that opens after you submit.
 Starting again from the local folder can create another copy.
