@@ -1,0 +1,42 @@
+---
+title: With an AI agent
+excerpt: Ask a browser agent to prepare a Zoo Manufacturing quote request, review the parts, and approve the request before the agent submits it.
+sidebarPosition: 3
+---
+
+You can ask an AI agent with browser access to help you request a quote through the [Zoo Manufacturing web portal](https://zoo.dev/manufacturing/portal).
+Sign in yourself and tell the agent which files it's allowed to upload.
+If you belong to an organization, confirm you're comfortable sharing the job and every uploaded file with its members.
+The portal accepts one standalone KCL file or up to 100 STEP or STP models per job.
+If the KCL file depends on other files, [request a quote from your project in Studio](/docs/manufacturing/requesting-a-quote/zds) or export the finished part as STEP first.
+
+For example, you could ask:
+
+> Get me a quote for two leaves and one pin using `leaf.step` and `pin.step`.
+> Show me the parts and quantities, ask about anything I haven't specified, and wait for my approval before submitting.
+
+## How to submit on someone's behalf
+
+1. Ask whether the user wants a new quote or a change to an existing job.
+   For a revision, [open the original job](/docs/manufacturing/jobs-and-revisions) and follow its revision steps with the user's approval.
+   Don't create a new request.
+2. For a new quote, check that the user has a US shipping address and confirm which account and files to use before uploading.
+   If both a KCL model and STEP export are available, [confirm which version the user wants made](/docs/manufacturing/requesting-a-quote#choosing-between-kcl-and-step).
+   Follow the [portal steps](/docs/manufacturing/requesting-a-quote/web-portal#request-your-quote) and upload only approved files.
+3. Show one row per part with its filename, quantity, material, finish, notes, and drawing.
+   Check the actual options in the form and ask about missing or ambiguous choices.
+   For [threaded holes](/docs/manufacturing/preparing-parts#threaded-holes-and-drawings), check that the matching PDF identifies the holes and specifies the threads.
+   Have the user review shipping details and any address corrections in the portal.
+4. On **Confirm**, show the final request and the [Manufacturing Terms of Use](https://zoo.dev/terms-and-conditions#manufacturing-terms-of-use).
+   Clicking **Submit Job** means agreeing to those terms.
+   Only proceed if the user explicitly authorizes both the exact submission and acceptance of the terms on their behalf.
+   Otherwise, leave the final click to the user.
+   Permission to request a quote doesn't include permission to place an order.
+5. Share the job number when **Complete** appears.
+   If you don't see a confirmation, check the [Manufacturing dashboard](https://zoo.dev/account/manufacturing).
+   If you still can't tell whether the request went through, stop and tell the user before trying again.
+
+## Working in Zoo Design Studio?
+
+[Zookeeper can help you organize your KCL files](/docs/manufacturing/preparing-parts#prepare-a-manufacturing-quote-with-zookeeper).
+In Studio, you confirm any changes to your cloud project and submit the request yourself.

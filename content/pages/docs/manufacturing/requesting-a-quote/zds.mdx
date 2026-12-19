@@ -1,0 +1,78 @@
+---
+title: From Zoo Design Studio
+excerpt: Request a quote for one or more KCL parts from a saved Zoo Design Studio project and see which files go to Zoo Cloud.
+sidebarPosition: 1
+---
+
+In Zoo Design Studio (ZDS), you can request a quote for **KCL models in a project**.
+For a new quote, Zoo Manufacturing uses the **latest saved version of your project when you submit**.
+You can keep editing afterward without changing the job.
+
+If you already exported your KCL design as STEP, you can still select the original KCL model here.
+[Check which file to use](/docs/manufacturing/requesting-a-quote#choosing-between-kcl-and-step) if you've edited either version since then.
+
+If the STEP or STP file is the one you want made, [upload it to the web portal](https://zoo.dev/manufacturing/portal).
+
+## Choose parts from a KCL project
+
+Open your KCL project in ZDS and click **+** in the **Manufacturing** pane to start a new quote.
+This opens **Parts** in the **Manufacture** workspace with no model selected.
+In Studio, even a single KCL file needs to be part of a project.
+If your file runs on its own and you don't need a project link, you can [upload the KCL file directly to the web portal](/docs/manufacturing/requesting-a-quote/web-portal).
+
+If your design is an assembly, [Zookeeper can help you prepare the individual parts](/docs/manufacturing/preparing-parts#prepare-a-manufacturing-quote-with-zookeeper).
+
+## Which cloud project will I use?
+
+- **If you've submitted this design before**, expand its row in the **Manufacturing** pane and select **Open project**.
+  This opens the working design, so check for any edits you've made since your last request.
+- **If you're working on your computer**, save your edits first.
+  **Save and submit** copies all the saved files in your project to the cloud, including files you didn't select for your quote.
+  Check the file count and destination before you confirm.
+  Your local folder stays as it is and doesn't sync with the cloud copy.
+- **If you're using Personal Cloud on your own account**, save your changes and use the project you already have.
+  You don't need another copy.
+
+If ZDS asks you to choose an **Organization library**, [check what will move and who will own the project](/docs/zoo-design-studio/features/data-management/project-libraries#manufacturing-and-project-ownership) before you confirm.
+If Studio won't let you move the project, check your access with the project owner and look for an existing request in the **Manufacturing** pane.
+
+## Request your quote
+
+New quote requests go through **Parts → Shipping → Review**.
+
+1. **Parts:** Choose a saved KCL model from **Project Files**.
+   If Studio reports [multiple solid bodies](/docs/manufacturing/preparing-parts#fix-multiple-solid-bodies-in-a-kcl-file), choose or create a file that builds just the part you need.
+   Set its quantity, material, and finish, add any notes, and attach any supporting PDFs from the project.
+   For [threaded holes](/docs/manufacturing/preparing-parts#threaded-holes-and-drawings), include the thread callouts in the PDF.
+   **Do not model the threads themselves.**
+   Select **Add part** to add the configured part to the job.
+   Repeat for each distinct model in the same project.
+   You can save changes between selections.
+   For more copies of a part you've already added, select its row, change **Quantity**, and choose **Save part**.
+   Each model file appears once in the job.
+   When the list is ready, select **Next**.
+2. **Shipping:** Enter or select a US delivery address and choose a shipping option for the job.
+   Select **Next** to continue to Review.
+3. **Review:** Check the parts, specifications, drawings, and delivery details.
+   Choosing a part doesn't lock in a version.
+   Save any final changes and wait for saving to finish before you select **Confirm and submit**.
+   Studio takes the selected models, their KCL imports, and the attached PDFs from that same save.
+   Shared KCL files are included automatically and aren't listed separately on Review.
+4. If Studio prompts you to save or move the project, check the destination and confirm with **Save and submit** or **Move and submit**.
+   Choose **Cancel** to return to Review.
+   If the saved cloud project is already eligible, Studio sends the quote request without a save or move.
+5. Look for **Quote requested** and find your job in the **Manufacturing** pane.
+
+If you renamed or removed a file, return to **Parts** and choose the correct model or PDF.
+Check the updated parts list before trying again.
+
+If you're changing a submitted job, follow the [revision steps](/docs/manufacturing/jobs-and-revisions#revising-a-job-from-zoo-design-studio).
+Revisions skip Shipping and keep the job's existing delivery details.
+
+If you used **Save and submit** for a local project, continue working in the cloud project that opens after you submit.
+Starting again from the local folder can create another copy.
+
+> **Tip:** If you lose your connection, check the **Manufacturing** pane before trying again.
+> If you were saving or moving a project, check the destination library too.
+> Your project may already be there.
+> If you see the job, [open it to make changes](/docs/manufacturing/jobs-and-revisions).

@@ -1,0 +1,60 @@
+---
+title: Managing jobs and revisions
+excerpt: Find a Zoo Manufacturing job, change individual parts or drawings, and check which saved versions are included.
+sidebarPosition: 3
+---
+
+You can find all of your manufacturing jobs on the [Manufacturing dashboard](https://zoo.dev/account/manufacturing).
+Make sure you're signed in with the same account you used to request your quote.
+
+If your design changes after you've submitted a job, you can revise it without starting over.
+You only need to replace the parts that have changed.
+
+If you already have a quote, you can keep working on your design without affecting it.
+Once you submit your changes, you'll need a new quote before you can place an order.
+
+If you uploaded a standalone KCL file or STEP or STP models through the web portal, return to the portal to revise your job.
+If you requested the quote from a KCL project in Zoo Design Studio (ZDS), make your changes in that project.
+Uploading the files as a new job would give you a separate request.
+
+## Revising a job from the web portal
+
+1. Open the current job on the [Manufacturing dashboard](https://zoo.dev/account/manufacturing) and select **Edit job** if available.
+   Once you accept a quote, the files and specifications are locked.
+   If editing is unavailable, [contact support](https://zoo.dev/contact?type=support).
+2. Start from the latest revision.
+   If you or a teammate made changes in another tab, reopen the job and check those changes before reapplying yours.
+   Don't assume edits to different parts will merge.
+3. Replace only the models that changed.
+   In a multi-part job, if you keep a PDF when replacing its model, check that it still matches and select the confirmation checkbox.
+   Otherwise, replace or remove the drawing.
+4. Check all the parts, including those you didn't edit, then select **Submit revision**.
+
+## Revising a job from Zoo Design Studio
+
+Saving your design doesn't update a job you've already submitted.
+A revision starts with the models and drawings you last submitted, even if you've saved newer versions since then.
+**Revisions skip Shipping** and keep the job's existing delivery details.
+
+1. In the **Manufacturing** pane, expand the job you want to change.
+   If you still need to edit the design, choose **Open project**, make your changes, and save them in the linked project.
+2. From the expanded job row, select **View Job Details** → **Revise job**.
+   Studio opens **Details** (step 2).
+   If you only need to change the quantity, material, finish, or notes, edit those fields here.
+3. To replace a model, click **Change part in step 1** on that part's row in **Details**.
+   Select the updated saved KCL model in **Project Files** in the same project, then click **Use this model**.
+   Repeat for each model you want to replace.
+4. Back in **Details**, check any drawings for the changed models.
+   Choose **Keep** if the PDF still matches, **Replace** to select an updated PDF, or **Remove** if it no longer applies.
+5. Select **Review job** and check all the parts and drawings before choosing **Submit revision**.
+   Look for **Job revised**.
+
+For example, if you changed only the pin on a hinge, replace just the pin.
+The hinge leaves and their drawings keep their previously submitted versions.
+
+If Studio says the job changed while you were editing, reopen it from the **Manufacturing** pane and review the latest submission before trying again.
+
+If you don't see an option to revise your job, contact support from the job page before starting a new request.
+
+> **Tip:** If your submission timed out or you lost your connection, check [your manufacturing jobs](https://zoo.dev/account/manufacturing) before trying again.
+> Your request may have gone through.
