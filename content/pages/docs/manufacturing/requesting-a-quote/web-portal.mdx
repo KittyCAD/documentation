@@ -5,14 +5,21 @@ sidebarPosition: 2
 ---
 
 Use the [Zoo Manufacturing web portal](https://zoo.dev/manufacturing/portal) to request a quote without creating a project in Zoo Design Studio.
+You'll need a US shipping address.
 You choose exactly which files to upload, so the rest of your project can stay where it is.
+
+**If you belong to an organization**, the quote request belongs to your organization.
+Other members can view the job and download submitted files, including KCL source and drawings.
+To share only the finished geometry, upload a STEP export.
+The exported geometry and the quote will still be visible to the organization.
 
 > **Tip:** If your STEP file is an unchanged export of a KCL design, you can [request a quote from the KCL project in Studio](/docs/manufacturing/requesting-a-quote/zds).
 > That keeps the job linked to your design for future revisions.
 
 ## Which files should I upload?
 
-Each model should produce one solid body.
+Each model should contain one solid body and be smaller than 30 MB.
+See the [file setup FAQ](https://zoo.dev/manufacturing#faq-file-setup) for details.
 Choose one of these options for your quote:
 
 - **One standalone KCL file:** If the file runs without other project files, upload it directly.
@@ -28,17 +35,28 @@ Leave the full assembly out of the upload.
 
 ## Request your quote
 
-1. Sign in to the [web portal](https://zoo.dev/manufacturing/portal) and upload your models.
-2. Set the quantity, material, and finish for each part.
-   If all the parts use the same material and finish, you can apply those choices to all of them at once.
-3. Add any notes and attach up to one PDF drawing per part.
-   You can include a drawing with a standalone KCL model, too.
-4. Enter your delivery details and choose a shipping option.
-5. Review the parts, quantities, and drawings, then select **Submit Job**.
-   You'll find the request on your [Manufacturing dashboard](https://zoo.dev/account/manufacturing).
+Sign in to the [web portal](https://zoo.dev/manufacturing/portal).
+If you already tried to submit, check [your manufacturing jobs](https://zoo.dev/account/manufacturing) with the same account first so you don't create a duplicate.
+
+1. **Upload:** Add your models and check the full list before selecting **Next Step**.
+   If a batch is rejected, correct the selection and make sure every intended part is listed.
+2. **Part Details:** Set each part's quantity, material, and finish.
+   Add any notes and attach up to one PDF per part, including for a standalone KCL model.
+   Choose from the available finishes and check that each one suits the selected material.
+   If all parts share a material and finish, check **Use Part 1’s material and finish for all parts**.
+   It's off by default and doesn't change quantities.
+   Select **Next Step**.
+3. **Shipping:** Select a saved US address or enter a new one, including a valid phone number.
+   Standard shipping is free, or you can request expedited shipping.
+   Select **Next Step**.
+   If the portal suggests a correction, check it before choosing **Use suggested address** or **Edit Address**.
+4. **Confirm:** Check every model, drawing, quantity, material, finish, and shipping detail.
+   Selecting **Submit Job** means you agree to the [Manufacturing Terms of Use](https://zoo.dev/terms-and-conditions#manufacturing-terms-of-use).
+   It requests a quote without placing an order or charging you.
+5. **Complete:** Note the job number and select **Go to Job Status Panel** to follow your request.
 
 If your part needs [threaded holes](/docs/manufacturing/preparing-parts#threaded-holes-and-drawings), attach a PDF with the thread callouts.
 **Do not model the threads themselves.**
 
-If you've already tried to submit, check the dashboard with the same account before trying again.
+If you don't see confirmation, check the dashboard before trying again.
 To change a part you've already submitted, [revise the existing job](/docs/manufacturing/jobs-and-revisions).

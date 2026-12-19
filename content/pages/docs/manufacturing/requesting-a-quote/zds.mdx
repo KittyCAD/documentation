@@ -5,7 +5,8 @@ sidebarPosition: 1
 ---
 
 In Zoo Design Studio (ZDS), you can request a quote for **KCL models in a project**.
-Your job stays linked to the saved version you submit, even as you keep editing.
+For a new quote, Zoo Manufacturing uses the **latest saved version of your project when you submit**.
+You can keep editing afterward without changing the job.
 
 If you already exported your KCL design as STEP, you can still select the original KCL model here.
 [Check which file to use](/docs/manufacturing/requesting-a-quote#choosing-between-kcl-and-step) if you've edited either version since then.
@@ -40,25 +41,30 @@ If Studio won't let you move the project, check your access with the project own
 New quote requests go through **Parts → Shipping → Review**.
 
 1. **Parts:** Choose a saved KCL model from **Project Files**.
-   Each model should contain one solid body.
+   If Studio reports [multiple solid bodies](/docs/manufacturing/preparing-parts#fix-multiple-solid-bodies-in-a-kcl-file), choose or create a file that builds just the part you need.
    Set its quantity, material, and finish, add any notes, and attach any supporting PDFs from the project.
    For [threaded holes](/docs/manufacturing/preparing-parts#threaded-holes-and-drawings), include the thread callouts in the PDF.
    **Do not model the threads themselves.**
    Select **Add part** to add the configured part to the job.
-   Repeat for each distinct model from the same saved project version.
+   Repeat for each distinct model in the same project.
+   You can save changes between selections.
    For more copies of a part you've already added, select its row, change **Quantity**, and choose **Save part**.
    Each model file appears once in the job.
    When the list is ready, select **Next**.
-2. **Shipping:** Enter or select a delivery address and choose a shipping option for the job.
+2. **Shipping:** Enter or select a US delivery address and choose a shipping option for the job.
    Select **Next** to continue to Review.
-3. **Review:** Check the parts, drawings, and delivery details.
-   Imported KCL helper files appear here automatically.
-   You don't need to add them as parts.
-   Select **Confirm and submit**.
+3. **Review:** Check the parts, specifications, drawings, and delivery details.
+   Choosing a part doesn't lock in a version.
+   Save any final changes and wait for saving to finish before you select **Confirm and submit**.
+   Studio takes the selected models, their KCL imports, and the attached PDFs from that same save.
+   Shared KCL files are included automatically and aren't listed separately on Review.
 4. If Studio prompts you to save or move the project, check the destination and confirm with **Save and submit** or **Move and submit**.
    Choose **Cancel** to return to Review.
    If the saved cloud project is already eligible, Studio sends the quote request without a save or move.
 5. Look for **Quote requested** and find your job in **Recent Jobs**.
+
+If you renamed or removed a file, return to **Parts** and choose the correct model or PDF.
+Check the updated parts list before trying again.
 
 If you're changing a submitted job, follow the [revision steps](/docs/manufacturing/jobs-and-revisions#revising-a-job-from-zoo-design-studio).
 Revisions skip Shipping and keep the job's existing delivery details.

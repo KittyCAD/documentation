@@ -1,6 +1,6 @@
 ---
 title: Preparing your parts
-excerpt: Organize KCL, STEP, and STP files for a multi-part Zoo Manufacturing quote, including repeated parts, shared dimensions, and drawings for threaded holes.
+excerpt: Fix multiple solid bodies in a KCL file, choose parts and quantities, and prepare STEP files and thread drawings for a Zoo Manufacturing quote.
 sidebarPosition: 1
 ---
 
@@ -24,8 +24,33 @@ Here's one way to organize the files in Zoo Design Studio (ZDS):
 You can use your own filenames.
 If `main.kcl` already makes just the part you need, go ahead and select it.
 
-Open each model on its own to check that it builds just the part you want made.
-Hiding the other parts in an assembly won't separate them into individual models.
+## Fix multiple solid bodies in a KCL file
+
+If Studio says **“main.kcl contains multiple solid bodies”**, the selected file builds more than one solid.
+Hidden bodies still count.
+You can still request one quote for all the parts.
+[Ask Zookeeper to help you separate them](#prepare-a-manufacturing-quote-with-zookeeper) or follow the steps below.
+
+Suppose `main.kcl` builds two blocks.
+Do you need both, just one, or two copies of the same design?
+The answer determines which files to select:
+
+- **Different pieces:** Keep `main.kcl` as the assembly.
+  If you don't already have individual files, put the code that builds each block in its own file, such as `base.kcl` and `cap.kcl`.
+  Import those models into `main.kcl` and position them there.
+  Keep dimensions they share in a helper file that both parts can import.
+- **Identical copies:** Make a file that builds one copy.
+  Select it once and set **Quantity** to the number you need.
+- **Only one piece:** Select the file that builds just that piece.
+  If it only exists inside the assembly, give it its own file first.
+- **One piece built from several features:** If the features should form a single continuous part, check where they meet and combine them into one solid.
+  Don't join separate pieces just to clear the warning.
+
+Open each part file on its own and check its shape and dimensions.
+Then open the assembly to check that everything still fits.
+Save your changes and go back to **Parts → Project Files**.
+Choose the individual files, set their quantities, and select **Add part** for each.
+Leave the assembly and shared helper files off the parts list.
 
 ## Threaded holes and drawings
 
@@ -47,14 +72,16 @@ Include the thread callout, depth, and material if you know them.
 [Zookeeper](/docs/zoo-design-studio/zookeeper) can help you split an assembly into individual parts while keeping your assembly working.
 Open your project in ZDS and try asking:
 
-> Help me prepare this hinge for a Zoo Manufacturing quote.
-> I need two identical leaves and one pin.
-> Check which files produce one solid each, keep the assembly working, and tell me which files and quantities to select.
-> Ask me before editing anything.
+> Studio says main.kcl contains multiple solid bodies.
+> I need two identical hinge leaves and one pin.
+> Can you check my project and show me how you'd split it into one model per part?
+> Keep the assembly and shared dimensions working.
+> Ask before editing, then check each file and tell me what to select and which quantities to use.
 
 Look over the parts Zookeeper suggests and follow up on any checks it couldn't complete.
-When you [request a quote from ZDS](/docs/manufacturing/requesting-a-quote/zds), select the KCL models from the same saved version of your project.
-Keep any files they use for shared geometry or dimensions in the project, but leave them off the parts list.
+When you [request a quote from ZDS](/docs/manufacturing/requesting-a-quote/zds), choose all the parts from one project.
+You can save between selections.
+Save again before submitting so any changes to shared geometry or dimensions are included.
 
 ## Prepare STEP files for the web portal
 
