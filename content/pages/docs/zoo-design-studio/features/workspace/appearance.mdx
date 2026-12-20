@@ -4,7 +4,19 @@ excerpt: Control body color and transparency in Zoo Design Studio.
 sidebarPosition: 13
 ---
 
-Appearance controls visual material properties of solid bodies and surfaces, including color, metalness, roughness, and opacity. Use Appearance to distinguish parts in multi-body models, communicate material intent, create realistic renderings, and improve visibility during complex modeling operations.
+Use **Appearance** to set the color, metalness, roughness, and opacity of individual bodies.
+
+## Set or edit a body's appearance
+
+1. In the [Feature Tree](/docs/zoo-design-studio/features/workspace/feature-tree), right-click a
+   feature such as **Extrude** and choose **Set appearance**.
+2. Check the selection under **Objects**, then click the **Color** swatch and pick a color.
+3. To make the body translucent, set **Opacity** to a value such as `50`. Leave it blank for an
+   opaque body.
+4. Click **Submit** to apply the appearance.
+
+To change it later, double-click **Appearance** in the Feature Tree, edit the values, and click
+**Submit**.
 
 ## Options
 
@@ -18,10 +30,13 @@ Select the solid bodies or surfaces you want to change the appearance of. You ca
 **Note:** Appearance only works on solids and surfaces, not on sketches or paths.
 
 ### Color
-The base color for your object. You can specify this using:
-- Hex codes: `#FF5733`, `#1E90FF`
-- RGB values: `rgb(255, 87, 51)`
-- Named colors: `red`, `blue`, `forestgreen`
+Choose the body's base color with the color picker. In
+[KCL](/docs/kcl-std/functions/std-solid-appearance), use a six-digit hex color such as `"#FF5733"`.
+
+### Backface Color
+
+Optionally enter a hex color for the backs of the selected bodies. The local renderer currently
+displays the shared **Backface Color** from user settings, even when you specify one here.
 
 ### Metalness
 How metallic the material looks, expressed as a percentage from 0 to 100:
@@ -46,7 +61,8 @@ How transparent the material is, expressed as a percentage from 0 to 100:
 - **50** - Semi-transparent (glass, translucent plastic)
 - **0** - Fully transparent (invisible, but geometry still exists)
 
-Useful for seeing inside models or creating glass effects.
+If a transparent body looks blue as you orbit, [check the back-face color](/docs/zoo-design-studio/features/workspace/settings/user-settings/modeling/back-face-color-for-surfaces#check-the-tint-without-editing-the-model)
+before changing the body's color or opacity.
 
 **Note:** Although many PBR tools express these properties as normalized decimals from 0 to 1, Zoo Design Studio and KCL use percentages from 0 to 100.
 
