@@ -57,11 +57,9 @@ We run our end-to-end test suites every hour, regardless of whether anyone has c
 
 This serves two purposes: continuously exercising our deployed infrastructure through synthetic user interactions and establishing a historical baseline for the reliability of our tests.
 
-(TODO: remove?) Traditional monitoring can tell us whether a service is running, how much memory it's consuming, or how quickly it's responding to requests. Our E2E tests tell us something different: whether someone can actually use our product.
-
 By collecting test results over time, TAB gives us visibility into the reliability of our entire test suite. We can identify our least reliable tests, observe changes in failure rates, and prioritize improvements based on how much disruption individual tests are causing.
 
-{/* TODO: Screenshot of the modeling-app project dashboard showing all tests and reliability metrics. */}
+![TAB dashboard for modeling-app listing tests with failure rate, block rate, average duration, and last reported time](/documentation-assets/testing-a-full-stack-cad-application/tests.jpg)
 
 *An overview of our test suite, including historical failure rates, block rates, and execution durations.*
 
@@ -69,13 +67,17 @@ We track both the failure rate and the block rate of our tests. A test that occa
 
 Individual test histories also help us understand the nature of a failure. A test that has been intermittently failing for weeks looks very different from a previously reliable test that suddenly starts failing on every execution.
 
-{/* TODO: Screenshot of an individual test history showing its failure rate trend. */}
+![TAB test history showing passed and failed runs across branches, commits, platforms, and browsers](/documentation-assets/testing-a-full-stack-cad-application/test-history.jpg)
+
+*A single test's run history shows passed and failed executions over time.*
+
+![Metrics History chart showing a test's failure rate rising from 0% to about 50% while duration spikes and then falls](/documentation-assets/testing-a-full-stack-cad-application/trends.jpg)
 
 *Historical test results help us distinguish intermittent failures from emerging regressions.*
 
 Of course, we don't expect engineers to spend their days staring at dashboards. TAB monitors historical test reliability and automatically alerts our engineering teams in Slack when it detects a significant increase in failure rates.
 
-{/* TODO: Screenshot of a TAB reliability alert in Slack. */}
+![Slack alert from Test Analysis Bot reporting a 45% failure rate increase, with the failing test name and error details](/documentation-assets/testing-a-full-stack-cad-application/alert.jpg)
 
 *Automated alerts bring emerging reliability problems directly to our engineering teams.*
 
@@ -89,13 +91,13 @@ When a test fails on a branch, the first question an engineer usually asks is wh
 
 TAB compares branch results with historical test behavior to help identify failures that are likely attributable to the changes being made.
 
-{/* TODO: Screenshot of the branch results page showing new failures and historically flaky tests. */}
+![TAB Latest Branch Results page for codex/shared-scene-viewer showing three failed tests and whether they typically block](/documentation-assets/testing-a-full-stack-cad-application/branch-results.jpg)
 
 *Branch-specific test results help engineers focus on failures that are likely related to their changes.*
 
 When a failure warrants investigation, TAB provides a focused interface containing the error message, stack trace, application logs, execution environment, platform, and other relevant context. This is considerably more useful than scrolling through thousands of lines of GitHub Actions logs looking for the output of a single failed test.
 
-{/* TODO: Screenshot of an individual failure details page. */}
+![TAB Result Details page showing a failed test's error message, stack trace, environment, rerun commands, and additional logs](/documentation-assets/testing-a-full-stack-cad-application/result.jpg)
 
 *Relevant failure information is consolidated into a single view for investigation.*
 
