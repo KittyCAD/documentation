@@ -15,8 +15,9 @@ If the STEP or STP file is the one you want made, [upload it to the web portal](
 
 ## Choose parts from a KCL project
 
-Open your KCL project in ZDS and click **+** in the **Manufacturing** pane to start a new quote.
-This opens **Parts** in the **Manufacture** workspace with no model selected.
+Open your KCL project in ZDS and switch to the **Manufacture** workspace.
+In **Manufacturing**, choose **Submit a New Job** (or **+ New Job** above the jobs list) to start on **Parts**.
+Check the project name above the parts list before you add a model.
 In Studio, even a single KCL file needs to be part of a project.
 If your file runs on its own and you don't need a project link, you can [upload the KCL file directly to the web portal](/docs/manufacturing/requesting-a-quote/web-portal).
 
@@ -24,8 +25,9 @@ If your design is an assembly, [Zookeeper can help you prepare the individual pa
 
 ## Which cloud project will I use?
 
-- **If you've submitted this design before**, select its row in the **Manufacturing** pane to open the job details, then choose **Open project** if available.
-  This opens the working design, so check for any edits you've made since your last request.
+- **If you've submitted this design before**, expand the job in **Manufacturing** and select **View Job Details**.
+  When the linked project is available, Studio opens it alongside the job.
+  To update the existing request, [revise the job](/docs/manufacturing/jobs-and-revisions#revising-a-job-from-zoo-design-studio).
 - **If you're working on your computer**, save your edits first.
   **Save and submit** copies all the saved files in your project to the cloud, including files you didn't select for your quote.
   Check the file count and destination before you confirm.
@@ -40,21 +42,37 @@ If Studio won't let you move the project, check your access with the project own
 
 New quote requests go through **Parts → Shipping → Review**.
 
-1. **Parts:** Choose a saved KCL model from **Project Files**.
-   If Studio reports [multiple solid bodies](/docs/manufacturing/preparing-parts#fix-multiple-solid-bodies-in-a-kcl-file), choose or create a file that builds just the part you need.
+1. **Parts:** Select **+ Add a Part**, then choose a saved KCL model from **Project Files**.
+   Studio analyzes it as soon as you select it.
+   If Studio reports [multiple solid bodies](/docs/manufacturing/preparing-parts#fix-multiple-solid-bodies-in-a-kcl-file), select a single-part file or choose **Ask Zookeeper for help**.
+   The help button asks Zookeeper for a plan without editing files or submitting a job.
+   If you fix and save the same file and it still shows **Invalid model**, select **Cancel** on that card, then **+ Add a Part** and select the file again.
+   Canceling clears that card's entries.
    If the modeling engine is temporarily unavailable, select **Retry** to analyze the same file again.
-   Set its quantity, material, and finish, add any notes, and attach any supporting PDFs from the project.
+   Set the quantity, material, and finish.
+   If you choose **Other** for material or finish, describe what you need in that part's **Notes**.
+   Attach any supporting PDFs to the part, then select **Done**.
    For [threaded holes](/docs/manufacturing/preparing-parts#threaded-holes-and-drawings), include the thread callouts in the PDF.
    **Do not model the threads themselves.**
-   Select **Add part** to add the configured part to the job.
-   Repeat for each distinct model in the same project.
-   You can save changes between selections.
-   For more copies of a part you've already added, select its row, change **Quantity**, and choose **Save part**.
-   Each model file appears once in the job.
-   When the list is ready, select **Next**.
-2. **Shipping:** Enter or select a US delivery address and choose a shipping option for the job.
-   Select **Next** to continue to Review.
-3. **Review:** Check the parts, specifications, drawings, and delivery details.
+
+   Add a card for each distinct model, up to 100 parts from the same project.
+   You can work on several cards at once, but you must finish or cancel each one before selecting **Next**.
+   For more copies of the same model, expand its card, change **Quantity**, and select **Update Part**.
+2. **Shipping:** Enter a US delivery address and phone number.
+   If you have saved addresses, choose **Use a saved address** or **Enter a new address**.
+   On a personal account, you can select **Save this address for future jobs**.
+   For an organization, a new address applies to this job only.
+   Ask an organization admin to save it for future jobs.
+   Select **Request expedited shipping** if needed.
+   Select **Next** to check the address.
+   If Studio suggests a correction, compare the addresses and choose **Use suggested address** or **Edit address**.
+   If verification is unavailable, try again later.
+3. **Review:** Check the parts, drawings, and delivery details.
+   To correct a part, select **Edit part details**, make your changes, then select **Update Part**.
+   Choose **Return to Review** if offered.
+   If a saved address is no longer available, choose another address in **Shipping**.
+   To change the delivery details, select **Edit shipping details**.
+
    Choosing a part doesn't lock in a version.
    Save any final changes and wait for saving to finish before you select **Confirm and submit**.
    Studio takes the selected models, their KCL imports, and the attached PDFs from that same save.
@@ -62,7 +80,7 @@ New quote requests go through **Parts → Shipping → Review**.
 4. If Studio prompts you to save or move the project, check the destination and confirm with **Save and submit** or **Move and submit**.
    Choose **Cancel** to return to Review.
    If the saved cloud project is already eligible, Studio sends the quote request without a save or move.
-5. Look for **Quote requested** and find your job in the **Manufacturing** pane.
+5. Look for **Quote requested** and select **Close** to return to the jobs list.
 
 If you renamed or removed a file, return to **Parts** and choose the correct model or PDF.
 Check the updated parts list before trying again.
@@ -77,3 +95,15 @@ Starting again from the local folder can create another copy.
 > If you were saving or moving a project, check the destination library too.
 > Your project may already be there.
 > If you see the job, [open it to make changes](/docs/manufacturing/jobs-and-revisions).
+
+## Return to an unfinished request
+
+Select **All jobs** to leave a quote or revision in progress.
+Switching projects also returns you to the jobs list.
+Select **Resume draft** to reopen the original project and continue where you left off.
+Finish your request before closing Studio, since drafts only last for the current session.
+
+If you start another job while you have unsaved work, close the prompt with **×** to stay in the current project and keep the draft.
+Choose **Resume Draft** to return to your work.
+To abandon it and continue, select **Discard job** or **Discard revision**.
+Discarding a draft leaves submitted jobs and project files intact.

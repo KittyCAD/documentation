@@ -32,30 +32,36 @@ Uploading the files as a new job would give you a separate request.
 
 ## Revising a job from Zoo Design Studio
 
-Select a job row in the **Manufacturing** list to open its details there.
-You can also focus the row and press Enter or Space.
-If you select a manufacturing job on Home, its details open in the **Manufacture** workspace.
-From the job details, select **All jobs** to return to the list.
+In **Manufacturing** on Home, expand the job and select **View Job Details**.
+Studio opens the **Manufacture** workspace with the current submission on the right.
+When the linked project is available, the 3D Viewer opens its primary file.
+The viewer shows your working design, which may differ from the submitted model.
 
-Saving your design doesn't update a job you've already submitted.
-A revision starts with the models and drawings you last submitted, even if you've saved newer versions since then.
-**Revisions skip Shipping** and keep the job's existing delivery details.
+Saving your project doesn't change a submitted job.
+A revision starts with the models and drawings you last submitted and keeps the existing shipping details.
 
-1. Open the details for the job you want to change.
-   If you still need to edit the design, choose **Open project**, make your changes, and save them in the linked project.
-2. In the job details, select **Revise job** if available.
-   Studio opens **Details** (step 2).
-   If you only need to change the quantity, material, finish, or notes, edit those fields here.
-3. To replace a model, click **Change part in step 1** on that part's row in **Details**.
-   Select the updated saved KCL model in **Project Files** in the same project, then click **Use this model**.
-   Repeat for each model you want to replace.
-4. Back in **Details**, check any drawings for the changed models.
+1. Select **Revise job** and expand the part you want to change in **Parts**.
+2. Choose what to update:
+   - **Specifications only:** Edit the quantity, material, finish, or notes directly.
+     If you see **Model has changed**, choose **Keep submitted version** to leave the model alone.
+   - **A newer save of the same model:** Choose **Update model** when Studio flags the part.
+     **Model has changed** means Studio detected a difference in the saved KCL or an imported file.
+     It doesn't tell you whether the shape changed.
+   - **A replacement file:** Choose **Replace model**, select a saved KCL file from **Project Files**, then select **Use this model** to analyze it.
+     **Back to revision** cancels just the replacement.
+3. Check the drawings for each updated model.
    Choose **Keep** if the PDF still matches, **Replace** to select an updated PDF, or **Remove** if it no longer applies.
-5. Select **Review job** and check all the parts and drawings before choosing **Submit revision**.
+   Select **Update Part** to finish editing the card.
+4. Select **Update job for review**.
+   This becomes available once you've made a change and completed the parts.
+   Check the highlighted changes and the other parts before choosing **Submit revision**.
    Look for **Job revised**.
 
-For example, if you changed only the pin on a hinge, replace just the pin.
-The hinge leaves and their drawings keep their previously submitted versions.
+For example, if you change only the pin on a hinge, update just the pin.
+The leaves and their drawings keep their previously submitted versions.
+
+To abandon the entire revision, choose **Discard job revision** and confirm **Discard revision**.
+Your original job and saved project edits stay intact.
 
 If Studio says the job changed while you were editing, reopen it from the **Manufacturing** pane and review the latest submission before trying again.
 
