@@ -1,0 +1,76 @@
+---
+title: Patterns
+excerpt: Repeat sketch elements along a line, arc, or circle using a guide and an instance count.
+sidebarPosition: 11
+---
+
+Pattern repeats selected sketch elements along a guide in the same sketch. The guide's geometry
+controls the pattern's span and direction. **Instances** includes the original geometry. A single
+KCL expression generates the copies and keeps their relationship to the source and guide:
+
+```kcl
+instances = pattern([first, middle, last], guide = guide, count = 6)
+```
+
+The returned arrays are ordered by instance. `instances[0]` contains the originals;
+`instances[1][0]` is the first source element in the second instance. These references can be used
+in ordinary sketch constraints.
+
+A closed boundary can include original and patterned segments. Exit the sketch, choose a solid
+feature such as **Extrude**, and select the enclosed region. The generated KCL uses indexed references to
+the pattern instances, so the feature stays linked to the pattern.
+
+Original elements stay where they were drawn. Choosing a guide does not move them to its start
+or onto its curve. Add an ordinary coincident constraint or dimension when that relationship is wanted.
+
+1. While editing a sketch block, choose **Pattern** from the constraints menu. Preselected elements are kept.
+2. Hold Shift and click the elements to repeat, or collect them with area selection.
+3. Release Shift when the source selection is complete. The prompt changes to choosing a guide.
+4. Set **Instances** to the total number of instances, from 2 to 100.
+5. Click a separate line, arc, or circle to create the pattern.
+
+While Shift is held, clicks add source elements, including lines, arcs, or circles that could otherwise
+be used as guides. Press Shift again to add more objects before choosing the guide. Ctrl on Windows
+or Linux, or Command on macOS, also adds source elements. Escape leaves the tool.
+
+To change the count after creation, select the pattern constraint badge and edit **Instances**.
+Press Enter to apply the new count, or Escape to cancel. The compact pattern expression is retained.
+
+## Choose a guide
+
+- **Line:** translates copies by equal fractions of the vector from the guide's start to its end.
+  The last placement is one full guide vector from the original.
+- **Arc:** rotates copies about the guide's center by equal fractions of its full directed sweep.
+- **Circle:** rotates copies counterclockwise about the guide's center around one full turn,
+  without repeating the first placement at the seam.
+
+For a line or arc, the span is divided into one fewer interval than the instance count. A circle
+uses one interval per instance around its complete turn.
+
+## Dimension and edit the pattern
+
+Use ordinary sketch dimensions to control the guide and the spacing between instances. Dimensions
+can be added before creating the pattern or afterwards. For example, dimension a line guide's
+length, or place a distance dimension between corresponding points on neighboring instances.
+
+Change a line guide's length or direction, or a curved guide's center or sweep, to update the copies.
+An arc or circle guide's radius does not automatically set the source's distance from that center.
+Use explicit coincidence or dimensions to relate the source to the guide when needed.
+
+Drag an original element or any copy to edit the linked pattern. The corresponding geometry in all
+instances updates together, respecting dimensions and coincident joints. The guide stays in place
+during this drag, the group remains linked, and its count stays editable.
+
+## Break a pattern or edit a copy
+
+Select the pattern constraint badge and choose **Break pattern** to dissolve the group. Its generated
+geometry becomes explicit sketch elements, and its instance arrays remain available for references.
+Surviving source/copy pairs retain guide-based mates while both the source and guide remain.
+
+Deleting a member, changing an instance's construction state, or applying a direct geometry override
+materializes the group. A direct geometry override releases that element's mate so the copy can
+be edited independently; a construction change keeps the mate. Other copies retain their relationships,
+and surviving endpoint joints retain their coincident constraints.
+
+Deleting an original releases that source's copies; deleting the guide removes its guide-based mates.
+After the group is materialized, its instance count can no longer be edited through the pattern badge.
