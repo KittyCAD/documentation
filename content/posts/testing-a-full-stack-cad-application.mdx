@@ -1,7 +1,8 @@
 ---
 title: Testing a Full-Stack CAD Application
 excerpt: How we embrace end-to-end tests and keep flakes from getting in the way of shipping reliable software.
-date: 2026-12-16
+date: 2026-12-15
+coverImage: /documentation-assets/testing-a-full-stack-cad-application/trends.jpg
 author:
   name: Jace Browning
 tags:
@@ -71,10 +72,6 @@ Individual test histories also help us understand the nature of a failure. A tes
 
 *A single test's run history shows passed and failed executions over time.*
 
-![Metrics History chart showing a test's failure rate rising from 0% to about 50% while duration spikes and then falls](/documentation-assets/testing-a-full-stack-cad-application/trends.jpg)
-
-*Historical test results help us distinguish intermittent failures from emerging regressions.*
-
 Of course, we don't expect engineers to spend their days staring at dashboards. TAB monitors historical test reliability and automatically alerts our engineering teams in Slack when it detects a significant increase in failure rates.
 
 ![Slack alert from Test Analysis Bot reporting a 45% failure rate increase, with the failing test name and error details](/documentation-assets/testing-a-full-stack-cad-application/alert.jpg)
@@ -113,6 +110,10 @@ We maintain a shared suite of KCL regression tests that runs against both compon
 
 TAB understands that these are logically the same tests, even though they execute in different repositories. Their blocking status can be managed together, allowing us to temporarily suppress and automatically restore equivalent tests across repository boundaries.
 
+![TAB test page for a KCL regression in the engine project, with a Switch Project menu linking the child KittyCAD engine project to its parent modeling-app project](/documentation-assets/testing-a-full-stack-cad-application/relationships.jpg)
+
+*The same KCL regression test details can be viewed from downstream invocations.*
+
 But testing individual components, even against a shared regression suite, is only part of the story. Before promoting new deployment artifacts, we run our UI E2E tests against our staging environment as a final quality gate. This exercises the integrated application and its deployed services together.
 
 A change to our geometry engine can introduce a regression in ZDS without a single line of application code changing. Testing the integrated system gives us another opportunity to catch these problems before they reach our customers.
@@ -126,6 +127,10 @@ Sometimes fixing a problematic test immediately isn't practical. The underlying 
 The traditional escape hatch is to skip or comment out the test. The problem with commented-out tests is that they rot. They stop providing useful information, become incompatible with changes to the application, and are eventually forgotten.
 
 At Zoo, we take a different approach. Engineers can manually disable a test in TAB, temporarily removing its ability to block PRs or artifact promotion.
+
+![TAB Override Behavior form with Disable test to prevent from blocking merges checked, a disabled reason, tracker link, and the updating engineer's email](/documentation-assets/testing-a-full-stack-cad-application/override-behavior.jpg)
+
+*Engineers can disable a test's merge gate with associated reasoning and tracker.*
 
 **Critically, disabled tests continue to run as normal.**
 
