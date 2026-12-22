@@ -105,6 +105,18 @@ Traditionally, accessing this information requires breaking focus: switching too
 
 The goal is to shorten the distance between evaluating a model and deciding what to change next.
 
+### Choose when Zookeeper can run simulations
+
+Simulations use credits. When Zookeeper has the inputs it needs, it describes the proposed setup and asks for permission before starting remote work. Choose one of the following options in chat.
+
+- **Allow Once** covers the proposed run, including geometry inspection, meshing and one solve. A different load or another solve requires a new decision.
+- **Always Allow** lets Zookeeper start simulations without asking each time.
+- **Never** blocks new simulation runs. You can still view and discuss saved results.
+
+Choose **Cancel** to skip this run and keep your current setting. Typing “yes” in chat can confirm the setup, but you still need to select a permission when prompted.
+
+Open **Settings → Zookeeper → Simulation permissions** to change your choice. Select **Ask every time** to restore the default. Saved choices apply to your account across projects and devices.
+
 ## Selection Awareness
 
 A critical detail: the agent is aware of what you have selected.
