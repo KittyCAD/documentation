@@ -13,8 +13,10 @@ STEP import brings precise CAD geometry from other systems into Zoo Design Studi
 supplier parts, mechanical assemblies, visual reference geometry, and CAD interchange with tools such
 as SolidWorks, CATIA, NX, Creo, Inventor, Fusion 360, and Onshape.
 
-Adding a STEP file to Project Files makes it available to the project. To load and display the
-geometry, reference that file from KCL with an `import` statement.
+In **Design**, select a `.step` or `.stp` file in **Project Files** to preview it.
+The **3D Viewer** takes the place of **Modeling** while the rest of your layout stays in place.
+Select a KCL file to return to **Modeling**.
+Previewing a file leaves the original STEP and your KCL code unchanged.
 
 ## Add the STEP file to your project
 
@@ -54,7 +56,7 @@ With the STEP file in Project Files, right-click it and choose **Import in curre
 Complete the Import command to add the import statement to the active KCL file. Zoo Design Studio
 fills in the file path for you, so you do not need to type the filename manually.
 
-Selecting a STEP file or expanding a folder does not start an import.
+Use **Import in current file** only when you want to reference the STEP model in your KCL code.
 
 ## Recommended KCL syntax
 
