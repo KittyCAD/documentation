@@ -83,13 +83,19 @@ When you [request a quote from ZDS](/docs/manufacturing/requesting-a-quote/zds),
 You can save between selections.
 Save again before submitting so any changes to shared geometry or dimensions are included.
 
+## Prepare STEP files for Studio
+
+Add the finished STEP or STP file to your project and select it directly from **Project Files**.
+For example, if a supplier gives you a finished `pin.stp`, you can select it alongside `leaf.kcl` for the hinge.
+Set the pin quantity to **1** and the leaf quantity to **2**.
+
+Studio can't quote a KCL model that imports STEP geometry.
+If you added two holes to an imported bracket in KCL, the original STEP won't include them.
+[Export the finished part as a new STEP file](/docs/zoo-design-studio/features/data-management/export), reopen it to check both holes, then add the export to your project and select it.
+
 ## Prepare STEP files for the web portal
 
 You can [upload a finished STEP or STP file](https://zoo.dev/manufacturing/portal) without importing it into ZDS.
-
-If your KCL model imports a STEP file and adds features, export the finished part as a new STEP file.
-For example, if you added two holes to an imported bracket, the original STEP won't include them.
-Reopen the new export and check that both holes are there before uploading it.
 
 For the hinge, export one leaf and one pin.
 Open each file to check its size and shape, then [upload both models together](/docs/manufacturing/requesting-a-quote/web-portal).

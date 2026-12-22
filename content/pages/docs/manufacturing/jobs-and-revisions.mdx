@@ -14,7 +14,7 @@ If you already have a quote, you can keep working on your design without affecti
 Once you submit your changes, you'll need a new quote before you can place an order.
 
 If you uploaded a standalone KCL file or STEP or STP models through the web portal, return to the portal to revise your job.
-If you requested the quote from a KCL project in Zoo Design Studio (ZDS), make your changes in that project.
+If you requested the quote from a project in Zoo Design Studio (ZDS), make your changes in that project.
 Uploading the files as a new job would give you a separate request.
 
 ## Revising a job from the web portal
@@ -45,9 +45,12 @@ A revision starts with the models and drawings you last submitted and keeps the 
    - **Specifications only:** Edit the quantity, material, finish, or notes directly.
      If you see **Model has changed**, choose **Keep submitted version** to leave the model alone.
    - **A newer save of the same model:** Choose **Update model** when Studio flags the part.
-     **Model has changed** means Studio detected a difference in the saved KCL or an imported file.
+     **Model has changed** means Studio detected a difference in the saved model or one of its KCL dependencies.
      It doesn't tell you whether the shape changed.
-   - **A replacement file:** Choose **Replace model**, select a saved KCL file from **Project Files**, then select **Use this model** to analyze it.
+   - **A replacement file:** Choose **Replace model**, select a saved KCL, STEP, or STP file from **Project Files**, then select **Use this model** to analyze it.
+     You can switch formats, for example from `pin.kcl` to `pin.stp`.
+     The card keeps the quantity, material, finish, and notes.
+     Check any [model warnings](/docs/manufacturing/requesting-a-quote/zds#check-model-warnings) before continuing.
      **Back to revision** cancels just the replacement.
 3. Check the drawings for each updated model.
    Choose **Keep** if the PDF still matches, **Replace** to select an updated PDF, or **Remove** if it no longer applies.
