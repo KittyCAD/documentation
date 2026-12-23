@@ -372,7 +372,7 @@ const PressPage = defineDocumentType(() => ({
 }))
 
 export default makeSource({
-  contentDirPath: 'content',
+  contentDirPath: process.env.DOCS_BUILD_INPUT || 'content',
 
   // Order of these maters because Page is greedy.
   documentTypes: [BlogPost, Doc, Page, PressPage, ResearchPage],
