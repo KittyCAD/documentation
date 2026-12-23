@@ -75,13 +75,15 @@ New quote requests go through **Parts → Shipping → Review**.
    Choosing a part doesn't lock in a version.
    Save any final changes and wait for saving to finish before you select **Confirm and submit**.
    Studio rechecks the selected models and uses their files, any KCL imports, and the attached PDFs from that same save.
-   If a new model warning appears at confirmation, Studio returns you to Review without submitting.
+   If Studio finds a new warning or detects changes to a model it still can't verify, it pauses on **Review** without submitting.
    Check the model before confirming again.
    Shared KCL files are included automatically and aren't listed separately on Review.
 4. If Studio prompts you to save or move the project, check the destination and confirm with **Save and submit** or **Move and submit**.
    Choose **Cancel** to return to Review.
    If the saved cloud project is already eligible, Studio sends the quote request without a save or move.
-5. Look for **Quote requested** and select **Close** to return to the jobs list.
+5. After submission, Studio opens the job details automatically.
+   Check the submitted parts and quantities.
+   Choose **All jobs** to return to the list or **Revise job** if available to make changes.
 
 If you renamed or removed a file, return to **Parts** and choose the correct model or PDF.
 Check the updated parts list before trying again.
@@ -89,7 +91,8 @@ Check the updated parts list before trying again.
 If you're changing a submitted job, follow the [revision steps](/docs/manufacturing/jobs-and-revisions#revising-a-job-from-zoo-design-studio).
 Revisions skip Shipping and keep the job's existing delivery details.
 
-If you used **Save and submit** for a local project, continue working in the cloud project that opens after you submit.
+If you used **Save and submit** for a local project, continue working in the cloud copy.
+If it isn't already open, select **Open project** in the job details when offered.
 Starting again from the local folder can create another copy.
 
 > **Tip:** If you lose your connection, check the **Manufacturing** pane before trying again.
@@ -102,9 +105,11 @@ Starting again from the local folder can create another copy.
 Look for amber warnings on part cards and on **Review**.
 You can still request a quote after checking them.
 
-- **Unable to verify this model:** Studio couldn't confirm that a STEP or STP file contains exactly one solid body.
-  A single object in the viewer can contain several solids.
+- **Unable to verify this model:** Studio couldn't confirm that the model contains exactly one solid body.
+  Every accepted STEP or STP file gets this warning because a single object in the viewer can contain several solids.
   Check the solid count in the original CAD tool and export each distinct part separately if needed.
+  For KCL, this warning appears only if the solid check times out after 30 seconds.
+  On **Parts**, you can select **Retry** if offered or continue with your quote.
 - **Possible duplicate part:** Files such as `parts/Pin.kcl` and `exports/pin.step` share a name even though the folders, capitalization, and extensions differ.
   Keep both cards only if you want each file quoted as a separate part.
 
