@@ -107,13 +107,15 @@ The goal is to shorten the distance between evaluating a model and deciding what
 
 ### Choose when Zookeeper can run simulations
 
-Simulations use credits. When Zookeeper has the inputs it needs, it describes the proposed setup and asks for permission before starting remote work. Choose one of the following options in chat.
+Simulations use credits. With **Ask every time**, Zookeeper asks for permission before starting remote work.
+
+Check the setup shown above the approval buttons. For example, verify the load and its direction for a structural simulation. If anything differs from your request, choose **Cancel** and tell Zookeeper what to change. Canceling keeps your current setting.
 
 - **Allow Once** covers the proposed run, including geometry inspection, meshing and one solve. A different load or another solve requires a new decision.
 - **Always Allow** lets Zookeeper start simulations without asking each time.
 - **Never** blocks new simulation runs. You can still view and discuss saved results.
 
-Choose **Cancel** to skip this run and keep your current setting. When Studio shows permission buttons, use them to approve a run. Typing “yes” only confirms the setup.
+When Studio shows permission buttons, use them to approve a run. Typing “yes” only confirms the setup.
 
 On older versions of Studio, Zookeeper may ask you to reply **Allow once** in chat. Send those words alone as your next message to approve the proposed run. If you change the setup, wait for a new request.
 
