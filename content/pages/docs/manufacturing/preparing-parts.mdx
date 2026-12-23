@@ -16,9 +16,9 @@ Here's one way to organize the files in Zoo Design Studio (ZDS):
 | Project file | What to do |
 | --- | --- |
 | `main.kcl` | Keep the assembly here so you can check how the hinge fits together. |
-| `parts/leaf.kcl` | Select the leaf and set the quantity to **2**. |
-| `parts/pin.kcl` | Select the pin and set the quantity to **1**. |
-| `shared/dims.kcl` | Keep shared dimensions here so both models can use them. |
+| `leaf.kcl` | Select the leaf and set the quantity to **2**. |
+| `pin.kcl` | Select the pin and set the quantity to **1**. |
+| `dims.kcl` | Keep shared dimensions here so both models can use them. |
 | `drawings/leaf.pdf` | If you have a drawing for the leaf, attach it to the leaf. |
 
 You can use your own filenames.
@@ -48,8 +48,8 @@ The answer determines which files to select:
 
 Open each part file on its own and check its shape and dimensions.
 Then open the assembly to check that everything still fits.
-Save your changes and go back to **Parts → Project Files**.
-Choose the individual files, set their quantities, and select **Add part** for each.
+Save your changes and return to **Parts**.
+For each piece, choose **+ Add a Part**, select its file from **Project Files**, set the specifications and quantity, then select **Done**.
 Leave the assembly and shared helper files off the parts list.
 
 ## Threaded holes and drawings
@@ -83,13 +83,20 @@ When you [request a quote from ZDS](/docs/manufacturing/requesting-a-quote/zds),
 You can save between selections.
 Save again before submitting so any changes to shared geometry or dimensions are included.
 
+## Prepare STEP files for Studio
+
+[Add the finished STEP or STP file to your project](/docs/zoo-design-studio/features/data-management/import/step) and preview it in **Design**.
+In **Manufacture**, select the file directly from **Project Files** when you add a part.
+For example, if a supplier gives you a finished `pin.stp`, you can select it alongside `leaf.kcl` for the hinge.
+Set the pin quantity to **1** and the leaf quantity to **2**.
+
+Studio can't quote a KCL model that imports STEP geometry.
+For example, scaling an imported bracket in KCL leaves the dimensions in the original STEP unchanged.
+[Export the finished part as a new STEP file](/docs/zoo-design-studio/features/data-management/export), check its dimensions, then add that export to your project and select it.
+
 ## Prepare STEP files for the web portal
 
 You can [upload a finished STEP or STP file](https://zoo.dev/manufacturing/portal) without importing it into ZDS.
-
-If your KCL model imports a STEP file and adds features, export the finished part as a new STEP file.
-For example, if you added two holes to an imported bracket, the original STEP won't include them.
-Reopen the new export and check that both holes are there before uploading it.
 
 For the hinge, export one leaf and one pin.
 Open each file to check its size and shape, then [upload both models together](/docs/manufacturing/requesting-a-quote/web-portal).
