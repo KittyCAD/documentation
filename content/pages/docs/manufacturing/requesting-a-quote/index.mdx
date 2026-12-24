@@ -4,9 +4,9 @@ excerpt: Choose how to submit a Zoo Manufacturing quote request from a saved pro
 sidebarPosition: 2
 ---
 
-[Request a quote in Zoo Design Studio (ZDS)](/docs/manufacturing/requesting-a-quote/zds) for up to 100 distinct model files from one project.
+[Request a quote in Zoo Design Studio](/docs/manufacturing/requesting-a-quote/zds) for up to 100 distinct model files from one project.
 You can mix KCL, STEP, and STP files in the same job.
-Studio uses the latest saved version of the project when you submit a new request.
+Zoo Design Studio uses the latest saved version of the project when you submit a new request.
 Once you've submitted it, you can keep editing without changing the job.
 
 If you already have a STEP or STP file from a supplier or another CAD tool, [upload it directly to the Zoo Manufacturing web portal](https://zoo.dev/manufacturing/portal).
@@ -17,22 +17,53 @@ You don't need to create, copy, or move a project.
 Suppose you have both `bracket.kcl` and `bracket.step`.
 Which one has the changes you want made?
 
-- If the STEP is an unchanged export of the KCL design you want, select `bracket.kcl` in ZDS.
+- If the STEP is an unchanged export of the KCL design you want, select `bracket.kcl` in Zoo Design Studio.
 - If you edited the STEP elsewhere and those changes are only in `bracket.step`, add that file to your project and select it, or upload it to the portal.
-- If your KCL model imports STEP geometry, [export the finished part](/docs/manufacturing/preparing-parts#prepare-step-files-for-studio) and select the export.
+- If your KCL model imports STEP geometry, [export the finished part](/docs/manufacturing/preparing-parts#prepare-step-files-for-zoo-design-studio) and select the export.
 
 If you're unsure, open both models and check the features and dimensions that matter to you.
 Matching filenames alone can't tell you which version to submit.
 
 ## Where can I submit my parts?
 
-| What you have | ZDS | Web portal |
-| --- | --- | --- |
-| One or more STEP or STP files | Select them from one project | Upload the files together |
-| KCL and STEP or STP parts | Select them together from one project | Export the KCL parts as STEP first |
-| One KCL file that runs on its own | Add it to a project and select it | Upload the KCL file directly |
-| A KCL model that uses other KCL files in the project | Select the model in its project | Export the part as STEP |
-| Multiple KCL parts | Select them from one project and save before submitting | Export each part as STEP |
+<div role="region" aria-label="File options for quote requests" tabIndex={0} style={{ overflowX: 'auto', margin: '2rem 0' }}>
+  <table style={{ width: '100%', overflowWrap: 'anywhere', tableLayout: 'auto', borderCollapse: 'collapse', textAlign: 'left' }}>
+    <thead>
+      <tr>
+        <th scope="col" style={{ padding: '0.625rem clamp(0.25rem, 1vw, 1rem)', textAlign: 'left' }}>What you have</th>
+        <th scope="col" style={{ padding: '0.625rem clamp(0.25rem, 1vw, 1rem)', textAlign: 'left' }}>Zoo Design Studio</th>
+        <th scope="col" style={{ padding: '0.625rem clamp(0.25rem, 1vw, 1rem)', textAlign: 'left' }}>Web portal</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td style={{ padding: '0.625rem clamp(0.25rem, 1vw, 1rem)', verticalAlign: 'top' }}>One or more STEP or STP files</td>
+        <td style={{ padding: '0.625rem clamp(0.25rem, 1vw, 1rem)', verticalAlign: 'top' }}>Select them from one project</td>
+        <td style={{ padding: '0.625rem clamp(0.25rem, 1vw, 1rem)', verticalAlign: 'top' }}>Upload the files together</td>
+      </tr>
+      <tr>
+        <td style={{ padding: '0.625rem clamp(0.25rem, 1vw, 1rem)', verticalAlign: 'top' }}>KCL and STEP or STP parts</td>
+        <td style={{ padding: '0.625rem clamp(0.25rem, 1vw, 1rem)', verticalAlign: 'top' }}>Select them together from one project</td>
+        <td style={{ padding: '0.625rem clamp(0.25rem, 1vw, 1rem)', verticalAlign: 'top' }}>Export the KCL parts as STEP first</td>
+      </tr>
+      <tr>
+        <td style={{ padding: '0.625rem clamp(0.25rem, 1vw, 1rem)', verticalAlign: 'top' }}>One KCL file that runs on its own</td>
+        <td style={{ padding: '0.625rem clamp(0.25rem, 1vw, 1rem)', verticalAlign: 'top' }}>Add it to a project and select it</td>
+        <td style={{ padding: '0.625rem clamp(0.25rem, 1vw, 1rem)', verticalAlign: 'top' }}>Upload the KCL file directly</td>
+      </tr>
+      <tr>
+        <td style={{ padding: '0.625rem clamp(0.25rem, 1vw, 1rem)', verticalAlign: 'top' }}>A KCL model that uses other KCL files in the project</td>
+        <td style={{ padding: '0.625rem clamp(0.25rem, 1vw, 1rem)', verticalAlign: 'top' }}>Select the model in its project</td>
+        <td style={{ padding: '0.625rem clamp(0.25rem, 1vw, 1rem)', verticalAlign: 'top' }}>Export the part as STEP</td>
+      </tr>
+      <tr>
+        <td style={{ padding: '0.625rem clamp(0.25rem, 1vw, 1rem)', verticalAlign: 'top' }}>Multiple KCL parts</td>
+        <td style={{ padding: '0.625rem clamp(0.25rem, 1vw, 1rem)', verticalAlign: 'top' }}>Select them from one project and save before submitting</td>
+        <td style={{ padding: '0.625rem clamp(0.25rem, 1vw, 1rem)', verticalAlign: 'top' }}>Export each part as STEP</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
 
 The [web portal](/docs/manufacturing/requesting-a-quote/web-portal) accepts one standalone KCL model or up to 100 STEP or STP models per job.
 You can't combine a KCL model with another KCL or STEP model in the same upload.

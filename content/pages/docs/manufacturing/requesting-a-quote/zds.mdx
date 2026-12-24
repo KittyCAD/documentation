@@ -4,27 +4,44 @@ excerpt: Request a quote for KCL, STEP, and STP parts from a saved Zoo Design St
 sidebarPosition: 1
 ---
 
-In Zoo Design Studio (ZDS), you can request a quote for **up to 100 distinct model files from one project**.
+In Zoo Design Studio, you can request a quote for **up to 100 distinct model files from one project**.
 You can mix saved `.kcl`, `.step`, and `.stp` files in the same job.
 For a new quote, Zoo Manufacturing uses the **latest saved version of your project when you submit**.
 You can keep editing afterward without changing the job.
 
 If you have both a KCL design and a STEP export, [choose the version you want made](/docs/manufacturing/requesting-a-quote#choosing-between-kcl-and-step).
-If your KCL model imports STEP geometry, [export the finished part with your edits](/docs/manufacturing/preparing-parts#prepare-step-files-for-studio) and add that file to your project.
+If your KCL model imports STEP geometry, [export the finished part with your edits](/docs/manufacturing/preparing-parts#prepare-step-files-for-zoo-design-studio) and add that file to your project.
 
 ## Choose parts from a project
 
-Open your project in ZDS and switch to the **Manufacture** workspace.
+Open your project in Zoo Design Studio and switch to the **Manufacture** workspace.
 In **Manufacturing**, choose **Submit a New Job** (or **+ New Job** above the jobs list) to start on **Parts**.
 Check the project name above the parts list before you add a model.
 If you don't need a project link, the [web portal](/docs/manufacturing/requesting-a-quote/web-portal) accepts one standalone KCL file or up to 100 STEP or STP files per job.
 
 If your design is an assembly, [Zookeeper can help you prepare the individual parts](/docs/manufacturing/preparing-parts#prepare-a-manufacturing-quote-with-zookeeper).
 
+### Configure a part
+
+Choose **+ Add a Part** and select your model in **Project Files**.
+The [mounting block in Getting Started](/docs/manufacturing/getting-started#check-your-dimensions) uses
+**6061 Aluminum**, an **As machined** finish, and a quantity of **1**.
+For multiple copies, adjust **Quantity** on the same card.
+
+<FramedImage
+  src="/documentation-assets/docs/manufacturing/getting-started/block-card.jpg"
+  alt="The main.kcl part card shows Ready with 6061 Aluminum, As machined, quantity 1, optional Notes, and the Done button."
+  aspect="587 / 313"
+  maxWidthPx={504}
+/>
+
+**Ready** means the model has finished analysis. Zoo reviews the design for machinability after submission.
+Choose **Done** to add the part to your job. You'll complete **Shipping** and **Review** before submitting.
+
 ## Which cloud project will I use?
 
 - **If you've submitted this design before**, expand the job in **Manufacturing** and select **View Job Details**.
-  When the linked project is available, Studio opens it alongside the job.
+  When the linked project is available, Zoo Design Studio opens it alongside the job.
   To update the existing request, [revise the job](/docs/manufacturing/jobs-and-revisions#revising-a-job-from-zoo-design-studio).
 - **If you're working on your computer**, save your edits first.
   **Save and submit** copies all the saved files in your project to the cloud, including files you didn't select for your quote.
@@ -33,15 +50,15 @@ If your design is an assembly, [Zookeeper can help you prepare the individual pa
 - **If you're using Personal Cloud on your own account**, save your changes and use the project you already have.
   You don't need another copy.
 
-If ZDS asks you to choose an **Organization library**, [check what will move and who will own the project](/docs/zoo-design-studio/features/data-management/project-libraries#manufacturing-and-project-ownership) before you confirm.
-If Studio won't let you move the project, check your access with the project owner and look for an existing request in the **Manufacturing** pane.
+If Zoo Design Studio asks you to choose an **Organization library**, [check what will move and who will own the project](/docs/zoo-design-studio/features/data-management/project-libraries#manufacturing-and-project-ownership) before you confirm.
+If Zoo Design Studio won't let you move the project, check your access with the project owner and look for an existing request in the **Manufacturing** pane.
 
 ## Request your quote
 
 New quote requests go through **Parts → Shipping → Review**.
 
 1. **Parts:** Select **+ Add a Part**, then choose a saved KCL, STEP, or STP model from **Project Files**.
-   Studio analyzes it as soon as you select it.
+   Zoo Design Studio analyzes it as soon as you select it.
    Check any [model warnings](#check-model-warnings) on the card.
    If you fix and save the same file and it still shows **Invalid model**, select **Cancel** on that card, then **+ Add a Part** and select the file again.
    Canceling clears that card's entries.
@@ -64,7 +81,7 @@ New quote requests go through **Parts → Shipping → Review**.
    Ask an organization admin to save it for future jobs.
    Select **Request expedited shipping** if needed.
    Select **Next** to check the address.
-   If Studio suggests a correction, compare the addresses and choose **Use suggested address** or **Edit address**.
+   If Zoo Design Studio suggests a correction, compare the addresses and choose **Use suggested address** or **Edit address**.
    If verification is unavailable, try again later.
 3. **Review:** Check the parts, drawings, and delivery details.
    To correct a part, select **Edit part details**, make your changes, then select **Update Part**.
@@ -74,14 +91,14 @@ New quote requests go through **Parts → Shipping → Review**.
 
    Choosing a part doesn't lock in a version.
    Save any final changes and wait for saving to finish before you select **Confirm and submit**.
-   Studio rechecks the selected models and uses their files, any KCL imports, and the attached PDFs from that same save.
-   If Studio finds a new warning or detects changes to a model it still can't verify, it pauses on **Review** without submitting.
+   Zoo Design Studio rechecks the selected models and uses their files, any KCL imports, and the attached PDFs from that same save.
+   If Zoo Design Studio finds a new warning or detects changes to a model it still can't verify, it pauses on **Review** without submitting.
    Check the model before confirming again.
    Shared KCL files are included automatically and aren't listed separately on Review.
-4. If Studio prompts you to save or move the project, check the destination and confirm with **Save and submit** or **Move and submit**.
+4. If Zoo Design Studio prompts you to save or move the project, check the destination and confirm with **Save and submit** or **Move and submit**.
    Choose **Cancel** to return to Review.
-   If the saved cloud project is already eligible, Studio sends the quote request without a save or move.
-5. After submission, Studio opens the job details automatically.
+   If the saved cloud project is already eligible, Zoo Design Studio sends the quote request without a save or move.
+5. After submission, Zoo Design Studio opens the job details automatically.
    Check the submitted parts and quantities.
    Choose **All jobs** to return to the list or **Revise job** if available to make changes.
 
@@ -105,7 +122,7 @@ Starting again from the local folder can create another copy.
 Look for amber warnings on part cards and on **Review**.
 You can still request a quote after checking them.
 
-- **Unable to verify this model:** Studio couldn't confirm that the model contains exactly one solid body.
+- **Unable to verify this model:** Zoo Design Studio couldn't confirm that the model contains exactly one solid body.
   Every accepted STEP or STP file gets this warning because a single object in the viewer can contain several solids.
   Check the solid count in the original CAD tool and export each distinct part separately if needed.
   For KCL, this warning appears only if the solid check times out after 30 seconds.
@@ -114,7 +131,7 @@ You can still request a quote after checking them.
   Keep both cards only if you want each file quoted as a separate part.
 
 **Invalid model** blocks submission.
-If Studio confirms multiple solids, choose a file with just one solid or export each part separately.
+If Zoo Design Studio confirms multiple solids, choose a file with just one solid or export each part separately.
 For [multiple solid bodies in KCL](/docs/manufacturing/preparing-parts#fix-multiple-solid-bodies-in-a-kcl-file), **Ask Zookeeper for help** requests a plan without editing files or submitting a job.
 
 ## Return to an unfinished request
@@ -122,7 +139,7 @@ For [multiple solid bodies in KCL](/docs/manufacturing/preparing-parts#fix-multi
 Select **All jobs** to leave a quote or revision in progress.
 Switching projects also returns you to the jobs list.
 Select **Resume draft** to reopen the original project and continue where you left off.
-Finish your request before closing Studio, since drafts only last for the current session.
+Finish your request before closing Zoo Design Studio, since drafts only last for the current session.
 
 If you start another job while you have unsaved work, close the prompt with **×** to stay in the current project and keep the draft.
 Choose **Resume Draft** to return to your work.

@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="360" viewBox="0 0 800 360" role="img" aria-labelledby="title desc">
+  <title id="title">Maximum finished part size and an example mounting block</title>
+  <desc id="desc">The maximum box is 12 inches long, 12 inches wide and 6 inches high. Each square on its base is one inch across. The aluminum block inside is enlarged at right. It measures 3 by 1.5 by 0.75 inches and has two quarter-inch through holes.</desc>
+  <defs>
+    <linearGradient id="top" x2="0.78" y2="0.7">
+      <stop stop-color="#889bac"/><stop offset="0.4" stop-color="#e7ecf1"/><stop offset="1" stop-color="#a2b0be"/>
+    </linearGradient>
+    <linearGradient id="long" x2="1" y2=".15">
+      <stop stop-color="#8094a5"/><stop offset=".65" stop-color="#51647a"/><stop offset="1" stop-color="#738596"/>
+    </linearGradient>
+    <linearGradient id="short" x2="1" y2="1">
+      <stop stop-color="#556470"/><stop offset="1" stop-color="#293544"/>
+    </linearGradient>
+    <linearGradient id="bore">
+      <stop stop-color="#16212b"/><stop offset=".55" stop-color="#344451"/><stop offset="1" stop-color="#7c8e9b"/>
+    </linearGradient>
+    <marker id="dim" markerWidth="7" markerHeight="6" refX="7" refY="3" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+      <path d="M0 0 7 3 0 6Z" fill="#8affc7"/>
+    </marker>
+  </defs>
+  <rect width="800" height="360" rx="12" fill="#191c20"/>
+  <g font-family="Arial, sans-serif" font-size="20" fill="#f4f7fc" stroke-linejoin="round">
+    <path d="M182 150 L389.85 198 L269.85 281.14 L62 233.14Z" fill="#2c4445"/>
+    <path d="M199.32 154 L79.32 237.14 M172 156.93 L379.85 204.93 M216.64 158 L96.64 241.14 M162 163.86 L369.85 211.86 M233.96 162 L113.96 245.14 M152 170.78 L359.85 218.78 M251.28 166 L131.28 249.14 M142 177.71 L349.85 225.71 M268.6 170 L148.6 253.14 M132 184.64 L339.85 232.64 M285.92 174 L165.92 257.14 M122 191.57 L329.85 239.57 M303.24 178 L183.24 261.14 M112 198.5 L319.85 246.5 M320.56 182 L200.56 265.14 M102 205.43 L309.85 253.43 M337.88 186 L217.88 269.14 M92 212.35 L299.85 260.35 M355.21 190 L235.21 273.14 M82 219.28 L289.85 267.28 M372.53 194 L252.53 277.14 M72 226.21 L279.85 274.21" fill="none" stroke="#54857d" stroke-width=".8" opacity=".7"/>
+    <path d="M182 40.02 L62 123.16 L62 233.14 L182 150 L389.85 198 L389.85 88.02Z" fill="#6b9fa7" opacity=".07"/>
+    <path d="M182 40.02 L389.85 88.02 L269.85 171.16 L62 123.16Z" fill="#85d7cb" opacity=".055"/>
+    <path d="M62 123.16 L182 40.02 L389.85 88.02 L389.85 198 L269.85 281.14 L62 233.14 L62 123.16 L269.85 171.16 L389.85 88.02 M269.85 171.16 L269.85 281.14" fill="none" stroke="#9fcbc6" stroke-width="1.45"/>
+    <path d="M62 233.14 L182 150 L389.85 198 M182 150 L182 40.02" fill="none" stroke="#99c4bb" stroke-width="1.2" stroke-dasharray="5 4"/>
+    <path d="M57.6 233.14 L33.84 233.14 M57.6 123.16 L33.84 123.16" fill="none" stroke="#8affc7" stroke-width="1" opacity=".7"/>
+    <path d="M40 233.14 L40 123.16" fill="none" stroke="#8affc7" stroke-width="1.25" marker-start="url(#dim)" marker-end="url(#dim)"/>
+    <text text-anchor="middle" transform="translate(31 178.15) rotate(-90)" font-size="20">6 in</text>
+    <path d="M60.8 237.14 L54.32 258.74 M268.65 285.14 L262.17 306.74" fill="none" stroke="#8affc7" stroke-width="1" opacity=".7"/>
+    <path d="M56 253.14 L263.85 301.14" fill="none" stroke="#8affc7" stroke-width="1.25" marker-start="url(#dim)" marker-end="url(#dim)"/>
+    <text text-anchor="middle" transform="translate(155.92 299.14) rotate(13)" font-size="20">12 in</text>
+    <path d="M272.85 284.54 L289.05 302.9 M392.85 201.4 L409.05 219.76" fill="none" stroke="#8affc7" stroke-width="1" opacity=".7"/>
+    <path d="M284.85 298.14 L404.85 215" fill="none" stroke="#8affc7" stroke-width="1.25" marker-start="url(#dim)" marker-end="url(#dim)"/>
+    <text text-anchor="middle" transform="translate(357.85 275.57) rotate(-34.72)" font-size="20">12 in</text>
+    <path d="M239.22 232.61 L291.19 244.61 L291.19 258.35 L239.22 246.35Z" fill="url(#long)" stroke="#a4b4c5"/>
+    <path d="M291.19 244.61 L306.19 234.21 L306.19 247.96 L291.19 258.35Z" fill="url(#short)" stroke="#8b9aab"/>
+    <path d="M254.22 222.21 L306.19 234.21 L291.19 244.61 L239.22 232.61Z" fill="url(#top)" stroke="#e3e9ee"/>
+    <ellipse cx="255.38" cy="229.41" rx="2.5" ry="1" fill="url(#bore)" stroke="#fff" stroke-width="0.25"/>
+    <ellipse cx="290.03" cy="237.41" rx="2.5" ry="1" fill="url(#bore)" stroke="#fff" stroke-width="0.25"/>
+    <path d="M465.25 187.42 L644.52 228.82 L644.52 276.25 L465.25 234.85Z" fill="url(#long)" stroke="#a4b4c5"/>
+    <path d="M644.52 228.82 L696.27 192.97 L696.27 240.4 L644.52 276.25Z" fill="url(#short)" stroke="#8b9aab"/>
+    <path d="M517 151.57 L696.27 192.97 L644.52 228.82 L465.25 187.42Z" fill="url(#top)" stroke="#e3e9ee"/>
+    <ellipse cx="521" cy="176.4" rx="8.62" ry="3.45" fill="url(#bore)" stroke="#fff" stroke-width="0.86"/>
+    <ellipse cx="640.51" cy="204" rx="8.62" ry="3.45" fill="url(#bore)" stroke="#fff" stroke-width="0.86"/>
+    <path d="M464.05 239.25 L457.57 263.01 M643.32 280.65 L636.84 304.41" fill="none" stroke="#8affc7" stroke-width="1" opacity=".7"/>
+    <path d="M459.25 256.85 L638.52 298.25" fill="none" stroke="#8affc7" stroke-width="1.25" marker-start="url(#dim)" marker-end="url(#dim)"/>
+    <text text-anchor="middle" transform="translate(544.88 299.55) rotate(13)" font-size="20">3 in</text>
+    <path d="M460.65 185.42 L435.81 174.62 M512.4 149.57 L487.56 138.77" fill="none" stroke="#8affc7" stroke-width="1" opacity=".7"/>
+    <path d="M442.25 177.42 L494 141.57" fill="none" stroke="#8affc7" stroke-width="1.25" marker-start="url(#dim)" marker-end="url(#dim)"/>
+    <text text-anchor="middle" transform="translate(459.12 149.5) rotate(-34.72)" font-size="20">1.5 in</text>
+    <path d="M699.87 240.4 L719.31 240.4 M699.87 192.97 L719.31 192.97" fill="none" stroke="#8affc7" stroke-width="1" opacity=".7"/>
+    <path d="M714.27 240.4 L714.27 192.97" fill="none" stroke="#8affc7" stroke-width="1.25" marker-start="url(#dim)" marker-end="url(#dim)"/>
+    <text text-anchor="start" transform="translate(722.27 223.69) rotate(0)" font-size="20">0.75 in</text>
+    <path d="M640.51 204 L640.51 72 L595 72" fill="none" stroke="#22282f" stroke-width="3.8"/>
+    <path d="M640.51 204 L640.51 72 L595 72" fill="none" stroke="#8affc7" stroke-width="1.25"/>
+    <circle cx="640.51" cy="204" r="2.8" fill="#8affc7"/>
+    <text text-anchor="middle" transform="translate(649 58) rotate(0)" font-size="20">2 × Ø 0.25 in</text>
+    <text text-anchor="middle" transform="translate(218 337) rotate(0)" font-size="21">Maximum part size</text>
+    <text text-anchor="middle" transform="translate(610 337) rotate(0)" font-size="21">Mounting block (enlarged)</text>
+  </g>
+</svg>

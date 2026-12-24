@@ -12,8 +12,9 @@ with repeated holes, similar faces, or several candidate edges.
 
 ## 1. Mark the annotation target
 
-Open Zoodle while the relevant face or feature is visible. Draw the callout, leader, or box close to
-the target geometry so Zookeeper can tell what the annotation belongs to.
+Turn the plate so you can see the faces that need annotations. Select **Zoodle** and
+draw a leader to each target. The example marks a datum and two tolerances, flatness and
+perpendicularity. (Start with a single face if you only need one annotation.)
 
 <FramedImage
   src="/documentation-assets/docs/zoo-design-studio/features/ml-ai/zoodle/zoodle-add-mbd-annotations-markup.webp"
@@ -24,15 +25,15 @@ the target geometry so Zookeeper can tell what the annotation belongs to.
 
 ## 2. Describe the annotation
 
-Send the marked image with a prompt that names the annotations and any tolerance values. For example,
-you can ask Zookeeper to add a datum, flatness tolerance, perpendicularity tolerance, or other
-supported MBD annotations to the marked features.
+Select **Attach to chat**. In the prompt, name the target faces, datum and tolerance values.
+Here the right face is datum A. The request specifies 0.10 mm flatness on top and 0.10 mm
+perpendicularity to A on the marked front face. Check the attachment and select **Send**.
 
 <FramedImage
   src="/documentation-assets/docs/zoo-design-studio/features/ml-ai/zoodle/zoodle-add-mbd-annotations-prompt.webp"
-  alt="Zookeeper prompt composer with an annotated viewport attachment and the prompt Add these annotations"
-  aspect="1038 / 444"
-  maxHeightPx={300}
+  alt="Zookeeper prompt with the marked plate attached and instructions for datum A, flatness and perpendicularity"
+  aspect="425 / 182"
+  maxWidthPx={366}
 />
 
 If Zookeeper asks which GD&T standard to use, choose the standard for your drawing set, such as
@@ -42,15 +43,36 @@ If the target is ambiguous, rotate the model and capture another Zoodle markup f
 
 ## 3. Review the model
 
-After Zookeeper responds, inspect the annotation placement and the updated model context. Verify each
-target feature, callout value, datum reference, and tolerance before continuing.
+After Zookeeper responds, look for **Datum A**, **Flatness**, and **Perpendicularity** in
+the Feature Tree.
 
 <FramedImage
   src="/documentation-assets/docs/zoo-design-studio/features/ml-ai/zoodle/zoodle-add-mbd-annotations-result.webp"
-  alt="Zookeeper result showing datum, flatness, and perpendicularity annotations on the generated plate"
-  aspect="3344 / 1716"
-  maxHeightPx={560}
+  alt="Feature Tree listing Datum A, Flatness, and Perpendicularity below the plate"
+  aspect="337 / 173"
+  maxWidthPx={300}
 />
+
+Rotate the plate in Modeling and check each leader from another angle. Confirm the target face,
+callout value, and datum reference before using the model. If a leader appears over a hole,
+verify which face the annotation references.
+
+### Check where the leader ends
+
+Follow the thin line from the flatness box to the dot on the model. In this **separate example**,
+the dot sits on the broad top face of a rectangular block. The box reads `.05`. On the plate
+you marked above, check for `.10` on the top face.
+
+<FramedImage
+  src="/documentation-assets/docs/zoo-design-studio/features/documentation/gdt-annotations-mbd/flatness/flatness.webp"
+  alt="Flatness callout marked .05 with a leader ending on the top face of a solid block"
+  aspect="858 / 552"
+  maxHeightPx={385}
+/>
+
+If the dot appears inside the bore, rotate the plate until the top face and bore wall are
+easy to tell apart. If the target is still unclear, mark only the top face in a new view
+and ask Zookeeper to correct that annotation. [Review the flatness options](/docs/zoo-design-studio/features/documentation/gdt-annotations-mbd/flatness).
 
 For supported annotation workflows and examples, see
 [GD&T Annotations (MBD)](/docs/zoo-design-studio/features/documentation/gdt-annotations-mbd).

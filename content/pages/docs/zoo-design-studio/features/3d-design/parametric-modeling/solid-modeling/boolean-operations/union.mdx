@@ -6,6 +6,17 @@ sidebarPosition: 0
 
 Use Union to combine multiple solid bodies into a single continuous, manifold solid. Union merges overlapping and adjacent bodies, creating a unified part suitable for manufacturing, analysis, or further modeling operations.
 
+<div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 240px), 1fr))", gap: "1rem", alignItems: "start", marginBlock: "1.5rem" }}>
+  <figure style={{ margin: 0 }}>
+    <img src="/documentation-assets/docs/zoo-design-studio/features/3d-design/parametric-modeling/solid-modeling/boolean-operations/overlap.webp" alt="Two overlapping solids, a blue block and a gold cylinder" width={911} height={785} style={{ width: "100%", height: "auto", borderRadius: "8px" }} />
+    <figcaption style={{ marginTop: "0.45rem" }}>The cylinder overlaps one side of the block.</figcaption>
+  </figure>
+  <figure style={{ margin: 0 }}>
+    <img src="/documentation-assets/docs/zoo-design-studio/features/3d-design/parametric-modeling/solid-modeling/boolean-operations/union.webp" alt="Single blue solid with the cylinder rising from the block" width={911} height={785} style={{ width: "100%", height: "auto", borderRadius: "8px" }} />
+    <figcaption style={{ marginTop: "0.45rem" }}>Union combines both bodies into a single solid.</figcaption>
+  </figure>
+</div>
+
 ## Options
 
 ### Solids
@@ -36,17 +47,3 @@ Union is often used in combination with other boolean operations:
 2. Union them into a single body
 3. Use Subtract to remove unwanted volumes
 4. Apply finishing operations (fillets, chamfers) to the unified geometry
-
-<div className="mx-auto w-full max-w-[800px]">
-    <div className="relative w-full aspect-video">
-        <iframe
-            src="https://www.youtube.com/embed/Vje_zc5AnsY"
-            allowFullScreen="allowfullscreen"
-            mozallowfullscreen="mozallowfullscreen"
-            msallowfullscreen="msallowfullscreen"
-            oallowfullscreen="oallowfullscreen"
-            webkitallowfullscreen="webkitallowfullscreen"
-            className="absolute inset-0 h-full w-full border-0"
-        />
-    </div>
-</div>

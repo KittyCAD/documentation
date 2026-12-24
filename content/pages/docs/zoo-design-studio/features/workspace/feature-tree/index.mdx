@@ -6,9 +6,9 @@ sidebarPosition: 3
 
 The Feature Tree shows the ordered operations used to build the current model.
 
-The [Bodies pane](/docs/zoo-design-studio/features/workspace/body-pane) below it lists the current
-body-level results, so you can select and control finished geometry separately from its operation
-history.
+Open [Bodies](/docs/zoo-design-studio/features/workspace/body-pane) in another area to
+select the resulting solids or control their visibility. To follow an operation back to its
+source, keep [Text Editor](/docs/zoo-design-studio/features/workspace/code-editor) visible.
 
 <FramedImage
   src="/documentation-assets/docs/zoo-design-studio/features/workspace/feature-tree/feature-tree.webp"
@@ -17,14 +17,23 @@ history.
   maxHeightPx={460}
 />
 
+## Edit the disk thickness
+
+1. Open the [disk from Getting Started](/docs/zoo-design-studio/getting-started#from-2d-to-3d)
+   and find `extrude001`. (On another part, choose the extrusion you want to edit.)
+2. Double-click its name, set **Length** to 8 mm, and select **Submit**.
+3. Look at the disk from an angle to see the thicker side. Select **Undo** to compare the
+   previous thickness. (Choose **Redo** to restore the new one.)
+
+[Watch the same edit in the Feature Tree and Text Editor](/docs/zoo-design-studio/features#edit-a-feature).
+
 ## What You Can Do
 
 - Inspect ordered model history and grouped operations.
 - Select operations and jump to the corresponding KCL source.
 - Double-click a supported modeling operation to edit its parameters in a dialog. Existing
-  geometry selections are read-only; edit those references in KCL when needed, or delete the
-  operation and recreate it.
-- Use context menu actions such as `Edit`, `Delete`, `Translate`, `Rotate`, `Scale`, `Clone`, and
+  geometry selections are read-only during an edit. Use KCL to change the references.
+- Use context menu actions such as `Edit`, `Remove operation`, `Translate`, `Rotate`, `Scale`, `Clone`, and
   `Set Appearance` when the operation type supports them.
 - Export supported sketch operations to DXF from the context menu.
 
@@ -37,5 +46,6 @@ history.
 
 ## Key Differences in This Area
 
-- Tree items stay linked to modeling dialogs and KCL source ranges.
-- Editing coverage is intentionally partial, so some workflows remain code- or scene-driven.
+A feature describes a step in the design. A body is the solid you see after Zoo Design Studio applies
+those steps. Use the **Feature Tree** to change how the disk was made. Use **Bodies** to
+hide the disk while you work on something behind it.

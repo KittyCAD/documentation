@@ -6,9 +6,6 @@ sidebarPosition: 2
 
 Use Loft to create a 3D solid that smoothly transitions between two or more sketch profiles. Loft is essential for blended mechanical forms, tapered transitions, aerodynamic surfaces, and geometry that changes cross-sectional shape along its length.
 
-
-
-
 <FramedImage
         src="/documentation-assets/docs/zoo-design-studio/features/3d-design/parametric-modeling/solid-modeling/create-solids/loft-solid/index.webp"
         alt="Loft Solid tool overview"
@@ -18,7 +15,6 @@ Use Loft to create a 3D solid that smoothly transitions between two or more sket
 <div style={{textAlign: 'center', marginBottom: '1.5em', fontStyle: 'italic'}}>
         Loft Solid in Zoo Design Studio
 </div>
-
 
 ## Profiles
 Select two or more sketch regions in order from start to end. A closed sketch encloses an area, and Zoo Design Studio exposes that filled area as a selectable region. For a solid loft, select regions, not the individual sketch segments. Segments define each section boundary, but the filled regions are the sections the loft connects.
@@ -44,7 +40,6 @@ Select two or more sketch regions in order from start to end. A closed sketch en
 </div>
 
 The selected regions become the loft sections. They can have different shapes and sizes, and each section should be positioned where you want it along the loft.
-
 
 ## Surface Degree (V-Direction)
 Controls how smooth the transition is between profiles. Default is 3 (cubic), which gives smooth curvature. Higher values create smoother transitions but compute slower:
@@ -115,24 +110,6 @@ leave this at the default.
 `tagEnd`: Names the final loft face for later reference.
 
 `bodyType`: Creates either a solid body or a surface body.
-
-
-## Prefer to learn by watching?
-If you want to find out more in a different way, check out our video walkthrough:
-
-<div className="mx-auto w-full max-w-[800px]">
-    <div className="relative w-full aspect-video">
-        <iframe
-            src="https://www.youtube.com/embed/x0-biMvzV78"
-            allowFullScreen="allowfullscreen"
-            mozallowfullscreen="mozallowfullscreen"
-            msallowfullscreen="msallowfullscreen"
-            oallowfullscreen="oallowfullscreen"
-            webkitallowfullscreen="webkitallowfullscreen"
-            className="absolute inset-0 h-full w-full border-0"
-        />
-    </div>
-</div>
 
 ## Are you interested in code?
 

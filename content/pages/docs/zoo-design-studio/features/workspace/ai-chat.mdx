@@ -1,58 +1,55 @@
 ---
-title: AI Chat
-excerpt: Use the AI Chat pane to work with Zookeeper inside Zoo Design Studio.
+title: Zookeeper and Chats
+excerpt: Start a Zookeeper conversation, find an earlier chat, and continue a design on another device.
 sidebarPosition: 9
 ---
 
-AI Chat houses the Zookeeper conversation pane inside Zoo Design Studio. Use it to ask questions
-about the current project, request geometry creation or edits, and work through modeling tasks in
-natural language.
+Use **Zookeeper** to send a prompt and review the response. Use **Chats** to find a conversation
+you started earlier. If either area is hidden, expand its icon or open an area's menu and
+select it. To see both together, [add an area](/docs/zoo-design-studio/features/workspace#arrange-a-layout).
+
+## Start another chat
+
+Use a new chat to ask a fresh question about the same design. To explore a different version
+without changing the original, [duplicate the project](/docs/zoo-design-studio/features/data-management/project-libraries#duplicate-projects)
+first.
+
+1. In **Chats**, select **New chat**.
+2. Choose the current project to keep working on its files. (Select **In a new project**
+   to open an empty project in another Design tab.)
+3. Check the project name in **Zookeeper**, enter your request, and select **Send**.
+4. Choose **By project** in **Chats** to find the conversation under that project name.
 
 <FramedImage
-  src="/documentation-assets/docs/zoo-design-studio/features/workspace/ai-chat/ai-chat.webp"
-  alt="Zoo Design Studio AI chat"
-  aspect="1004 / 1776"
-  maxHeightPx={460}
+  src="/documentation-assets/docs/zoo-design-studio/zookeeper/chats-by-project.webp"
+  alt="The By project tab groups conversations under their project names"
+  aspect="683 / 322"
+  maxWidthPx={576}
 />
 
-For the full agent guide, see [Zookeeper](/docs/zoo-design-studio/zookeeper).
+## Return to an earlier chat
 
-## Continue on Another Device
+In **Chats**, choose **By project** and select a conversation under the project name, as
+shown above. (Choose **Recent** to browse your latest conversations across projects.)
+New chats in one project all use the same files.
 
-For cloud projects, you can open the project's saved chats on another device. Wait for saving to
-finish on the device where you last used the chat. Then sign in with the same account on the other
-device and open the project from Personal Cloud. See
-[Cloud Storage](/docs/zoo-design-studio/features/data-management/cloud-sync).
+## Follow a request
 
-## Start Another Chat
+Open **View activity** to see the work associated with a response. Use **Cancel** to interrupt
+a running request. To redirect it or add another step, see
+[Queue and Steer](/docs/zoo-design-studio/features/ml-ai/queue-and-steer).
 
-Hover over a project thumbnail in the drawer on the right and click the new chat button. Previous
-chats stay in the drawer, so you can return to them later. See
-[Using multiple agents](/docs/zoo-design-studio/zookeeper#using-multiple-agents).
+## Review a simulation request
 
-## Core Concepts
+A **Run this simulation?** card asks for permission to use credits. Read the load, fixed
+support, and material before deciding. If you're practicing, use **Cancel** on the card.
+[See the disk study in Zookeeper](/docs/zoo-design-studio/zookeeper#run-a-simulation) for a
+walkthrough of the choices.
 
-### Prompt
+## Continue on another device
 
-A Prompt is the message or instruction you send to Zookeeper. Prompts can be questions, requests to
-generate or edit geometry, or any other task you want the agent to handle.
+Wait for the cloud project to finish saving. Sign in with the same account on the other device,
+open the project in **Personal Cloud**, then find the conversation in **Chats**.
+See [Cloud Storage](/docs/zoo-design-studio/features/data-management/cloud-sync).
 
-### Response
-
-A Response is the message Zookeeper sends back after processing a prompt. Responses can include
-explanations, follow-up questions, or actions taken in the project, and may suggest next steps.
-
-### Tool
-
-A Tool is a specific capability Zookeeper can use inside Design Studio, such as creating geometry,
-editing a feature, or reading project state.
-
-### Cancel
-
-Cancel stops the current Zookeeper operation before it finishes. Use it when you want to interrupt
-the current request and change direction.
-
-### Reasoning
-
-Reasoning is the internal process Zookeeper uses to decide what to do. It is not always shown
-directly, but it shapes the response and the actions taken in the project.
+For example prompts and edits, see [Zookeeper](/docs/zoo-design-studio/zookeeper).

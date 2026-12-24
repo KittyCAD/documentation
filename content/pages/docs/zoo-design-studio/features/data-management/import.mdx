@@ -13,21 +13,6 @@ below. To create a project from a folder or ZIP archive, see [Import a project](
 Adding a file makes it available in **Project Files**. Importing it references that file from the
 model's KCL code so its geometry can appear in the Scene.
 
-<div className="mx-auto w-full max-w-[800px]">
-    <div className="relative w-full aspect-video">
-        <iframe
-            src="https://www.youtube.com/embed/45fIx1zDuWk"
-            title="Import and Export in Zoo Design Studio"
-            allowFullScreen="allowfullscreen"
-            mozallowfullscreen="mozallowfullscreen"
-            msallowfullscreen="msallowfullscreen"
-            oallowfullscreen="oallowfullscreen"
-            webkitallowfullscreen="webkitallowfullscreen"
-            className="absolute inset-0 h-full w-full border-0"
-        />
-    </div>
-</div>
-
 ## Import a project
 
 **Import project** creates a new project in a library from a folder or ZIP archive. The source
@@ -41,8 +26,8 @@ needs at least one `.kcl` file. A `project.toml` file is optional.
    <FramedImage
      src="/documentation-assets/docs/zoo-design-studio/features/data-management/import/project-source-dark.webp"
      alt="Import project command in dark mode showing Project source, Browse, and the folder or ZIP drop instructions"
-     aspect="596 / 220"
-     maxHeightPx={220}
+     aspect="576 / 213"
+     maxWidthPx={484}
    />
 
 3. Choose a destination under **Library** if prompted, then review and confirm. The browser
@@ -53,9 +38,9 @@ or on its library page. This preselects the source and destination.
 
 <FramedImage
   src="/documentation-assets/docs/zoo-design-studio/features/data-management/import/library-zip-drop-dark.webp"
-  alt="Workshop Designs library outlined in blue in dark mode while a ZIP is dragged over its project area"
-  aspect="964 / 489"
-  maxHeightPx={420}
+  alt="A project card for Flange in the library’s project area"
+  aspect="749 / 545"
+  maxHeightPx={300}
 />
 
 ## Add File to Project
@@ -66,7 +51,7 @@ Drag and drop and the **Local Drive** picker are available in both the browser a
 ### Drag and Drop
 
 1. Open a project, or create and open a new project.
-2. Open the **Project Files** panel ([File Explorer](/docs/zoo-design-studio/features/workspace/file-explorer)).
+2. Open [Project Files](/docs/zoo-design-studio/features/workspace/file-explorer).
 3. Drag supported files or folders from your computer's file manager (such as Finder or Windows File Explorer) into **Project Files**. Drop them onto a project folder to add them there.
 4. Confirm that the files appear in **Project Files**.
 
@@ -84,7 +69,7 @@ into **Project Files**. Keep the folder structure intact so relative file refere
 7. Submit the command.
 
 The picker accepts any file type and adds one file at a time. Use drag and drop to add multiple files or folders.
-An added `.kcl` file opens in the Code Editor; other files appear in **Project Files**.
+An added `.kcl` file opens in [Text Editor](/docs/zoo-design-studio/features/workspace/code-editor). Other files appear in **Project Files**.
 
 ### KCL Samples
 
@@ -122,14 +107,14 @@ The command adds an `import` statement to the active KCL file. For example:
 import "./parts/bracket.stp" as bracket
 ```
 
-You can also write an `import` statement directly in the Code Editor, including to reuse another
+You can also write an `import` statement directly in **Text Editor**, including to reuse another
 `.kcl` file. See [KCL modules](/docs/kcl-lang/modules) for syntax and examples.
 
 ## Supported Import Formats
 
 {/* Source of truth: modeling-app/rust/kcl-lib/src/import_format.rs. */}
 
-“Supported” means the current Design Studio import workflow accepts the format. It does not mean
+“Supported” means the current Zoo Design Studio import workflow accepts the format. It does not mean
 that external geometry becomes parametrically editable. Formats under active development are
 explicitly labeled “Experimental.”
 
@@ -232,7 +217,7 @@ Imported KCL files:
 - Fully parametric and editable
 - Feature tree is preserved
 - Parameters can be modified
-- Code can be directly edited in Code Editor
+- Edit the source in **Text Editor**
 - Functions and variables can be reused
 
 ## Import Workflow Best Practices

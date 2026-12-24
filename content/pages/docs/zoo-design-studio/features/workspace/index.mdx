@@ -1,63 +1,76 @@
 ---
 title: Workspace
-excerpt: Interface surfaces and in-editor tools used in Zoo Design Studio.
+excerpt: Choose a workspace, arrange areas, and switch between modeling, code, and project tools.
 sidebarPosition: 10
 ---
 
-Workspace covers the primary interface areas used to inspect, navigate, and edit the current design
-in Zoo Design Studio. This section documents the panels and editors that support modeling workflows
-across part modeling, assemblies, and direct KCL editing.
+A **tab** keeps your place in Zoo Design Studio. The **workspace** menu on the active tab lets you switch
+tasks. Each workspace contains **areas** that you can move, resize, or change.
 
-## Video Walkthrough
+For example, you can work on two models in separate tabs, then show **Modeling** and **Text Editor**
+side by side in one of them.
+
+## Switch workspaces
+
+Select the workspace name beside your project name on the active tab.
+For example, if you're editing the disk, select **Design** to see the other choices.
+
+- **Design** lets you sketch, edit the model, and ask Zookeeper for changes.
+- **Manufacture** lets you [prepare a part for a quote](/docs/zoo-design-studio/getting-started#manufacturing-workspace).
+- **Interface** lets you [explore the API map and try a first request](/docs/zoo-design-studio/getting-started#interface-workspace).
+
+To find another project or conversation, select **+** beside the tabs. **Home** opens in a
+new tab and your project stays open.
+
+## Change an area
+
+Open the menu beside an area's name and choose what to show there. For example, switch from
+**Project Files** to **Text Editor** to inspect the active file. (Add another area to keep both in view.)
+
+## Arrange a layout
+
+The video moves the editor below the Feature Tree to make more room for the model.
+The editor is labeled **Code** in the recording. Look for **Text Editor** in Zoo Design Studio.
 
 <div className="mx-auto w-full max-w-[800px]">
-    <div className="relative w-full aspect-video">
-        <iframe
-            src="https://www.youtube.com/embed/q9clNqGUMdY"
-            title="UI Overview in Zoo Design Studio"
-            allowFullScreen="allowfullscreen"
-            mozallowfullscreen="mozallowfullscreen"
-            msallowfullscreen="msallowfullscreen"
-            oallowfullscreen="oallowfullscreen"
-            webkitallowfullscreen="webkitallowfullscreen"
-            className="absolute inset-0 h-full w-full border-0"
-        />
-    </div>
+  <video
+    aria-label="Move the editor below the Feature Tree and resize both areas"
+    controls
+    playsInline
+    preload="metadata"
+    poster="/documentation-assets/docs/zoo-design-studio/getting-started/arrange-workspace.webp"
+    className="w-full aspect-video"
+  >
+    <source src="/documentation-assets/docs/zoo-design-studio/getting-started/arrange-workspace.mp4" type="video/mp4" />
+  </video>
 </div>
 
-## What You Can Do
+1. Select **Arrange**. (To add a tool, choose **Add Area**.)
+2. Drag the editor's label toward the bottom edge of **Feature Tree**. Look for **Below**
+   in the placement preview. (Try the left or right edge to put the areas side by side.)
+3. Release to place the editor. Drag a divider to adjust how much room each area takes.
+4. Select **Done** to keep the layout. (Select **Cancel** to discard your changes.)
 
-- Work directly in the 3D graphics area while opening and closing panes as needed.
-- Resize split areas by dragging pane boundaries.
-- Use the left and right pane zones for different tools and editors.
-- Use pane shortcuts such as `Shift+T` for Feature Tree and `Shift+C` for Code Editor.
+If you see **Swap**, you're over the center of the other area. Release there to exchange
+their positions, or move closer to an edge to split the space.
 
-## Key Differences in This Area
+## Find a tool
 
-- The code editor and AI assistant are first-class workspace panes, not secondary add-ons.
-- Browser projects use browser-managed storage. Operating-system integrations such as revealing
-  files, opening desktop windows, and make-related actions are desktop workflows.
+- **Open a design.** Find a [project](/docs/zoo-design-studio/features/workspace/project-browser),
+  then choose a file in [Project Files](/docs/zoo-design-studio/features/workspace/file-explorer).
+- **Build and inspect a model.** Use the [Modeling area](/docs/zoo-design-studio/features/workspace/modeling-area)
+  for the toolbar, scene, and view controls. Save camera positions in
+  [Named Views](/docs/zoo-design-studio/features/workspace/named-views).
+- **Edit an existing part.** Use the [Feature Tree](/docs/zoo-design-studio/features/workspace/feature-tree)
+  for operations, [Bodies](/docs/zoo-design-studio/features/workspace/body-pane) for resulting
+  solids, and [Text Editor](/docs/zoo-design-studio/features/workspace/code-editor) for the source.
+- **Ask about a design.** Open [Zookeeper or Chats](/docs/zoo-design-studio/features/workspace/ai-chat)
+  to start a request or continue a conversation.
+- **Find a command.** Use [Commands](/docs/zoo-design-studio/features/workspace/command-bar)
+  in the [top bar](/docs/zoo-design-studio/features/workspace/top-bar).
+  The [status controls](/docs/zoo-design-studio/features/workspace/status-bar)
+  show file and selection details.
 
-Start with [Project Browser](/docs/zoo-design-studio/features/workspace/project-browser) for opening and
-creating work. Use [New Window](/docs/zoo-design-studio/features/workspace/new-window) when you need
-a separate desktop workspace while the current one stays open. Inside a project, use
-[Modeling Area](/docs/zoo-design-studio/features/workspace/modeling-area)
-for the [Scene](/docs/zoo-design-studio/features/workspace/modeling-area/scene),
-[Toolbar](/docs/zoo-design-studio/features/workspace/modeling-area/toolbar), and
-[View Controls](/docs/zoo-design-studio/features/workspace/modeling-area/view-controls). Use the
-[Top Bar](/docs/zoo-design-studio/features/workspace/top-bar) for project and session
-controls. Use [Feature Tree](/docs/zoo-design-studio/features/workspace/feature-tree),
-[Bodies Pane](/docs/zoo-design-studio/features/workspace/body-pane), and
-[Code Editor](/docs/zoo-design-studio/features/workspace/code-editor) to inspect model state and
-source. Use [Named Views](/docs/zoo-design-studio/features/workspace/named-views) to save and apply
-camera and visibility presets. Use
-[File Explorer](/docs/zoo-design-studio/features/workspace/file-explorer) and
-[Variables Pane](/docs/zoo-design-studio/features/workspace/variables-pane) for project files and
-evaluated values. For keyboard-driven command access, see
-[Command Bar](/docs/zoo-design-studio/features/workspace/command-bar). Use
-[AI Chat](/docs/zoo-design-studio/features/workspace/ai-chat) to work with
-[Zookeeper](/docs/zoo-design-studio/zookeeper) inside the workspace. For workspace-level state, see
-[Status Bar](/docs/zoo-design-studio/features/workspace/status-bar). For interface and display
-preferences, see [Settings](/docs/zoo-design-studio/features/workspace/settings). For display
-overrides such as body color and transparency, see
-[Appearance](/docs/zoo-design-studio/features/workspace/appearance).
+For display preferences, see [Settings](/docs/zoo-design-studio/features/workspace/settings)
+and [Appearance](/docs/zoo-design-studio/features/workspace/appearance).
+For a separate desktop window, see [New Window](/docs/zoo-design-studio/features/workspace/new-window).

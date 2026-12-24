@@ -6,19 +6,20 @@ sidebarPosition: 1
 
 Use Chamfer to create beveled transitions on edges, providing edge breaks, fastener lead-ins, and simplified manufacturable transitions. Chamfers are easier to manufacture than fillets in some processes and provide functional benefits for assembly operations.
 
+The video starts with the [spacer from the point-and-click tutorial](/docs/zoo-design-studio/point-and-click-tutorials#extrude-the-ring).
+Select just the top outside rim, then choose **Chamfer**. Enter `0.5` for **Length** in a millimeter project and confirm. Check that the inside rim stays sharp.
+
 <div className="mx-auto w-full max-w-[800px]">
-    <div className="relative w-full aspect-video">
-        <iframe
-            src="https://www.youtube.com/embed/jt5ruyALH1Y"
-            title="Using the Chamfer Tool"
-            allowFullScreen="allowfullscreen"
-            mozallowfullscreen="mozallowfullscreen"
-            msallowfullscreen="msallowfullscreen"
-            oallowfullscreen="oallowfullscreen"
-            webkitallowfullscreen="webkitallowfullscreen"
-            className="absolute inset-0 h-full w-full border-0"
-        />
-    </div>
+  <video
+    aria-label="Bevel the outside rim of a spacer"
+    controls
+    playsInline
+    preload="metadata"
+    poster="/documentation-assets/docs/zoo-design-studio/point-and-click-tutorials/bevel-edge.webp"
+    className="w-full aspect-video"
+  >
+    <source src="/documentation-assets/docs/zoo-design-studio/point-and-click-tutorials/bevel-edge.mp4" type="video/mp4" />
+  </video>
 </div>
 
 ## Options
@@ -55,92 +56,105 @@ Whether to continue the chamfer along edges that are tangent to the selected edg
 
 ## Steps
 
+The screenshots show another way to start. Open **Chamfer** first, then select two edges to bevel them together.
+
 1. Choose **Chamfer** <img src="/documentation-assets/docs/zoo-design-studio/features/3d-design/parametric-modeling/solid-modeling/modify-solids/chamfer-icon.webp" alt="the chamfer icon" /> from the toolbar or search for it in the [Command Bar](/docs/zoo-design-studio/features/workspace/command-bar).
 
-<img
-    width='280px'
-    src="/documentation-assets/docs/zoo-design-studio/features/3d-design/parametric-modeling/solid-modeling/modify-solids/chamfer-select-edges.webp"
-    alt="the Chamfer dialog with its arguments shown together"
+<FramedImage
+  src="/documentation-assets/docs/zoo-design-studio/features/3d-design/parametric-modeling/solid-modeling/modify-solids/chamfer-select-edges.webp"
+  alt="the Chamfer dialog with its arguments shown together"
+  aspect="320 / 536"
+  maxWidthPx={264}
 />
 
 2. Click **Selection** and select the edges to modify. You can also select edges before opening the dialog.
 
-<img
-    width='500px'
-    src="/documentation-assets/docs/zoo-design-studio/features/3d-design/parametric-modeling/solid-modeling/modify-solids/fillet-selected-edges.webp"
-    alt="two edges selected to chamfer"
+<FramedImage
+  src="/documentation-assets/docs/zoo-design-studio/features/3d-design/parametric-modeling/solid-modeling/modify-solids/fillet-selected-edges.webp"
+  alt="two edges selected to chamfer"
+  aspect="618 / 638"
+  maxWidthPx={500}
 />
 
 3. Enter **Length** directly in the dialog.
 
-<img
-    width='280px'
-    src="/documentation-assets/docs/zoo-design-studio/features/3d-design/parametric-modeling/solid-modeling/modify-solids/chamfer-length.webp"
-    alt="the Chamfer dialog with a 0.5 mm length"
+<FramedImage
+  src="/documentation-assets/docs/zoo-design-studio/features/3d-design/parametric-modeling/solid-modeling/modify-solids/chamfer-length.webp"
+  alt="the Chamfer dialog with a 0.5 mm length"
+  aspect="316 / 102"
+  maxWidthPx={264}
 />
 
 4. Leave **Second Length** and **Angle** blank for equal setbacks. Leave **Tag** blank for this two-edge example, and leave **Tangent Chain** at its default or choose **On**.
 
-<img
-    width='280px'
-    src="/documentation-assets/docs/zoo-design-studio/features/3d-design/parametric-modeling/solid-modeling/modify-solids/chamfer-options.webp"
-    alt="the equal-distance Chamfer dialog with tangent chaining enabled"
+<FramedImage
+  src="/documentation-assets/docs/zoo-design-studio/features/3d-design/parametric-modeling/solid-modeling/modify-solids/chamfer-options.webp"
+  alt="the equal-distance Chamfer dialog with tangent chaining enabled"
+  aspect="316 / 396"
+  maxWidthPx={264}
 />
 
 5. Click **Submit** to apply the equal-distance chamfer.
 
-<img
-    width='500px'
-    src="/documentation-assets/docs/zoo-design-studio/features/3d-design/parametric-modeling/solid-modeling/modify-solids/chamfer-result.webp"
-    alt="the completed equal-distance chamfer with tangent chaining"
+<FramedImage
+  src="/documentation-assets/docs/zoo-design-studio/features/3d-design/parametric-modeling/solid-modeling/modify-solids/chamfer-result.webp"
+  alt="the completed equal-distance chamfer with tangent chaining"
+  aspect="632 / 653"
+  maxWidthPx={500}
 />
 
 6. To chamfer only the selected edges, double-click the Chamfer operation in the Feature Tree and set **Tangent Chain** to **Off**. Keep **Length** at **0.5 mm** for this example. Existing edge selections are read-only during editing.
 
-<img
-    width='280px'
-    src="/documentation-assets/docs/zoo-design-studio/features/3d-design/parametric-modeling/solid-modeling/modify-solids/chamfer-tangent-chain-options.webp"
-    alt="editing the Chamfer dialog with tangent chaining disabled"
+<FramedImage
+  src="/documentation-assets/docs/zoo-design-studio/features/3d-design/parametric-modeling/solid-modeling/modify-solids/chamfer-tangent-chain-options.webp"
+  alt="editing the Chamfer dialog with tangent chaining disabled"
+  aspect="316 / 396"
+  maxWidthPx={264}
 />
 
 7. Click **Submit** to apply the change.
 
-<img
-    width='500px'
-    src="/documentation-assets/docs/zoo-design-studio/features/3d-design/parametric-modeling/solid-modeling/modify-solids/chamfer-result-no-chain.webp"
-    alt="the completed chamfer without tangent chaining"
+<FramedImage
+  src="/documentation-assets/docs/zoo-design-studio/features/3d-design/parametric-modeling/solid-modeling/modify-solids/chamfer-result-no-chain.webp"
+  alt="the completed chamfer without tangent chaining"
+  aspect="650 / 671"
+  maxWidthPx={500}
 />
 
 8. For a distance-distance chamfer, reopen the operation, keep **Length** at **0.5 mm**, enter **0.2 mm** for **Second Length**, and leave **Angle** blank. Set **Tangent Chain** back to **On** to include tangent edges.
 
-<img
-    width='280px'
-    src="/documentation-assets/docs/zoo-design-studio/features/3d-design/parametric-modeling/solid-modeling/modify-solids/chamfer-second-length.webp"
-    alt="the distance-distance Chamfer dialog with unequal setbacks"
+<FramedImage
+  src="/documentation-assets/docs/zoo-design-studio/features/3d-design/parametric-modeling/solid-modeling/modify-solids/chamfer-second-length.webp"
+  alt="the distance-distance Chamfer dialog with unequal setbacks"
+  aspect="316 / 182"
+  maxWidthPx={264}
 />
 
 9. Click **Submit** to apply the distance-distance chamfer.
 
-<img
-    width='500px'
-    src="/documentation-assets/docs/zoo-design-studio/features/3d-design/parametric-modeling/solid-modeling/modify-solids/chamfer-result-second-length.webp"
-    alt="the completed distance-distance chamfer"
+<FramedImage
+  src="/documentation-assets/docs/zoo-design-studio/features/3d-design/parametric-modeling/solid-modeling/modify-solids/chamfer-result-second-length.webp"
+  alt="the completed distance-distance chamfer"
+  aspect="654 / 675"
+  maxWidthPx={500}
 />
 
 10. For a distance-angle chamfer, reopen the operation, clear **Second Length**, and enter **60°** for **Angle**.
 
-<img
-    width='280px'
-    src="/documentation-assets/docs/zoo-design-studio/features/3d-design/parametric-modeling/solid-modeling/modify-solids/chamfer-angle-options.webp"
-    alt="the distance-angle Chamfer dialog with a 60 degree angle"
+<FramedImage
+  src="/documentation-assets/docs/zoo-design-studio/features/3d-design/parametric-modeling/solid-modeling/modify-solids/chamfer-angle-options.webp"
+  alt="the distance-angle Chamfer dialog with a 60 degree angle"
+  aspect="316 / 281"
+  maxWidthPx={264}
 />
 
 11. Click **Submit** to apply the distance-angle chamfer.
 
-<img
-    width='500px'
-    src="/documentation-assets/docs/zoo-design-studio/features/3d-design/parametric-modeling/solid-modeling/modify-solids/chamfer-angle-result.webp"
-    alt="the completed distance-angle chamfer"
+<FramedImage
+  src="/documentation-assets/docs/zoo-design-studio/features/3d-design/parametric-modeling/solid-modeling/modify-solids/chamfer-angle-result.webp"
+  alt="the completed distance-angle chamfer"
+  aspect="633 / 654"
+  maxWidthPx={500}
 />
 
 Click **Cancel** or press Esc to discard the draft. If the dialog covers an edge, drag its header to move it.
@@ -194,18 +208,3 @@ chamfer001 = chamfer(
 ```
 
 Want to find out more about the `chamfer` function? [Check it out](/docs/kcl-std/functions/std-solid-chamfer) in our KCL docs.
-
-
-<div className="mx-auto w-full max-w-[800px]">
-    <div className="relative w-full aspect-video">
-        <iframe
-            src="https://www.youtube.com/embed/OenyUmr1pZw"
-            allowFullScreen="allowfullscreen"
-            mozallowfullscreen="mozallowfullscreen"
-            msallowfullscreen="msallowfullscreen"
-            oallowfullscreen="oallowfullscreen"
-            webkitallowfullscreen="webkitallowfullscreen"
-            className="absolute inset-0 h-full w-full border-0"
-        />
-    </div>
-</div>

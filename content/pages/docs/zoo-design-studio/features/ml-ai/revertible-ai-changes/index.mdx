@@ -1,18 +1,14 @@
 ---
 title: Revertible AI Changes
-excerpt: Use undo and redo to move through Zookeeper edits and manual design changes.
+excerpt: Check which edits you can undo or redo after a Zookeeper request.
 sidebarPosition: 3
 ---
 
-Zookeeper is built for iteration. You can ask it to explore a design direction, update a project,
-create supporting files, or remove geometry, then use undo and redo to move through those changes
-alongside your manual KCL edits.
-
-This makes AI-assisted modeling easier to trust. Instead of manually tracking every file Zookeeper
-changed, you can compare the generated result against the previous design state and redo the change
-if the new direction is better.
+Zookeeper changed a practice disk from 5 mm to 12 mm thick. A manual edit then reduced it to 8 mm.
+Watch the **diskThickness** value in the Feature Tree as you undo and redo that manual edit.
 
 <video
+  aria-label="Undo a manual edit to restore the 12 mm disk, then redo it to return to 8 mm"
   width="100%"
   controls
   playsInline
@@ -24,28 +20,32 @@ if the new direction is better.
   />
 </video>
 <div style={{textAlign: 'center', marginBottom: '1.5em', fontStyle: 'italic'}}>
-  Move backward and forward through a project-level Zookeeper edit without manually restoring each
-  file
+  Undo restores the 12 mm disk. Redo reapplies the 8 mm edit.
 </div>
+
+## Try it on a disk
+
+1. Open the [disk exercise](/docs/zoo-design-studio/zookeeper#change-one-dimension) and ask
+   Zookeeper to change its thickness. (You can try a different dimension on a practice part.)
+2. Wait for the request to finish. Check the new thickness in the Feature Tree.
+3. In the video, double-click **diskThickness**, enter `8mm`, and confirm the change.
+   (If Zookeeper used a different name, edit the value that controls the extrusion length.
+   If the length is a number in the extrusion itself, double-click the extrusion and edit **Length**.)
+4. Select **Undo** in the workspace bar. Check that the previous thickness returns.
+5. Select **Redo** to reapply your manual change.
 
 ## What undo and redo cover
 
-AI changes are recorded in your design history after Zookeeper finishes applying them. You can use
-undo and redo for:
-
-- Single-file edits.
-- Project-level edits that touch multiple KCL files.
-- Files Zookeeper creates.
-- Files Zookeeper deletes.
-- Longer-running requests that update the project over time.
+Check whether **Undo** is available after the request finishes. If it is dimmed, there is no
+earlier step available in the current history. To restore a dimension in that case, edit the
+parameter in the Feature Tree.
 
 ## How history steps work
 
-When Zookeeper changes multiple files in one request, Zoo Design Studio records the completed request
-as one history step. Undo moves the project back to the previous state. Redo reapplies the Zookeeper
-change.
+A Zookeeper request can create, edit, or delete files. When Zoo Design Studio records the request as
+one history step, undoing that step affects all the files in the request. Check the project
+before continuing.
 
-Manual edits remain separate history steps. For example, you can edit KCL by hand, ask Zookeeper to
-update the model, make another manual edit, then undo and redo through those changes in order.
-
-Wait for Zookeeper to finish applying the current edit before using undo or redo.
+Undo steps back through recorded changes, starting with the most recent one. Redo reapplies the
+change you just undid. In this example, Undo takes you back to Zookeeper’s result because the
+manual edit came last.

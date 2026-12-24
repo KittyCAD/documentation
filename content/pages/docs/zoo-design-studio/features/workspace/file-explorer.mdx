@@ -1,16 +1,18 @@
 ---
-title: File Explorer
-excerpt: Browse and manage project files from the File Explorer in Zoo Design Studio.
+title: Project Files
+excerpt: Open, organize, and import files in the current project.
 sidebarPosition: 6
 ---
 
-The File Explorer shows the files and folders inside the current project.
+In **Design**, select the active file name below the tabs. **Project Files** opens with that
+file selected. In a new project, look for `main.kcl`. (You can also choose **Project Files**
+from an area's menu to browse the entire project.)
 
 <FramedImage
   src="/documentation-assets/docs/zoo-design-studio/features/workspace/file-explorer/file-explorer.webp"
-  alt="Zoo Design Studio file explorer"
-  aspect="846 / 704"
-  maxHeightPx={460}
+  alt="Project Files and the menu for creating files and folders"
+  aspect="394 / 328"
+  maxWidthPx={332}
 />
 
 ## What You Can Do
@@ -27,7 +29,7 @@ The File Explorer shows the files and folders inside the current project.
 
 ## Open Text Files
 
-Click a text file in Project Files to open it in the Code Editor. Edits save automatically.
+Click a text file in Project Files to open it in **Text Editor**. Edits save automatically.
 Text files can be up to 1 MiB. Binary files and files in other text encodings cannot be edited.
 Enable **Show All Files** in user settings to see hidden files and configuration files such as
 `project.toml`.
@@ -37,21 +39,10 @@ model, right-click it and choose **Import in current file**.
 
 ## Reveal in the System File Manager
 
-Use `Reveal in file explorer` when you need to work with a project in Finder, File Explorer, or your
-platform's file manager.
+On desktop, right-click a file or folder in a local project and choose **Reveal in file explorer**
+to open its location in your system’s file manager.
 
-To reveal the entire project, open the project menu from the project name in the Top Bar and select
-`Reveal in file explorer`. To reveal one item, right-click a file or folder in Project Files and
-select `Reveal in file explorer`.
+## Switching files
 
-This option is available for local projects in the desktop app.
-
-## What You Cannot Do
-
-- Open non-KCL files as editable KCL documents.
-- Keep sketch mode active while switching files when the app needs to cancel it first.
-
-## Key Differences in This Area
-
-- Project filesystem operations are built directly into the workspace.
-- Switching files can cancel sketch mode so the modeling state stays consistent.
+Finish or cancel an active sketch before changing files. Opening another file can end the
+current sketch session.

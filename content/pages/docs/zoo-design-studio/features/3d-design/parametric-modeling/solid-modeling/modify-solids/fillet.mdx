@@ -6,21 +6,6 @@ sidebarPosition: 0
 
 Use Fillet to create rounded transitions on edges or at face intersections. Fillets reduce stress concentrations, eliminate sharp edges, improve manufacturability, and communicate finished edge intent directly in the solid model.
 
-<div className="mx-auto w-full max-w-[800px]">
-    <div className="relative w-full aspect-video">
-        <iframe
-            src="https://www.youtube.com/embed/z0yUNv0Z5G8"
-            title="Using the Fillet Tool"
-            allowFullScreen="allowfullscreen"
-            mozallowfullscreen="mozallowfullscreen"
-            msallowfullscreen="msallowfullscreen"
-            oallowfullscreen="oallowfullscreen"
-            webkitallowfullscreen="webkitallowfullscreen"
-            className="absolute inset-0 h-full w-full border-0"
-        />
-    </div>
-</div>
-
 ## Options
 
 ### Selection
@@ -44,58 +29,65 @@ Whether to continue the fillet along edges that are tangent to the selected edge
 
 1. Choose **Fillet** <img src="/documentation-assets/docs/zoo-design-studio/features/3d-design/parametric-modeling/solid-modeling/modify-solids/fillet-icon.webp" alt="the fillet icon" /> from the toolbar or search for it in the [Command Bar](/docs/zoo-design-studio/features/workspace/command-bar).
 
-<img
-    width='280px'
-    src="/documentation-assets/docs/zoo-design-studio/features/3d-design/parametric-modeling/solid-modeling/modify-solids/fillet-dialog.webp"
-    alt="the Fillet dialog with its arguments shown together"
+<FramedImage
+  src="/documentation-assets/docs/zoo-design-studio/features/3d-design/parametric-modeling/solid-modeling/modify-solids/fillet-dialog.webp"
+  alt="the Fillet dialog with its arguments shown together"
+  aspect="320 / 456"
+  maxWidthPx={264}
 />
 
 2. Click **Selection** and select the edges to modify. You can also select edges before opening the dialog.
 
-<img
-    width='500px'
-    src="/documentation-assets/docs/zoo-design-studio/features/3d-design/parametric-modeling/solid-modeling/modify-solids/fillet-selected-edges.webp"
-    alt="two edges selected to fillet"
+<FramedImage
+  src="/documentation-assets/docs/zoo-design-studio/features/3d-design/parametric-modeling/solid-modeling/modify-solids/fillet-selected-edges.webp"
+  alt="two edges selected to fillet"
+  aspect="618 / 638"
+  maxWidthPx={500}
 />
 
 3. Enter **Radius** directly in the dialog.
 
-<img
-    width='280px'
-    src="/documentation-assets/docs/zoo-design-studio/features/3d-design/parametric-modeling/solid-modeling/modify-solids/fillet-radius.webp"
-    alt="the Fillet dialog with a 0.5 mm radius"
+<FramedImage
+  src="/documentation-assets/docs/zoo-design-studio/features/3d-design/parametric-modeling/solid-modeling/modify-solids/fillet-radius.webp"
+  alt="the Fillet dialog with a 0.5 mm radius"
+  aspect="316 / 102"
+  maxWidthPx={264}
 />
 
 4. Leave **Tag** blank for this two-edge example. Leave **Tangent Chain** at its default or choose **On** to extend the fillet along tangent edges.
 
-<img
-    width='280px'
-    src="/documentation-assets/docs/zoo-design-studio/features/3d-design/parametric-modeling/solid-modeling/modify-solids/fillet-options.webp"
-    alt="the Fillet dialog with tangent chaining enabled"
+<FramedImage
+  src="/documentation-assets/docs/zoo-design-studio/features/3d-design/parametric-modeling/solid-modeling/modify-solids/fillet-options.webp"
+  alt="the Fillet dialog with tangent chaining enabled"
+  aspect="316 / 301"
+  maxWidthPx={264}
 />
 
 5. Click **Submit** to apply the fillet.
 
-<img
-    width='500px'
-    src="/documentation-assets/docs/zoo-design-studio/features/3d-design/parametric-modeling/solid-modeling/modify-solids/fillet-result.webp"
-    alt="the completed fillet with tangent chaining"
+<FramedImage
+  src="/documentation-assets/docs/zoo-design-studio/features/3d-design/parametric-modeling/solid-modeling/modify-solids/fillet-result.webp"
+  alt="the completed fillet with tangent chaining"
+  aspect="648 / 669"
+  maxWidthPx={500}
 />
 
 6. To fillet only the selected edges, double-click the Fillet operation in the Feature Tree and set **Tangent Chain** to **Off**. Existing edge selections are read-only during editing.
 
-<img
-    width='280px'
-    src="/documentation-assets/docs/zoo-design-studio/features/3d-design/parametric-modeling/solid-modeling/modify-solids/fillet-tangent-chain-options.webp"
-    alt="editing the Fillet dialog with tangent chaining disabled"
+<FramedImage
+  src="/documentation-assets/docs/zoo-design-studio/features/3d-design/parametric-modeling/solid-modeling/modify-solids/fillet-tangent-chain-options.webp"
+  alt="editing the Fillet dialog with tangent chaining disabled"
+  aspect="316 / 301"
+  maxWidthPx={264}
 />
 
 7. Click **Submit** to apply the change.
 
-<img
-    width='500px'
-    src="/documentation-assets/docs/zoo-design-studio/features/3d-design/parametric-modeling/solid-modeling/modify-solids/fillet-results-no-chain.webp"
-    alt="the completed fillet without tangent chaining"
+<FramedImage
+  src="/documentation-assets/docs/zoo-design-studio/features/3d-design/parametric-modeling/solid-modeling/modify-solids/fillet-results-no-chain.webp"
+  alt="the completed fillet without tangent chaining"
+  aspect="647 / 675"
+  maxWidthPx={500}
 />
 
 Click **Cancel** or press Esc to discard the draft. If the dialog covers an edge, drag its header to move it.
@@ -149,17 +141,3 @@ fillet001 = fillet(
 ```
 
 Want to find out more about the `fillet` function? [Check it out](/docs/kcl-std/functions/std-solid-fillet) in our KCL docs.
-
-<div className="mx-auto w-full max-w-[800px]">
-    <div className="relative w-full aspect-video">
-        <iframe
-            src="https://www.youtube.com/embed/EIozddgj--w"
-            allowFullScreen="allowfullscreen"
-            mozallowfullscreen="mozallowfullscreen"
-            msallowfullscreen="msallowfullscreen"
-            oallowfullscreen="oallowfullscreen"
-            webkitallowfullscreen="webkitallowfullscreen"
-            className="absolute inset-0 h-full w-full border-0"
-        />
-    </div>
-</div>

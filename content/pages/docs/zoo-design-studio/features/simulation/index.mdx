@@ -1,11 +1,126 @@
 ---
 title: Simulation
-excerpt: Simulation and downstream analysis workflows for Zoo Design Studio models.
+excerpt: Specify a material, supports and loads in Zoo Design Studio. Review the setup and credit notice, then inspect displacement and stress results.
 sidebarPosition: 5
 ---
 
-Simulation covers workflows that move Zoo Design Studio geometry into analysis tools while keeping
-the model parametric and editable.
+You can run a simulation from **Zookeeper** in Zoo Design Studio. Start with a model, describe what
+you want to learn, and review the proposed analysis before authorizing it. For a first example,
+[follow the disk walkthrough](/docs/zoo-design-studio/zookeeper#run-a-simulation).
+
+## From a question to a setup
+
+A model defines the shape. The simulation also needs to know what the part is made of,
+where it's held, and what acts on it. For a structural study, include these details in your
+message.
+
+| What to specify | Why it matters | Example |
+| --- | --- | --- |
+| Part and material | Different materials respond differently to the same load. | The printed PETG bumper in the active file |
+| Support | The support defines which part is held in place. | Fix the backing face. |
+| Load | State its size, units, direction, and location. | Apply 10 N at the corner, equally toward negative X and negative Y. |
+| Question | Tell Zookeeper which result you want to inspect. | Where does the bumper move the most? |
+
+If a detail is missing, ask Zookeeper to list the assumptions it would need to make.
+For a real part, confirm the values and conditions against the design before a run.
+
+## Read the approval card
+
+The **Run this simulation?** card below comes from a **bumper** project. It illustrates
+how a diagonal load and a fixed backing appear in a proposal. Your file and face names
+will be different.
+
+<FramedImage
+  src="/documentation-assets/docs/zoo-design-studio/features/simulation/review-structural-run.png"
+  alt="Bumper simulation approval showing the corner force, fixed backing, material, mesh, source, time limit, cost warning, and four choices"
+  aspect="1278 / 654"
+  maxWidthPx={630}
+/>
+
+1. **Source and study.** Check the KCL filename at the bottom of the setup. The first
+   line identifies a structural calculation using CalculiX.
+2. **Force and support.** The force on `corner_load` has X and Y components of about
+   −7.07 N each and a Z component of 0 N. Together they give a 10 N diagonal force.
+   The fixed support is `shell_backing`. If you expected a downward load along Z,
+   cancel and correct the request.
+3. **Material.** This example treats printed PETG as having the same properties in
+   every direction. That's what **isotropic proxy** means here. Real printed parts can
+   behave differently along and across layers. Review the assumptions for your part.
+4. **Mesh.** A mesh divides the shape into small elements for the calculation.
+   Here the card lists a 1.2 mm mesh and quadratic elements. These are example settings.
+5. **Compute and credits.** The 300-second limit applies to each job. It does not specify
+   the total cost. The card explicitly says the run uses credits and the total is unknown.
+
+## Choose a permission
+
+If you're practicing, choose **Cancel** after inspecting the card. To authorize just this
+proposal, select **Allow Once** only when you're ready to use credits.
+
+**Always Allow** and **Never** change the choice for your account across projects and
+devices. To review these settings, open **Commands**, choose **Go to Settings**, select
+**User**, then **Zookeeper**. Look for **Simulation permissions**. Choose **Ask every time**
+if you want to review each proposed run. You can still view saved results.
+
+## Inspect a completed run
+
+Open the Zookeeper conversation that contains the result. In the video, we use the
+[12 mm disk study](/docs/zoo-design-studio/zookeeper#run-the-disk-study). If you're
+following along with a saved study, select **Expand result** on its preview and choose
+**3D**. You can watch the video without running a study yourself.
+
+<div className="mx-auto w-full max-w-[800px]">
+  <video
+    aria-label="Rotate a simulation result and reveal the mesh in 3D"
+    controls
+    playsInline
+    preload="metadata"
+    poster="/documentation-assets/docs/zoo-design-studio/features/simulation/inspect-simulation.webp"
+    className="w-full aspect-video"
+  >
+    <source src="/documentation-assets/docs/zoo-design-studio/features/simulation/inspect-simulation.mp4" type="video/mp4" />
+  </video>
+</div>
+
+1. Select **von Mises stress**. Start with the disk in the same orientation as the model.
+   (Select **Fit** to return to the starting view.)
+2. Drag upward across the disk to turn it over. The bright ring runs around the rim where
+   the fixed bottom meets the free side wall. In the [disk summary](/docs/zoo-design-studio/zookeeper#what-did-the-study-show),
+   this is the location of the highest reported stress.
+3. Select **Fit** on the right. Switch to **Displacement** and look at the loaded top face.
+   The brightest band is on the other side of the disk.
+4. Drag the slider at the bottom from **Color** toward **Wireframe**. Stop halfway to see the
+   result and the mesh together. (Drag it back to **Color** for an unobstructed view.)
+
+### Read the numbers
+
+The **3D** preview in this example says **Surface colors only**. To read the values, select
+**2D** and check the quantity, unit, minimum, and maximum beside the plot. In the disk example,
+the numbers in chat and on the plots use different units for the same displacement.
+
+| Field | What it tells you | Maximum in this run |
+| --- | --- | --- |
+| **Displacement** | How far a point moved | 0.00000162 mm, or 1.62 nanometers |
+| **von Mises stress** | A single measure of the stress at a point | 0.0149 MPa, or 14.9 kilopascals |
+
+For this example, Zookeeper also reported an upward reaction of 10 N at the fixed face.
+That balances the downward 10 N load. A different thickness, support, mesh, or material
+can give different results.
+
+### Find files or troubleshoot a run
+
+- **Open the files.** Select the paperclip beside **3D** to see the attached files.
+  This study returned two PNG plots and two OBJ files. Select a filename to download it.
+- **Missing a view?** Available fields and controls depend on the files the calculation
+  produced. If a plot is missing, check the attachments and the status in chat.
+- **Still waiting?** Open **View activity**. Geometry inspection and meshing can finish
+  before the solver returns the requested results. Wait for the result card and final summary.
+- **Incomplete or failed?** Read the diagnostic message and ask Zookeeper to explain
+  which step failed. Check the source geometry, support, and load before requesting a new run.
+
+To compare two designs, change one dimension and keep the other inputs fixed. Review
+the new proposal and credit notice before approving another calculation. For a real
+design, check whether the result changes as you refine the mesh, especially near a fixed edge.
+A simulation alone cannot establish that the physical part is safe for its intended use.
 
 ## Synera
 

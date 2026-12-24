@@ -4,27 +4,16 @@ excerpt: Mark up the model viewport and attach visual edit guidance to a Zookeep
 sidebarPosition: 2
 ---
 
-Zoodle is the visual handoff between the model viewport and Zookeeper. It captures the current view,
-lets you draw on top of it, and attaches that markup to your prompt so Zookeeper can understand the
-geometry you mean.
+Use **Zoodle** to show Zookeeper where to make a change. For example, mark the edge of a
+plate where you want a cutout, then specify its width and depth in the prompt.
 
-Use Zoodle when text alone would be too vague: a target face, an edge direction, a hole pattern, a
-cutout location, or an annotation that belongs to a specific feature.
-
-<div className="mx-auto w-full max-w-[800px]">
-    <div className="relative w-full aspect-video">
-        <iframe
-            src="https://www.youtube.com/embed/ugHftTBF3C8"
-            title="Using Zoodle in Zoo Design Studio"
-            allowFullScreen="allowfullscreen"
-            mozallowfullscreen="mozallowfullscreen"
-            msallowfullscreen="msallowfullscreen"
-            oallowfullscreen="oallowfullscreen"
-            webkitallowfullscreen="webkitallowfullscreen"
-            className="absolute inset-0 h-full w-full border-0"
-        />
-    </div>
-</div>
+1. In **Modeling**, turn the plate so you can see the edge to cut.
+2. Select **Zoodle** in the Zookeeper prompt controls. Draw the outline of the cutout on the
+   captured view. (Use an arrow to point to a small feature.)
+3. Choose **Attach to chat**. Check for the image above the prompt. You can still edit the
+   message at this point.
+4. Enter the size of the cutout in your prompt. Select **Send** to ask for the change.
+5. When the model rebuilds, turn the plate and inspect the depth of the cut.
 
 <FramedImage
   src="/documentation-assets/docs/zoo-design-studio/features/ml-ai/zoodle/zoodle.webp"

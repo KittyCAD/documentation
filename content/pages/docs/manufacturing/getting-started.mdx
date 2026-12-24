@@ -1,0 +1,142 @@
+---
+title: Getting Started
+excerpt: Check your part against the 12 × 12 × 6 in size limit, review hole depth and tool access, then choose an aluminum alloy and finish for a quote.
+sidebarPosition: 0
+---
+
+Zoo Manufacturing uses **3-axis and 3+1-axis CNC machining** to make aluminum parts such as
+brackets, mounting blocks, fixtures, and housings. During the [manufacturing beta](https://zoo.dev/manufacturing),
+Zoo reviews each design for size, tool access, and the features you need.
+
+## Check your dimensions
+
+Measure the outside dimensions of each finished part, including any tabs or other features that stick out.
+For an assembly, check each part separately.
+
+- **Maximum size** — 12 × 12 × 6 in (304.8 × 304.8 × 152.4 mm).
+- **Minimum size** — 0.5 in (12.7 mm) in each dimension. Individual features, such as holes, can be smaller.
+
+<FramedImage
+  src="/documentation-assets/docs/manufacturing/getting-started/part-size-limits.svg"
+  alt="A 3 × 1.5 × 0.75 inch mounting block shown to scale inside the 12 × 12 × 6 inch maximum part size. An enlarged view shows two 0.25-inch through holes."
+  aspect="800 / 360"
+  maxHeightPx={360}
+/>
+
+The mounting block measures **3 × 1.5 × 0.75 in** (76.2 × 38.1 × 19.05 mm).
+It's a quarter of the maximum length. At 0.75 in thick, it also clears the 0.5 in minimum.
+Reducing the thickness to 0.375 in would put it below that minimum.
+
+### Read dimensions in Zoo Design Studio
+
+Open your part in **Design**. Check the units at the bottom of **Modeling**. The block below uses inches.
+The [Distance annotations](/docs/zoo-design-studio/features/documentation/gdt-annotations-mbd/distance)
+show the length (3.000), width (1.500), and thickness (0.750) directly on the model.
+
+<FramedImage
+  src="/documentation-assets/docs/manufacturing/getting-started/block-modeling.jpg"
+  alt="Zoo Design Studio Modeling area showing a mounting block with 3.000, 1.500, and 0.750 distance annotations. The status bar shows inches."
+  aspect="1144 / 743"
+  maxHeightPx={520}
+/>
+
+If your part has no annotations, select the ruler icon in the status bar to open
+[Measure](/docs/zoo-design-studio/features/3d-design/geometric-analysis).
+Select a straight edge and read its length. For a stepped part, a single edge may cover only part of the length.
+Use a **Distance** annotation between the two outermost parallel faces to see the full length.
+
+## Check the features on your part
+
+### Holes and threads
+
+A drilled hole must be at least **1/16 in** in diameter. To estimate the usual maximum depth,
+multiply the diameter by five. Tool access can reduce that depth.
+
+In this KCL model, one parameter controls both holes. In the **Feature Tree**, expand **Parameters**
+and double-click `holeDiameter` to see its value and units. Press **Esc** to close the dialog without changing the model.
+If your design uses a dimension in a sketch, open the sketch and look for the [diameter](/docs/zoo-design-studio/getting-started#set-the-diameter) marked **Ø**.
+
+<FramedImage
+  src="/documentation-assets/docs/manufacturing/getting-started/hole-parameter.jpg"
+  alt="Edit parameter in Zoo Design Studio showing holeDiameter set to 0.25in."
+  aspect="602 / 176"
+  maxWidthPx={460}
+/>
+
+For a **0.25 in** hole, the usual depth limit is **1.25 in** (0.25 × 5).
+The block's holes are only 0.75 in deep. Increasing the thickness to 2 in would keep the block within the size limits,
+but the same through holes would exceed the usual drilling depth.
+
+Zoo can also cut countersinks, counterbores, and threads.
+
+> **Need threaded holes?** Leave the threads out of the model. In a [PDF drawing](/docs/manufacturing/preparing-parts#threaded-holes-and-drawings),
+> identify each hole and specify its thread size (M2 through M12 or #4-40 through 1/2 in).
+> Without those callouts, Zoo will leave the holes unthreaded.
+
+### Pockets, walls, and corners
+
+On a housing, the cutter needs a clear path into each pocket. With 3+1 machining, the machine can
+turn the part to work on another face. A fully enclosed cavity is still out of reach.
+
+- **Pockets** — Keep pockets at most 2 in deep. Allow at least a 1/16 in radius at inside corners.
+- **Walls and floors** — Aim for walls at least one-eighth as thick as they are tall and floors at least 1/8 in thick.
+- **Tolerances** — Zoo's standard tolerance is ±0.005 in (about ±0.13 mm).
+  Flag tighter requirements in your drawing or job notes. They can affect price and lead time.
+
+## Choose a material and finish
+
+Start with **6061 aluminum** for general-purpose parts. Consider **7050** or **7075** when you need high strength
+at a low weight, or **2024** for parts under repeated loads.
+
+In Zoo Design Studio, choose **As machined** if visible tool marks are fine, **Bead blast** for a matte surface,
+or **Anodized** for a Type II anodized finish with color options.
+Anodizing typically adds 9–10 days.
+
+## Request your first quote
+
+[Prepare one model for each distinct part](/docs/manufacturing/preparing-parts). Each file should contain one solid body
+and be smaller than 30 MB. If you need several copies of a part, use one file and set the quantity when you request the quote.
+
+### From Zoo Design Studio
+
+1. Open your saved project. On the project tab, select **Design** and switch to **Manufacture**.
+2. Choose **Submit a New Job** or **+ New Job**, then **+ Add a Part**.
+3. In **Project Files**, select the model you want made. Choose **Material**, **Finish**, and **Quantity**.
+   The block below uses **6061 Aluminum** and **As machined**. Choose the options that suit your design.
+
+<FramedImage
+  src="/documentation-assets/docs/manufacturing/getting-started/block-manufacture.jpg"
+  alt="In Zoo Design Studio, the 3D Viewer shows the dimensioned block beside the main.kcl part card with 6061 Aluminum, As machined, and quantity 1."
+  aspect="1064 / 366"
+  maxHeightPx={366}
+/>
+
+Here, **Ready** means the file has finished analysis. Zoo reviews machinability after you submit the request.
+Choose **Done** to add the part. Repeat for each distinct model. You can mix KCL and STEP files from the same project.
+When all your parts are listed, [continue to Shipping and Review](/docs/manufacturing/requesting-a-quote/zds#request-your-quote).
+
+### From the web portal
+
+Sign in to the [Manufacturing web portal](https://zoo.dev/manufacturing/portal).
+If you belong to an organization, its members can view the job and download the files you submit.
+
+1. On **Upload**, add one standalone KCL file or up to 100 STEP or STP files. Select **Next Step**.
+2. In **Part Details**, set the quantity, material, and finish for each part. Attach a PDF for any threaded holes
+   or special requirements. Select **Next Step**.
+3. In **Shipping**, enter a US address and phone number. Standard shipping is free. Expedited shipping costs extra.
+   Choose **Next Step** to review the request.
+4. On **Confirm**, check the models, drawings, quantities, and shipping details.
+5. Review the [Manufacturing Terms of Use](https://zoo.dev/terms-and-conditions#manufacturing-terms-of-use)
+   and select **Submit Job**. Save the job number shown on **Complete**. This step doesn't charge you.
+
+For more help, see the [web portal guide](/docs/manufacturing/requesting-a-quote/web-portal)
+or [request a quote with an AI agent](/docs/manufacturing/requesting-a-quote/ai-agents).
+
+## What happens next?
+
+Zoo reviews requests within two business days. Open the [Manufacturing dashboard](https://zoo.dev/account/manufacturing)
+to check your job, [revise a part](/docs/manufacturing/jobs-and-revisions), or review a quote.
+Quotes expire after 14 days.
+
+Check the total and estimated delivery date before accepting. **Accepting a quote charges the default card on the account that owns the job.**
+Zoo credits can't pay for new orders. Standard production typically takes 5–7 business days, plus shipping within the US.

@@ -1,68 +1,147 @@
 ---
-title: Aquarium
-excerpt: Share and discover public Zoo models through the Aquarium CAD Gallery.
+title: Aquarium CAD Gallery
+excerpt: Find a public CAD model, open it in Zoo Design Studio and see how it was built. Learn how to publish a project, submit a revision or remove it.
 sidebarPosition: 6
 ---
-[Aquarium](/aquarium) is Zoo's public CAD gallery for discovering, viewing, and sharing models. Use it when you want a model to have a public destination outside Zoo Design Studio. Projects are submitted from Zoo Design Studio and become public after review by a Zoo team member.
 
-Aquarium is not a project library: publishing only submits a snapshot to the Aquarium, while your project continues to live on in your project library. Each future edit does not get published to the Aquarium after you publish.
+Aquarium is Zoo’s public gallery of CAD projects. Use it to study how someone built a part,
+open a model in Zoo Design Studio, or share your own work. You can explore the gallery without
+publishing a project.
+
+[Open the Aquarium CAD Gallery](https://zoo.dev/aquarium) to follow along, or
+[jump to publishing your own project](#publish-a-project).
+
+## Find a model
+
+The video shows how to find **Piston & Connecting Rod** by **ben** and choose a ZIP download.
+You can use the same steps with any project.
+
+<div className="mx-auto w-full max-w-[800px]">
+  <video
+    aria-label="Find and download a project in Zoo Aquarium"
+    controls
+    playsInline
+    preload="metadata"
+    poster="/documentation-assets/docs/zoo-design-studio/features/data-management/aquarium/find-a-model.webp"
+    className="w-full aspect-video"
+  >
+    <source src="/documentation-assets/docs/zoo-design-studio/features/data-management/aquarium/find-a-model.mp4" type="video/mp4" />
+  </video>
+</div>
+
+1. Go to [Aquarium](https://zoo.dev/aquarium) and scroll to **Explore projects**.
+2. Select **Featured**. The selected category turns blue and the cards change.
+   (Use the arrows at the ends of the category row to see more categories. Select **All**
+   to return to the full gallery.)
+3. Look for **Piston & Connecting Rod** by **ben**. Select the picture or title to open the
+   project page. The order of cards can change. You can also
+   [open the example directly](https://zoo.dev/aquarium/684c4bd4-5753-46d3-9f12-9b72a3f9fa49).
+4. Read the description and check the preview. In this example, the connecting rod extends
+   to the left of the piston. The project includes both parts.
+5. Open **Download** and choose **ZIP** to save the project. (Choose **TAR** if you use
+   that archive format. To start in the app without downloading an archive, use
+   **Open in Design Studio**.)
 
 <FramedImage
   src="/documentation-assets/docs/zoo-design-studio/features/data-management/aquarium/aquarium-gallery.webp"
-  alt="Aquarium CAD Gallery page with public model cards"
-  aspect="2992 / 1784"
+  alt="Featured projects in Zoo Aquarium with Piston and Connecting Rod on the right"
+  aspect="1280 / 720"
   maxHeightPx={460}
 />
-<div style={{textAlign: 'center', marginBottom: '1.5em', fontStyle: 'italic'}}>
-  Aquarium shows public CAD models that can be browsed, opened, and shared
-</div>
 
 ## Public Model Page
 
-An Aquarium model page gives the model a public destination that can be opened in a browser. Use it for examples, demos, tutorials, and models you want other people to inspect or open via a shared link.
+Each model page shows its title, creator, category tags, description, and preview.
+Copy the page address to share the public version. The heart on a project card lets you like
+a project when you're signed in.
+
+### Open a model directly in Zoo Design Studio
+
+1. On the model page, select **Open in Design Studio** beside **Download**.
+   Use the button beside the model title. The link in the site header opens Zoo Design Studio without selecting a model.
+   (On a gallery card, the diagonal arrow opens the model directly.)
+2. Sign in if prompted. If Zoo Design Studio asks where to open the project, choose the browser or your
+   installed desktop app. Wait for the model to appear in **Design**.
+3. Check the project name and expand **Project Files**. Open `main.kcl` to inspect the
+   design. Click a corner of the view cube to see the assembly from a different angle.
+
+To keep a separate editable version, use the ZIP import workflow below. If you only need
+a public link, share the Aquarium page.
+
+### Work from a downloaded ZIP
+
+1. Open Zoo Design Studio and select **Commands**. Search for **Import project**.
+2. Under **Project source**, drag the downloaded ZIP onto the field. Leave the files together
+   so that references to other parts in the project continue to work.
+3. Choose a destination library when prompted. Confirm the import and open the resulting project.
+4. Locate the main file under **Project Files**. Compare the parts in **Modeling** with
+   the Aquarium preview before you start editing.
+
+If the ZIP is unavailable in a folder picker, drop it onto the project source field.
+See [Import a project](/docs/zoo-design-studio/features/data-management/import#import-a-project)
+for a picture of the drop area. To get a STEP or STL file, open the project in Zoo Design Studio and
+[export the model](/docs/zoo-design-studio/features/data-management/export).
+
+### What changes when you edit a model?
+
+The gallery shows a snapshot. Editing your copy leaves the public project as it was.
+Even on a project you published yourself, visitors see the approved version until you
+submit an update and it passes review.
 
 ## Publish a project
-To submit a project for Aquarium review:
-1. Open the project in Zoo Design Studio.
-2. Select `Publish` in the Top Bar.
-3. Enter a title and description.
-4. Select at least one Aquarium category.
-5. Review the Aquarium terms, then select `Submit for review`.
 
-Before publishing, make sure you are signed in, have a username set on your Zoo account, and have a non-empty KCL file without errors open in the project. The `Publish` button is disabled when the current KCL file is empty or has errors.
+Before you begin, sign in and set a username on your Zoo account. Check that you can share
+the project publicly. Zoo Design Studio submits eligible files from the entire project folder,
+including its subfolders. Review the
+[Aquarium Terms of Use](/aquarium-terms-of-use) before submitting.
 
-Publishing requires a project in [Personal Cloud](/docs/zoo-design-studio/features/data-management/cloud-sync). If you publish a Local project, Zoo Design Studio creates a cloud duplicate and keeps the original folder. Later edits to the two projects are independent.
+For this example, use your own [spacer](/docs/zoo-design-studio/point-and-click-tutorials) in **Personal Cloud**. (You can use any project
+you have permission to publish.)
 
-## Resubmitting a project
+1. Open the project in **Design**. Run a nonempty KCL file and resolve any errors.
+2. Select **Publish** in the bar above your work areas.
+3. Enter a **Title** and **Description**. The title also becomes the project title.
+   For the spacer, describe how to adjust the bore and thickness.
+4. Select at least one category. If you choose **Makeathon**, select an additional category too.
+   Check the project and publication details.
+5. If you're just exploring the workflow, stop here. When you're ready for Zoo to review your
+   project for public release, select **Submit for review**. The status changes to **Pending Review**.
 
-If the project has already been submitted, the dialog restores its publication details and shows
-the last submission date. Edit the details and select `Update submission` to send a new version.
-When reviewers request changes, Zoo Design Studio shows their feedback when you open the project; update the project and submit it again to return it to the review queue.
+Publishing uses [Personal Cloud](/docs/zoo-design-studio/features/data-management/cloud-sync).
+When you publish a local project, Zoo Design Studio creates a copy in Personal Cloud and leaves the
+original folder in place. The copies are independent. Open the cloud copy for future gallery updates.
+
+If **Publish** is unavailable, check that the active KCL file has content and runs
+without errors. If you can't submit, check your username, title, description, and category.
 
 ## Submitted Version and Status
 
-An Aquarium submission captures the current version of the project at the time you submit it.
-Edits and cloud saves to the Personal Cloud project do not automatically change the version submitted to Aquarium. Open the Publish dialog and select `Update submission` when you want to submit the current project version for review.
+- **Pending Review** means Zoo has received the submission. Wait for review before sharing a public link.
+- **Published** means the approved version is available in the gallery.
+- **Changes requested** means a reviewer has left feedback. Open the project to read it,
+  make the changes, and resubmit.
+- **Rejected** means the submitted version wasn't accepted for the gallery.
 
-Zoo Design Studio can show these publication statuses:
+## Resubmitting a project
 
-| Status | Meaning |
-| --- | --- |
-| Pending Review | The submitted version is waiting for Aquarium review. |
-| Published | The approved version is publicly available in Aquarium. |
-| Changes requested | A reviewer asked you to revise the project and submit it again. |
-| Rejected | The submitted version was not accepted for Aquarium. |
+1. Open the project in **Personal Cloud** and verify the revision you want to publish.
+2. Select **Publish**. Check the last submission date and the saved publication details.
+3. Edit the details as needed, then select **Update submission**.
 
-Updating a submission returns it to `Pending Review`. Wait for `Published` before sharing it as a
-public Aquarium model.
+The new snapshot returns to **Pending Review**. Further edits in Zoo Design Studio stay in your working
+copy until you submit another update.
 
 ## Remove a project from the Aquarium
 
-The cloud project powers its Aquarium entry. Deleting that cloud project also deletes the public Aquarium entry. Duplicating it into a Local library keeps both the cloud project and its publication; deleting the local duplicate does not remove the original cloud project.
+The gallery entry is tied to the original cloud project. **Deleting that project permanently
+deletes the project and its Aquarium entry.** If you need a copy, [duplicate the project](/docs/zoo-design-studio/features/data-management/project-libraries#duplicate-projects)
+and verify the duplicate before deleting anything. Deleting a local duplicate leaves the cloud
+project and public entry in place.
 
-Keep the editable project in Personal Cloud while you want its Aquarium publication to remain
-available.
+If you want to keep the cloud project and need help removing the public listing,
+[contact Zoo support](/docs/zoo-design-studio/features/technical-support).
 
 ## Terms
 
-Models published to Aquarium are governed by the [Aquarium terms](https://zoo.dev/terms-and-conditions#aquarium-terms-of-use). Review them before publishing models that include proprietary or customer-sensitive geometry.
+Read the [Aquarium Terms of Use](/aquarium-terms-of-use) for the terms that apply to submitted
+models. Keep proprietary and customer-sensitive designs private unless you have permission to publish them.

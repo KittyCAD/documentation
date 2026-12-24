@@ -11,22 +11,47 @@ If you need more than one of the same part, select the model once and set the qu
 ## Example: A hinge with two leaves and a pin
 
 A hinge with two identical leaves and one pin needs three pieces, but only two models.
-Here's one way to organize the files in Zoo Design Studio (ZDS):
+Here's one way to organize the files in Zoo Design Studio:
 
-| Project file | What to do |
-| --- | --- |
-| `main.kcl` | Keep the assembly here so you can check how the hinge fits together. |
-| `leaf.kcl` | Select the leaf and set the quantity to **2**. |
-| `pin.kcl` | Select the pin and set the quantity to **1**. |
-| `dims.kcl` | Keep shared dimensions here so both models can use them. |
-| `drawings/leaf.pdf` | If you have a drawing for the leaf, attach it to the leaf. |
+<div role="region" aria-label="Hinge project files" tabIndex={0} style={{ overflowX: 'auto', margin: '2rem 0' }}>
+  <table style={{ width: '100%', overflowWrap: 'anywhere', tableLayout: 'auto', borderCollapse: 'collapse', textAlign: 'left' }}>
+    <thead>
+      <tr>
+        <th scope="col" style={{ padding: '0.625rem clamp(0.25rem, 1vw, 1rem)', textAlign: 'left' }}>Project file</th>
+        <th scope="col" style={{ padding: '0.625rem clamp(0.25rem, 1vw, 1rem)', textAlign: 'left' }}>What to do</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td style={{ padding: '0.625rem clamp(0.25rem, 1vw, 1rem)', verticalAlign: 'top' }}><code>main.kcl</code></td>
+        <td style={{ padding: '0.625rem clamp(0.25rem, 1vw, 1rem)', verticalAlign: 'top' }}>Keep the assembly here so you can check how the hinge fits together.</td>
+      </tr>
+      <tr>
+        <td style={{ padding: '0.625rem clamp(0.25rem, 1vw, 1rem)', verticalAlign: 'top' }}><code>leaf.kcl</code></td>
+        <td style={{ padding: '0.625rem clamp(0.25rem, 1vw, 1rem)', verticalAlign: 'top' }}>Select the leaf and set the quantity to <strong>2</strong>.</td>
+      </tr>
+      <tr>
+        <td style={{ padding: '0.625rem clamp(0.25rem, 1vw, 1rem)', verticalAlign: 'top' }}><code>pin.kcl</code></td>
+        <td style={{ padding: '0.625rem clamp(0.25rem, 1vw, 1rem)', verticalAlign: 'top' }}>Select the pin and set the quantity to <strong>1</strong>.</td>
+      </tr>
+      <tr>
+        <td style={{ padding: '0.625rem clamp(0.25rem, 1vw, 1rem)', verticalAlign: 'top' }}><code>dims.kcl</code></td>
+        <td style={{ padding: '0.625rem clamp(0.25rem, 1vw, 1rem)', verticalAlign: 'top' }}>Keep shared dimensions here so both models can use them.</td>
+      </tr>
+      <tr>
+        <td style={{ padding: '0.625rem clamp(0.25rem, 1vw, 1rem)', verticalAlign: 'top' }}><code>drawings/leaf.pdf</code></td>
+        <td style={{ padding: '0.625rem clamp(0.25rem, 1vw, 1rem)', verticalAlign: 'top' }}>If you have a drawing for the leaf, attach it to the leaf.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
 
 You can use your own filenames.
 If `main.kcl` already makes just the part you need, go ahead and select it.
 
 ## Fix multiple solid bodies in a KCL file
 
-If Studio says **“main.kcl contains multiple solid bodies”**, the selected file builds more than one solid.
+If Zoo Design Studio says **“main.kcl contains multiple solid bodies”**, the selected file builds more than one solid.
 Hidden bodies still count.
 You can still request one quote for all the parts.
 [Ask Zookeeper to help you separate them](#prepare-a-manufacturing-quote-with-zookeeper) or follow the steps below.
@@ -70,33 +95,35 @@ Include the thread callout, depth, and material if you know them.
 ## Prepare a manufacturing quote with Zookeeper
 
 [Zookeeper](/docs/zoo-design-studio/zookeeper) can help you split an assembly into individual parts while keeping your assembly working.
-Open your project in ZDS and try asking:
+Open your project in Zoo Design Studio and try asking:
 
-> Studio says main.kcl contains multiple solid bodies.
+> Zoo Design Studio says main.kcl contains multiple solid bodies.
 > I need two identical hinge leaves and one pin.
 > Can you check my project and show me how you'd split it into one model per part?
 > Keep the assembly and shared dimensions working.
 > Ask before editing, then check each file and tell me what to select and which quantities to use.
 
 Look over the parts Zookeeper suggests and follow up on any checks it couldn't complete.
-When you [request a quote from ZDS](/docs/manufacturing/requesting-a-quote/zds), choose all the parts from one project.
+When you [request a quote from Zoo Design Studio](/docs/manufacturing/requesting-a-quote/zds), choose all the parts from one project.
 You can save between selections.
 Save again before submitting so any changes to shared geometry or dimensions are included.
 
-## Prepare STEP files for Studio
+<span id="prepare-step-files-for-studio" />
+
+## Prepare STEP files for Zoo Design Studio
 
 [Add the finished STEP or STP file to your project](/docs/zoo-design-studio/features/data-management/import/step) and preview it in **Design**.
 In **Manufacture**, select the file directly from **Project Files** when you add a part.
 For example, if a supplier gives you a finished `pin.stp`, you can select it alongside `leaf.kcl` for the hinge.
 Set the pin quantity to **1** and the leaf quantity to **2**.
 
-Studio can't quote a KCL model that imports STEP geometry.
+Zoo Design Studio can't quote a KCL model that imports STEP geometry.
 For example, scaling an imported bracket in KCL leaves the dimensions in the original STEP unchanged.
 [Export the finished part as a new STEP file](/docs/zoo-design-studio/features/data-management/export), check its dimensions, then add that export to your project and select it.
 
 ## Prepare STEP files for the web portal
 
-You can [upload a finished STEP or STP file](https://zoo.dev/manufacturing/portal) without importing it into ZDS.
+You can [upload a finished STEP or STP file](https://zoo.dev/manufacturing/portal) without importing it into Zoo Design Studio.
 
 For the hinge, export one leaf and one pin.
 Open each file to check its size and shape, then [upload both models together](/docs/manufacturing/requesting-a-quote/web-portal).

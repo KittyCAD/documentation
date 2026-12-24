@@ -10,46 +10,53 @@ the KCL source.
 
 ## Open Measure
 
-Click the ruler icon in the lower-right status bar to open Measure. Zoo Design Studio enters measure
+Click the ruler icon in the status bar at the bottom of Modeling to open Measure. Zoo Design Studio enters measure
 mode and shows a Measure panel in the Modeling Area.
 
 <FramedImage
     src="/documentation-assets/docs/zoo-design-studio/features/3d-design/geometric-analysis/measure-tool-status-bar.webp"
-    alt="Measure tool button in the lower-right status bar"
-    aspect="2550 / 1408"
-    maxHeightPx={520}
+    alt="Measure tool button in the status bar at the bottom of Modeling"
+    aspect="363 / 200"
+    maxWidthPx={310}
 />
 <div style={{textAlign: 'center', marginBottom: '1.5em', fontStyle: 'italic'}}>
-    Open Measure from the ruler icon in the lower-right status bar
+    Open Measure from the ruler icon in the status bar at the bottom of Modeling
 </div>
 
 ## Measure Edge Length
 
-With Measure open, select an edge in the scene. The selected edge is highlighted, and the Measure
-panel shows its length in the current project units. Measure supports both straight edges and curved
-edges such as arcs.
+With **Measure** open, select one edge in **Modeling**. Check that only the edge you want
+is highlighted. Read the length and units in the **Measure** panel. On a curved edge, the length
+follows the arc. The screenshots below show where to click.
 
 <FramedImage
-    src="/documentation-assets/docs/zoo-design-studio/features/3d-design/geometric-analysis/measure-straight-edge.webp"
-    alt="Measure panel showing the length of a selected straight edge"
-    aspect="2550 / 1408"
-    maxHeightPx={520}
+  src="/documentation-assets/docs/zoo-design-studio/features/3d-design/geometric-analysis/measure-straight-edge.webp"
+  alt="Straight edge on the left highlighted in amber on the top face"
+  aspect="1250 / 1032"
+  maxHeightPx={446}
 />
 <div style={{textAlign: 'center', marginBottom: '1.5em', fontStyle: 'italic'}}>
-    Example: Measuring the length of a straight edge
+    Select the straight edge along the left side of the top face.
 </div>
 
 <FramedImage
-    src="/documentation-assets/docs/zoo-design-studio/features/3d-design/geometric-analysis/measure-arc-edge.webp"
-    alt="Measure panel showing the length of a selected curved edge"
-    aspect="2550 / 1408"
-    maxHeightPx={520}
+  src="/documentation-assets/docs/zoo-design-studio/features/3d-design/geometric-analysis/measure-arc-edge.webp"
+  alt="Curved edge at the rounded end highlighted in amber on the top face"
+  aspect="1250 / 1032"
+  maxHeightPx={446}
 />
 <div style={{textAlign: 'center', marginBottom: '1.5em', fontStyle: 'italic'}}>
-    Example: Measuring the length of an arc or curved edge
+    Select the arc around the rounded end of the same face.
 </div>
 
 ## Current Support
 
-Measure currently supports edge length. Support for radius, diameter, area, and volume measurements
-will be added later.
+Measure reports edge length. To check the diameter of a sketched circle, open the sketch
+and inspect its [diameter dimension](/docs/zoo-design-studio/getting-started#set-the-diameter).
+
+### If you see a highlight but no length
+
+A highlight shows which edge you selected. Wait for a number and unit in the panel before
+recording a measurement. If you see **Unable to resolve the selected edge for measurement**,
+clear the selection, rotate the part, and try the edge again. If the message persists, check
+the source sketch or original CAD file for the dimension.

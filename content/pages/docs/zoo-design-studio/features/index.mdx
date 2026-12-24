@@ -1,75 +1,128 @@
 ---
 title: Features
-excerpt: Product-area documentation for Zoo Design Studio features.
+excerpt: Find a workspace, modeling tool, Zookeeper workflow, or way to share a project in Zoo Design Studio.
 sidebarPosition: 4
 ---
 
-This section is the main reference map for Zoo Design Studio. Use it to find product areas,
-workspace surfaces, modeling tools, project workflows, and support information without having to
-guess which part of the docs tree holds a specific topic.
+A **workspace** groups the tools for a task. An **area** is one part of that workspace,
+such as the model view or the editor. To see how they work together, open the
+[disk you made in Getting Started](/docs/zoo-design-studio/getting-started#from-2d-to-3d).
+
+## Edit a feature
+
+The disk starts at 5 mm thick. In the video, we change it to 8 mm and check the KCL
+that Zoo Design Studio writes for us. Keep **Modeling** and the **Feature Tree** in view.
+
+<div className="mx-auto w-full max-w-[800px]">
+  <video
+    aria-label="Trace a change from the Feature Tree to KCL"
+    controls
+    playsInline
+    preload="metadata"
+    poster="/documentation-assets/docs/zoo-design-studio/features/feature-history.webp"
+    className="w-full aspect-video"
+  >
+    <source src="/documentation-assets/docs/zoo-design-studio/features/feature-history.mp4" type="video/mp4" />
+  </video>
+</div>
+
+1. Find `extrude001` in the **Feature Tree**. Double-click its name to reopen
+   the **Extrude** dialog. (For your own part, choose the extrusion that controls its thickness.)
+2. Replace **Length** with `8` and select **Submit**. The disk gets thicker. Its diameter
+   stays at 40 mm.
+3. Select the `</>` icon to expand **Text Editor**. Locate the line containing `extrude(`.
+   In the video it ends with `length = 8`. (If you see a parameter name, look for the line
+   that assigns a value to that name.)
+4. Select **Undo** in the workspace bar. The disk returns to 5 mm and its code changes too.
+5. Select **Redo** to restore 8 mm. (To keep the original thickness, stop after Undo.)
+
+If a different operation opens, choose **Cancel** and check the name in the Feature Tree.
+A sketch controls the circle's size. The extrusion controls how far that circle extends.
+
+## Explore an assembly
+
+In the brake example below, the **Feature Tree** lists the steps behind the slotted rotor
+and caliper. Select an operation to find its source in the editor. Open **Bodies** to
+select the finished solids or hide one to see behind it.
 
 <FramedImage
   src="/documentation-assets/docs/zoo-design-studio/features/overview.webp"
-  alt="Zoo Design Studio features overview"
+  alt="The Feature Tree beside a slotted brake rotor and red caliper in the Modeling area"
   aspect="3182 / 1604"
   maxHeightPx={460}
 />
 
-## How to Use This Section
+## Choose a workspace
 
-- If you are new to Zoo Design Studio, start with [Getting Started](/docs/zoo-design-studio/getting-started) first, then come back here as a reference index.
-- If you are looking for modeling operations and CAD workflows, start with [3D Design](/docs/zoo-design-studio/features/3d-design).
-- If you are looking for interface surfaces, panes, and controls inside the app, go to [Workspace](/docs/zoo-design-studio/features/workspace).
-- If you are looking for project, import, export, or version-control workflows, go to [Data Management](/docs/zoo-design-studio/features/data-management).
-- If you are looking for AI-assisted workflows, start with [ML / AI](/docs/zoo-design-studio/features/ml-ai), then continue into [Zookeeper](/docs/zoo-design-studio/zookeeper).
-- If you are looking for downstream analysis workflows, go to [Simulation](/docs/zoo-design-studio/features/simulation).
+In a project tab, select the current workspace name to switch tasks.
+
+- **Design** brings together sketching, solid modeling, the Feature Tree, Text Editor, and Zookeeper.
+- **Manufacture** lets you [try preparing a quote](/docs/zoo-design-studio/getting-started#manufacturing-workspace) or [request one](/docs/manufacturing).
+- **Interface** lets you [explore the API reference](/docs/zoo-design-studio/getting-started#interface-workspace), tokens, usage, analytics, and integrations.
+
+Select **+** beside the tabs to open **Home** and find a project, library, or chat.
+For account details and billing, use **Account**.
+
+In the [workspace video](/docs/zoo-design-studio/getting-started#make-more-room-for-the-model), we use **Arrange**
+to move the area labeled **Code** below the **Feature Tree**. (Try placing them side by side to compare an
+operation with its KCL.) The [workspace guide](/docs/zoo-design-studio/features/workspace)
+shows how to add, move, and resize areas.
 
 ## Product Areas
 
 ### 3D Design
 
-[3D Design](/docs/zoo-design-studio/features/3d-design) covers the core CAD workflow in Zoo Design
-Studio, including sketching, parametric modeling, assemblies, solid modeling, surface modeling,
-transforms, and construction geometry.
+Start with a [sketch](/docs/zoo-design-studio/features/3d-design/parametric-modeling/sketching).
+Turn a closed region into a [solid](/docs/zoo-design-studio/features/3d-design/parametric-modeling/solid-modeling/create-solids),
+work with [surfaces](/docs/zoo-design-studio/features/3d-design/parametric-modeling/surface-modeling),
+or [assemble parts](/docs/zoo-design-studio/features/3d-design/assemblies).
+For a guided project, [build a spacer](/docs/zoo-design-studio/point-and-click-tutorials).
 
 ### ML / AI
 
-[ML / AI](/docs/zoo-design-studio/features/ml-ai) covers how AI-assisted work fits into the product.
-From there, continue into [Zookeeper](/docs/zoo-design-studio/zookeeper) for the full agent guide.
-
-### Documentation
-
-[Documentation](/docs/zoo-design-studio/features/documentation) covers model-based definition topics
-that live with the 3D model, including GD&T annotations currently supported in the app.
-
-### Zoo Manufacturing
-
-Learn how to [prepare your parts with Zookeeper](/docs/manufacturing/preparing-parts) and [request a quote from Zoo Manufacturing](/docs/manufacturing) in Studio or on the web.
-
-### Simulation
-
-[Simulation](/docs/zoo-design-studio/features/simulation) covers workflows that move Zoo Design
-Studio models into downstream analysis tools while preserving parametric source geometry.
+[Ask Zookeeper](/docs/zoo-design-studio/zookeeper) to change dimensions, explain a model, or
+work from a selected edge. The [AI tools guide](/docs/zoo-design-studio/features/ml-ai)
+covers visual markups, follow-up prompts, and project instructions.
 
 ### Data Management
 
-[Data Management](/docs/zoo-design-studio/features/data-management) covers project storage, project
-libraries, cloud storage, import and export workflows, default project folders, and code-based
-version-control workflows.
+Use [project libraries](/docs/zoo-design-studio/features/data-management/project-libraries)
+to organize files. [Import](/docs/zoo-design-studio/features/data-management/import) a part,
+[export](/docs/zoo-design-studio/features/data-management/export) geometry, or
+[submit a project to Aquarium](/docs/zoo-design-studio/features/data-management/aquarium).
+See [Data Management](/docs/zoo-design-studio/features/data-management) for storage and version control.
 
-### Technical Support
+### Documentation
 
-[Technical Support](/docs/zoo-design-studio/features/technical-support) points to the main support
-channels for Design Studio users, including community and direct support paths.
+Add [dimensions, datums, and geometric tolerances](/docs/zoo-design-studio/features/documentation)
+directly to a 3D model.
 
-### System Requirements
+### Zoo Manufacturing
 
-[System Requirements](/docs/zoo-design-studio/features/system-requirements) covers supported
-platforms, including Windows, macOS, Linux, and the browser version, along with current platform
-differences.
+[Prepare a part](/docs/manufacturing/preparing-parts) and
+[request a quote](/docs/manufacturing) from Zoo Design Studio or the web.
+
+### Simulation
+
+[Run a simulation with Zookeeper](/docs/zoo-design-studio/zookeeper#run-a-simulation) from
+your project. Describe the load and support, review the proposed setup and credit notice, then
+choose whether to proceed. The [Simulation guide](/docs/zoo-design-studio/features/simulation)
+explains the approval card, results, and Synera integration.
 
 ### Workspace
 
-[Workspace](/docs/zoo-design-studio/features/workspace) documents the main surfaces inside the app,
-including the Scene, Toolbar, Feature Tree, Code Editor, File Explorer, AI Chat, Top Bar, Status
-Bar, and Settings.
+Find the [modeling toolbar](/docs/zoo-design-studio/features/workspace/modeling-area/toolbar),
+[view controls](/docs/zoo-design-studio/features/workspace/modeling-area/view-controls),
+[project files](/docs/zoo-design-studio/features/workspace/file-explorer),
+[commands](/docs/zoo-design-studio/features/workspace/command-bar), and
+[settings](/docs/zoo-design-studio/features/workspace/settings).
+
+### System Requirements
+
+[Compare the browser and desktop apps](/docs/zoo-design-studio/features/system-requirements)
+and check operating system support.
+
+### Technical Support
+
+[Get help with Zoo Design Studio](/docs/zoo-design-studio/features/technical-support).
+Include the steps that led to the issue and what you expected to see.

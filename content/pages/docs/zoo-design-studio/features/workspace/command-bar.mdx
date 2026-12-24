@@ -1,23 +1,28 @@
 ---
 title: Command Bar
-excerpt: Access Zoo Design Studio commands through the Command Bar interface.
+excerpt: Search for a tool, start a project, and fill in modeling dialogs in Zoo Design Studio.
 sidebarPosition: 8
 ---
 
-The Command Bar provides centralized keyboard-driven access to all Zoo Design Studio operations, settings, and navigation commands. Use the Command Bar to quickly invoke modeling operations, adjust preferences, manage projects, and execute workflows without navigating through menus or toolbars.
-
-## Overview
-
-The Command Bar (also called the Command Palette) is a searchable interface for discovering and executing commands. Access it via:
-- **Keyboard shortcut:** The primary, fastest method
-- **Menu:** View → Show All Commands
-- **Search:** Type command name, description, or related keyword
-
-The Command Bar displays available commands with descriptions, required parameters, and keyboard shortcuts (if assigned). Commands are organized by category and can be filtered by typing.
+Use **Commands** to find a modeling tool, change a setting, or manage projects.
+The available commands depend on what you have open.
 
 ## Opening the Command Bar
 
-Launch the Command Bar using the platform-specific keyboard shortcut or through the menu system. Once open, begin typing to search and filter available commands.
+1. Select **Commands** in the top bar. (Press **Cmd+K** on Mac or **Ctrl+K** on Windows and Linux
+   to open it from the keyboard.)
+2. Type `project` to see matching commands. In the example below, **Import project** opens a
+   project from a folder or ZIP. (For a new blank project, select **Create project**.)
+3. Choose the result and review the inputs. Press **Esc** to leave without making changes.
+
+Modeling commands like **Extrude** open [modeling dialogs](#modeling-dialogs) beside the viewport.
+
+<FramedImage
+  src="/documentation-assets/docs/zoo-design-studio/features/workspace/commands-projects.webp"
+  alt="Search results distinguish Import project from Move project and Create cloud library"
+  aspect="576 / 255"
+  maxWidthPx={480}
+/>
 
 ## Command Categories
 
@@ -44,7 +49,7 @@ Settings commands control application preferences, display options, and modeling
 - **Settings · modeling · minor grids per major:** Number of minor divisions per major grid
 - **Settings · modeling · snap to grid:** Enable cursor snapping for sketch operations
 - **Settings · modeling · snaps per minor:** Snap point density between minor grid lines
-- **Settings · text editor · text wrapping:** Enable/disable text wrapping in code editor
+- **Settings · text editor · text wrapping:** Turn line wrapping on or off in Text Editor
 - **Settings · text editor · blinking cursor:** Control cursor blink behavior
 - **Settings · projects · default project name:** Template name for new projects
 - **Settings · command bar · include settings:** Show settings in Command Bar results
@@ -53,7 +58,7 @@ Settings commands control application preferences, display options, and modeling
 
 **Log out:** Terminate current session and return to login screen.
 
-**Reload app:** Force complete application reload (Scene, Features, Code Editor).
+**Reload app:** Reload the app, including Modeling, the Feature Tree, and Text Editor.
 
 ### Project Management Commands
 
@@ -115,7 +120,7 @@ Parameters:
 
 **Named View:** Create a camera and visibility preset in KCL 3.0 or later. Apply, edit, or remove it from the [Views pane](/docs/zoo-design-studio/features/workspace/named-views).
 
-The legacy commands below are **deprecated**. Use **Named View** for new views; the legacy commands
+The legacy commands below are **deprecated**. Use **Named View** for new views. The legacy commands
 remain available for camera presets stored in `project.toml`.
 
 **Create named view (Legacy):** Save the current camera configuration in `project.toml`.
@@ -128,7 +133,8 @@ remain available for camera presets stored in `project.toml`.
 
 **Go to Home:** Return to project browser.
 
-**Go to Settings:** Open settings interface.
+**Go to Settings** opens your preferences. For example, select **User** → **Zookeeper**
+to review [Simulation permissions](/docs/zoo-design-studio/zookeeper#before-you-send-the-request).
 
 **Go to Telemetry:** View application metrics and diagnostics.
 
@@ -140,7 +146,7 @@ remain available for camera presets stored in `project.toml`.
 
 **Import:** Import from project file (STEP, GLB, FBX, KCL) with local variable binding.
 
-**Format Code:** Apply standard formatting to KCL code editor content.
+**Format Code:** Format the KCL in Text Editor.
 
 **Create parameter:** Define named constant variable for parametric modeling.
 
@@ -273,64 +279,51 @@ Type any part of a command name, description, or parameter to filter results:
 
 ### Command Execution Workflow
 
-1. **Open Command Bar** (keyboard shortcut recommended)
-2. **Type search term** to filter commands
-3. **Select command** from filtered list
-4. **Enter parameters** in the modeling dialog or the command's palette prompts.
-5. **Confirm execution** with **Submit** in a modeling dialog, or Enter/Return in palette prompts.
+To practice with an existing sketch, use the circle from [Getting Started](/docs/zoo-design-studio/getting-started#sketch-basics).
+
+1. Select the region inside the circle.
+2. Open **Commands**, type `Extrude`, and select the matching result.
+3. Check for **1 region** under **Profiles** and set **Length** to 5 mm.
+4. Select **Submit**. (Choose **Cancel** to leave the sketch unchanged.)
 
 ### Modeling Dialogs
 
 Modeling commands such as Extrude, Revolve, Fillet, Boolean operations, and transforms open a dialog
-beside the Scene. The toolbar and Command Bar open the same dialog.
+beside the model. The toolbar and Command Bar open the same dialog.
 
-<div className="mx-auto w-full max-w-[800px]">
-    <div className="relative w-full aspect-video">
-        <iframe
-            src="https://www.youtube.com/embed/Awkzdxk1vc8"
-            title="How to Use Modeling Dialogs in Zoo Design Studio"
-            allowFullScreen
-            className="absolute inset-0 h-full w-full border-0"
-        />
-    </div>
-</div>
-
-- Click a selection field, then pick the geometry in the Scene, Code Editor, or Feature Tree.
+- Click a selection field, then pick the geometry in Modeling, Text Editor, or the Feature Tree.
   Switching selection fields keeps the geometry already chosen for the other fields.
 - When creating an operation, use the trash icon beside a selection to remove it.
 - Edit parameter fields directly. Leave an optional field blank to use its default behavior.
 - Expand **Advanced** for additional options when the command provides them.
 - Click **?** beside an argument to open its documentation.
 - Drag the dialog by its header if it covers geometry you need to select.
-- Use the Bodies pane or Feature Tree to show or hide geometry as needed while the dialog is open.
+- Use Bodies or the Feature Tree to show or hide geometry as needed while the dialog is open.
 - Click **Submit** to apply the operation, or **Cancel** or Esc to discard the draft.
 - If a validation error appears at the bottom, correct the arguments and submit again. Your draft
   is preserved.
 
 Double-click a supported operation in the Feature Tree to reopen its dialog. Existing geometry
-selections are read-only during an edit; change those references in KCL when needed, or delete the
+selections are read-only during an edit. Change those references in KCL when needed, or delete the
 operation and recreate it.
 
 Commands such as settings, project management, Import, and Export continue to use palette prompts.
 
 ### Recent Commands
 
-The Command Bar remembers recently-used commands and prioritizes them in search results, enabling rapid repetition of common workflows.
+Commands you used recently appear near the top of the search results.
 
 ### Keyboard Navigation
 
-Navigate the Command Bar entirely from the keyboard:
-- **↑ / ↓ arrows:** Select command from list
-- **Enter:** Execute selected command or confirm parameter
-- **Esc:** Cancel Command Bar or parameter entry
-- **Tab:** Auto-complete command name (when unique match)
+| Key | What it does |
+| --- | --- |
+| **↑** and **↓** | Move between results. |
+| **Enter** | Choose a command or confirm the current field. |
+| **Esc** | Leave a field or close the Command Bar. |
+| **Tab** | Complete the command name when there's one match. |
 
 ## Command Bar vs Menu vs Toolbar
 
-| Access Method | Best For | Advantages |
-|---------------|----------|------------|
-| **Command Bar** | Power users, keyboard workflows | Fastest access, searchable, discoverable |
-| **Menu** | Infrequent operations, browsing | Organized by category, visible structure |
-| **Toolbar** | Visual users, common modeling actions | Discoverable, mouse-friendly, always nearby |
-
-For maximum productivity, learn Command Bar keyboard shortcuts for frequently-used operations. This eliminates UI navigation overhead and enables uninterrupted design flow.
+If you know the tool name, find it in **Commands**. To see related tools, open a menu.
+For a tool you use often, look for its icon in the **Modeling** toolbar. For example,
+selecting **Extrude** in the toolbar opens the same dialog as searching for it in **Commands**.

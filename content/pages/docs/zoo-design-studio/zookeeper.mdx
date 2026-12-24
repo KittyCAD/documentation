@@ -1,281 +1,384 @@
 ---
 title: Zookeeper
-excerpt: Zookeeper user guide
+excerpt: Build a part, edit a dimension and run a structural simulation with Zookeeper in Zoo Design Studio. Review the setup before spending credits.
 sidebarPosition: 3
 ---
 
-## Zookeeper, an AI Agent for CAD
+Zookeeper is the CAD agent in Zoo Design Studio. Ask it to [change a dimension](#change-one-dimension),
+[run a simulation](#run-a-simulation), or [build a new part](#make-a-spacer) from a description.
+When Zookeeper edits a model, it changes the project's KCL files.
+You can keep editing the same part in **Modeling**, the **Feature Tree**, or **Text Editor**.
 
-Modern CAD work is full of repetition. Engineers redraw the same patterns, rebuild similar features, and make small, mechanical changes over and over—spending time on low-value execution instead of higher-value design decisions.
+Already have a model? [Watch Zookeeper run a structural study](#run-the-disk-study)
+or [learn to read the results](/docs/zoo-design-studio/features/simulation#inspect-a-completed-run).
 
-At Zoo, we’re building **Zookeeper**: an ML-powered agent that uses LLMs to generate and modify CAD models.
+Working in ChatGPT, Codex, Claude or Grok? [Connect Zoo MCP](/docs/developer-tools/mcp) to create and measure a part there.
+For the structural simulation below, open Zookeeper in Zoo Design Studio.
 
-![Image](/documentation-assets/pages/zookeeper/zookeeper-doc-1.png)
+## Start a chat
 
-LLMs need clear, human-readable code to work well. To have your own code, you need your own kernel. Zoo built both—a readable CAD [language](https://zoo.dev/research/introducing-kcl) and a custom 3D [kernel](https://zoo.dev/research/zoo-cad-engine-overview)—which is why Zookeeper works so well with LLMs. Most other CAD systems rely on legacy kernels with opaque representations that LLMs struggle to work with.
+1. Open the [Disk project](/docs/zoo-design-studio/getting-started#from-2d-to-3d)
+   in **Design**. (To start without a model, [make a spacer](#make-a-spacer) in a blank project.)
+2. Expand **Zookeeper** using the sparkle icon. You can also open an area's menu and choose
+   **Zookeeper**. Check that the name above the message box matches the project you want to edit.
+3. For a first question, type the prompt below and select **Send**, the up arrow.
+   (The video starts with an edit. You can skip this question if you already know the part.)
 
-Zookeeper works alongside existing CAD tools rather than replacing them.
+> Which operation controls this disk's thickness? Explain it without changing any files.
 
-## The Agent at a Glance
+<img
+  src="/documentation-assets/pages/zookeeper/zookeeper-doc-1.png"
+  alt="Hello, I’m Zookeeper. Describe a part and I’ll model it. You can edit it directly in CAD."
+  width="395"
+  style={{ display: "block", width: "100%", maxWidth: "395px", height: "auto", margin: "1.5rem auto", borderRadius: "10px" }}
+/>
 
-By combining LLM-based reasoning, conversation, full model context, and selection awareness, Zookeeper supports a range of workflows:
+For a separate conversation, use **New chat**. Choose the current project to work on its files,
+or **In a new project** to open a new Design tab. Chats in the same project share the same files.
+[Duplicate the project](/docs/zoo-design-studio/features/data-management/project-libraries#duplicate-projects)
+before exploring a variation you want to keep separate.
 
-- Reasoning about design intent through conversation  
-- Direct creation and modification of CAD geometry  
-- Access to model-derived information  
-- Awareness of selections and context  
+## Change one dimension
 
-This lets you move from intent to execution, and from execution to evaluation—using the same system throughout.
+This video starts with the [8 mm disk](/docs/zoo-design-studio/features#edit-a-feature).
+You can use the 5 mm disk from Getting Started too. Both should end at 12 mm thick.
+The recording skips the wait while Zookeeper works.
 
-## Conversation as a Design Interface
+<div className="mx-auto w-full max-w-[800px]">
+  <video
+    aria-label="Ask Zookeeper to edit one dimension"
+    controls
+    playsInline
+    preload="metadata"
+    poster="/documentation-assets/docs/zoo-design-studio/zookeeper/edit-with-zookeeper.webp"
+    className="w-full aspect-video"
+  >
+    <source src="/documentation-assets/docs/zoo-design-studio/zookeeper/edit-with-zookeeper.mp4" type="video/mp4" />
+  </video>
+</div>
 
-Conversation is not just chat—it’s a way to scope, reason about, and coordinate design work before and during modeling.
+1. Open **Zookeeper** and confirm that **Disk** appears above the prompt.
+2. Enter the request below. The first sentence gives a target value. The second tells
+   Zookeeper which dimensions and position to preserve.
+3. Select **Send**. Wait for the response and the updated model. You can open **View activity**
+   to see progress. (For a different result, try another positive thickness.)
+4. Read the summary. In our example, Zookeeper reports a 12 mm thickness and a 40 mm diameter.
+   Tilt the disk with the view cube so you can see the side wall.
 
-In Zookeeper, conversation can be used for a wide range of design-adjacent tasks:
+> Set the disk thickness to 12 mm. Keep the 40 mm diameter and center fixed.
 
-- Acting as a domain expert across CAD, manufacturing, and engineering requirements
-- Scoping work before any geometry is created  
-- Guiding users step by step through a design or modification  
-- Reviewing and approving designs  
-- Reusing and adapting existing designs  
-- Generating summaries of design changes for collaborators
-- Generating work-order drafts for subcontractors
-- Understanding assemblies end-to-end
-- Creating and managing design variants  
+The recording uses **Pro**. Your account may show different [reasoning options](#agent-modes).
+You can follow the steps with an available mode.
 
-The value here is coordination. Conversation captures intent explicitly, instead of forcing it to be inferred later from geometry alone.
+## Check the edit
 
-![Image](/documentation-assets/pages/zookeeper/zookeeper-doc-2.png)
+<div className="mx-auto w-full max-w-[800px]">
+  <video
+    aria-label="Check a Zookeeper edit in KCL"
+    controls
+    playsInline
+    preload="metadata"
+    poster="/documentation-assets/docs/zoo-design-studio/zookeeper/check-the-edit.webp"
+    className="w-full aspect-video"
+  >
+    <source src="/documentation-assets/docs/zoo-design-studio/zookeeper/check-the-edit.mp4" type="video/mp4" />
+  </video>
+</div>
 
-In traditional workflows, much of this context is lost—buried in meeting notes, emails, or institutional memory. By treating conversation as a first-class interface, we can keep intent close to the geometry it informs.
+1. Read the dimensions in the answer. Collapse **Zookeeper** using the minus button.
+   (Leave it open if you have room for both areas.)
+2. Expand **Text Editor** with the `</>` icon. Select `main.kcl` in **Project Files**.
+3. In the sketch, find `diameter` and check for `40mm`. Below the sketch, look for
+   `diskThickness = 12mm`. In this example, the extrusion uses that parameter.
+4. Check how the model is positioned. Our original disk ran from 0 to 8 mm along the Z axis.
+   Keeping its center at 4 mm means adding 2 mm on each side. A different starting thickness
+   gives a different center.
 
-## Turning Intent into Geometry
+Zookeeper may choose different parameter names or put the value directly in `extrude`.
+Follow the `length` argument to its value. If the answer and the model differ, describe the
+discrepancy in the same chat. If **Undo** is available after the request, check the model
+after stepping back. **Redo** reapplies the last change you undid.
+[See how to check the result](/docs/zoo-design-studio/features/ml-ai/revertible-ai-changes).
 
-Conversation alone does not make a part.
+## Run a simulation
 
-Zookeeper creates and edits real, parametric CAD geometry through **incremental, structured natural language commands**.
+How much would this disk move if you held the bottom still and pressed down on the top?
+You can ask **Zookeeper** to set up and run a **static structural simulation** in the same
+chat. A static study models a steady load. For this example, you'll review the setup and
+stop before the calculation starts.
 
-Instead of relying on one-shot descriptions of an entire model, designs are built up step by step. Features are created, dimensions are adjusted, and constraints are refined iteratively—mirroring how engineers actually work in CAD.
+### Before you send the request
 
-![Image](/documentation-assets/pages/zookeeper/zookeeper-doc-3.jpeg)
+A simulation uses credits. Check that your account has simulation access before you start.
+The **Pro** control in the prompt box sets reasoning effort. Selecting it does not change your plan.
 
-This process produces real models with a full feature tree and editable parameters, so designs can be inspected, modified, and extended just like hand-built CAD.
+Open **Commands**, search for **Go to Settings**, and choose **User** → **Zookeeper**.
+Check that **Simulation permissions** says **Ask every time**. If it's set to **Always Allow**,
+a run can start without showing the card. This setting applies across projects and devices.
 
-You set intent and constraints; Zookeeper handles the repetitive, low-level edits. It can also generate parametric variants on demand to compare options.
+<FramedImage
+  src="/documentation-assets/docs/zoo-design-studio/zookeeper/simulation-permissions.jpg"
+  alt="Zookeeper settings with Simulation permissions set to Ask every time"
+  aspect="724 / 116"
+  maxWidthPx={632}
+/>
 
-### Keep project preferences with the project
+### Describe the test
 
-Follow-up prompts are best for instructions that apply to the current task. For conventions that
-should apply every time Zookeeper works in a project, add an `AGENTS.md` file. Project instructions
-can define defaults such as units, naming, comments, manufacturing assumptions, or when Zookeeper
-should use custom KCL functions.
+<div className="mx-auto w-full max-w-[800px]">
+  <video
+    aria-label="Set up a structural simulation and review it in Zookeeper"
+    controls
+    playsInline
+    preload="metadata"
+    poster="/documentation-assets/docs/zoo-design-studio/zookeeper/simulation-setup.webp"
+    className="w-full aspect-video"
+  >
+    <source src="/documentation-assets/docs/zoo-design-studio/zookeeper/simulation-setup.mp4" type="video/mp4" />
+  </video>
+</div>
 
-Zookeeper also keeps its own working documents in the project, as Markdown files it creates and
-updates on its own judgment to track decisions, task state, and context. `AGENTS.md` it leaves to
-you.
+1. Return to **Design** and expand **Zookeeper**. Look for **Disk** above the prompt.
+   The video uses the 12 mm disk from the previous edit. (You can also practice with
+   the [original disk](/docs/zoo-design-studio/getting-started#from-2d-to-3d).)
+2. Enter the prompt below. The **support** is the face that stays still. The **load**
+   is the force pushing on the opposite face. Here, 10 newtons is the total force
+   spread over the whole top face.
+3. Select **Send**. If Zookeeper asks a question, answer it in the same chat. You can
+   open **View activity** while you wait. The video skips the wait.
 
-See [Project Instructions](/docs/zoo-design-studio/features/ml-ai/project-instructions) for the file
-format, examples, precedence rules, and the documents Zookeeper maintains itself.
+> Set up a static structural simulation of this disk. Fix the bottom face. Apply a total force of 10 N straight down (−Z), spread across the top face. Use aluminum 6061-T6. Show the run approval card so I can review the setup. Do not run without my approval.
 
-### Choose reuse or point-and-click sketch editing
+### Review the proposed run
 
-Zookeeper keeps sketches at the top level by default because Zoo Design Studio's point-and-click
-tools cannot currently edit sketches inside custom KCL function bodies. Ask for custom functions,
-or set that preference in `AGENTS.md`, when reusable parameterized features matter more than
-point-and-click access to their internal sketches.
+Look for **Run this simulation?** in the conversation. Read the card before you decide.
+The card describes the calculation Zookeeper wants to run. Results appear after a run finishes.
 
-For KCL details, see [Functions](/docs/kcl-lang/functions), the
-[solver module](/docs/kcl-std/modules/std-solver), and
-[`region`](/docs/kcl-std/functions/std-sketch-region).
+<FramedImage
+  src="/documentation-assets/docs/zoo-design-studio/zookeeper/disk-simulation-review.jpg"
+  alt="Disk proposal with a negative 10 N Z force on topFace, a fixed bottomFace, aluminum 6061-T6 and a 2 mm mesh. The credit cost is unknown."
+  aspect="518 / 270"
+  maxWidthPx={464}
+/>
 
-## Model-Aware Tools
+- **Check the part.** For this disk, the source is `main.kcl` and the material is
+  **Aluminum 6061-T6**.
+- **Check the faces and direction.** Here `bottomFace` is fixed. The force on `topFace`
+  reads **X 0 N, Y 0 N, Z −10 N**. Only Z is nonzero because the force points straight
+  down. Face names can vary. If a name is unfamiliar, select
+  **Cancel** and ask Zookeeper to identify that face on the model.
+- **Review the mesh.** The solver divides the disk into small pieces called elements.
+  Zookeeper proposed a 2 mm mesh for this model. Your proposal may differ.
+- **Read the credit notice.** This example has a 300-second limit per job and an unknown
+  total cost. Preparing the model, meshing, and solving can take longer than 300 seconds
+  in total. The per-job limit doesn't tell you how many credits the run will use.
 
-Beyond geometry creation, the agent has access to tools that extract quantitative, model-derived information directly from the CAD model.
-
-These tools expose model-derived properties—such as:
-
-- Center of mass
-- Mass
-- Volume
-- Surface area
-
-Traditionally, accessing this information requires breaking focus: switching tools, running separate analyses, or manually inspecting the model. With Zookeeper, these queries become part of the same conversational loop as design and modification.
-
-![Image](/documentation-assets/pages/zookeeper/zookeeper-doc-4.jpeg)
-
-The goal is to shorten the distance between evaluating a model and deciding what to change next.
+**Following along? Select Cancel.** The video ends when Zookeeper confirms that no job
+was submitted. You can revise the setup in the same chat. (For example, ask how the support
+would change if you held the rim instead.)
 
 ### Choose when Zookeeper can run simulations
 
-Simulations use credits. With **Ask every time**, Zookeeper asks for permission before starting remote work.
+When the approval buttons appear, use them to authorize a run. Typing “yes” in the chat
+confirms the setup but doesn't start the simulation.
 
-Check the setup shown above the approval buttons. For example, verify the load and its direction for a structural simulation. If anything differs from your request, choose **Cancel** and tell Zookeeper what to change. Canceling keeps your current setting.
-
-- **Allow Once** covers the proposed run, including geometry inspection, meshing and one solve. A different load or another solve requires a new decision.
+- **Allow Once** approves geometry inspection, meshing, and one solve for this setup.
+  A different load or another solve requires a new decision.
 - **Always Allow** lets Zookeeper start simulations without asking each time.
-- **Never** blocks new simulation runs. You can still view and discuss saved results.
+- **Never** blocks new runs. You can still view and discuss saved results.
+- **Cancel** dismisses this request and keeps your current setting.
 
-When Studio shows permission buttons, use them to approve a run. Typing “yes” only confirms the setup.
+To restore the default, open **Settings** → **Zookeeper** → **Simulation permissions**
+and choose **Ask every time**. Saved choices apply to your account across projects and devices.
 
-On older versions of Studio, Zookeeper may ask you to reply **Allow once** in chat. Send those words alone as your next message to approve the proposed run. If you change the setup, wait for a new request.
+If an older version of Zoo Design Studio asks you to reply in chat, send **Allow once** on
+its own as your next message. If you change the setup, wait for a new approval request.
 
-Open **Settings → Zookeeper → Simulation permissions** to change your choice. Select **Ask every time** to restore the default. Saved choices apply to your account across projects and devices.
+[Watch the approved run](#run-the-disk-study) to see what Zookeeper returns.
+For a second example, [read a bumper's approval card](/docs/zoo-design-studio/features/simulation#read-the-approval-card)
+to see how a force at an angle appears as separate X and Y values.
 
-## Selection Awareness
+## Run the disk study
 
-A critical detail: the agent is aware of what you have selected.
+You can watch the result here without spending credits. The video starts at a new approval
+card for the same 12 mm disk. If you chose **Cancel** in the last lesson, ask Zookeeper
+to propose the study again.
 
-When you point at a face, an edge, a feature, or a part, the agent understands that context. This allows interactions to be precise without being verbose.
+> Run the same static study on the 12 mm disk. Keep the fixed bottom face, 10 N total in −Z on top, aluminum 6061-T6 and 2 mm mesh. Show displacement and von Mises stress. Request approval for one run only.
 
-![Image](/documentation-assets/pages/zookeeper/zookeeper-doc-5.jpeg)
-
-Instead of trying to explain in words exactly where a change should happen, you can simply select the relevant geometry. This reduces friction and keeps interactions grounded in the model itself.
-
-## Internet-Aware Reasoning
-
-Zookeeper can access the internet to pull in external references such as standards, documentation, specifications, and examples.
-
-This allows design decisions to be grounded in real-world constraints without leaving the modeling environment. Instead of switching contexts to search for information, relevant sources can be brought directly into the same conversational loop used for design and modification.
-
-![Image](/documentation-assets/pages/zookeeper/zookeeper-doc-6.jpeg)
-
-By combining live external information with full model context, the agent can reason about designs not just in isolation, but against the standards and references they need to meet.
-
-## Agent Modes
-
-Zookeeper supports three modes: Auto, Thoughtful, and Standard.
-
-Auto mode selects the most appropriate model and reasoning effort for the task. It is the best starting point when you want Zookeeper to balance speed, cost, and capability automatically.
-
-Thoughtful mode is slower, but it consistently produces higher-quality results on complex modeling and multi-step workflows, so it is generally the best default for CAD work.
-
-Standard mode trades some depth for speed. It works well for simpler geometry changes, quick iterations, and is more than sufficient for tasks like web search, documentation lookup, and conversational reasoning around a design.
-
-Mode availability depends on your plan. Unavailable modes remain visible in the selector with upgrade messaging, but they cannot be selected until your plan includes them. Free users can use Auto mode. Paid plans include Auto, Standard, and Thoughtful.
-
-The selector keeps unavailable modes visible so users can see what an upgraded plan unlocks.
-
-<div className="max-w-[50rem] mx-auto grid grid-cols-1 md:grid-cols-2 gap-8 items-start my-6">
-  <div className="w-full">
-    <h3>Free plan</h3>
-    <img
-      src="/documentation-assets/pages/zookeeper/zookeeper-mode-selector-free.png"
-      alt="Zookeeper mode selector for a Free user with Standard and Thoughtful unavailable and Auto selected"
-    />
-    <p>Standard and Thoughtful remain visible with upgrade messaging, while Auto stays selectable.</p>
-  </div>
-  <div className="w-full">
-    <h3>Paid plans</h3>
-    <img
-      src="/documentation-assets/pages/zookeeper/zookeeper-mode-selector-paid.png"
-      alt="Zookeeper mode selector for a paid user with Standard, Thoughtful, and Auto available"
-    />
-    <p>Standard, Thoughtful, and Auto are all selectable.</p>
-  </div>
+<div className="mx-auto w-full max-w-[800px]">
+  <video
+    aria-label="Approve one Zookeeper simulation and compare the results"
+    controls
+    playsInline
+    preload="metadata"
+    poster="/documentation-assets/docs/zoo-design-studio/zookeeper/simulation-results.webp"
+    className="w-full aspect-video"
+  >
+    <source src="/documentation-assets/docs/zoo-design-studio/zookeeper/simulation-results.mp4" type="video/mp4" />
+  </video>
 </div>
+
+1. Compare the new proposal with the inputs above. To run this one study, select
+   **Allow Once**. Leave **Always Allow** alone if you want a separate decision each time.
+2. Look for **Allowed one simulation**. This confirms your choice. Keep Zoo Design Studio open
+   and wait for the result in the conversation. (Open **View activity** to follow progress.)
+3. Scroll to the **Simulation result** in the conversation. Select **Expand result**, the
+   four corners at the upper right of the preview. (You can also click the 3D preview.)
+4. Select **3D** if needed. With **von Mises stress** selected, look for the bright band
+   around the bottom edge. This field shows how stress varies across the disk.
+5. Select **Displacement**. The color now represents how far each point moved from its
+   original position. Look at the top rim. To compare numbers, read the summary in chat
+   or switch to **2D** to see the scale.
+
+### What did the study show?
+
+The disk barely moved. Its largest displacement was at the outer rim of the **top** face,
+where we applied the force. The highest stress was at the outer rim of the **bottom** face,
+where we held the disk still.
+
+<FramedImage
+  src="/documentation-assets/docs/zoo-design-studio/zookeeper/disk-results.jpg"
+  alt="The 12 mm disk study reports 1.62 nanometers of maximum displacement at the loaded top rim and 0.0149 megapascals of maximum von Mises stress at the fixed bottom rim."
+  aspect="515 / 222"
+  maxWidthPx={464}
+/>
+
+The plot shows the original shape with the results drawn in color. Each field has its own
+scale. A yellow region in the displacement view and a yellow region in the stress view
+measure different things.
+
+These values apply to this disk, material, load, support, and mesh. The study used one
+mesh size. We didn't test how the peak stress changes with a finer mesh.
+
+[Rotate the disk and inspect its mesh](/docs/zoo-design-studio/features/simulation#inspect-a-completed-run)
+in the next video. You can explore the saved result without starting a second calculation.
+
+## Make a spacer
+
+To try creating a part from a description, open a new, empty project and send the following
+prompt. (If you've built the [spacer by hand](/docs/zoo-design-studio/point-and-click-tutorials),
+you can open that project and skip to the follow-up.)
+
+> Make a cylindrical spacer with a 40 mm outside diameter, a 24 mm through bore, and a
+> thickness of 5 mm. Center both circles on the origin of the XY plane. Give each dimension
+> a named parameter.
+
+Rotate the spacer and look through the bore. Check the three dimensions in **Text Editor**.
+For a follow-up, ask for one change at a time.
+
+> Change the thickness to 10 mm. Keep the bore and outside diameters fixed.
+
+### Try it on an assembly
+
+The brake project below shows how to target two parts in one request. The prompt specifies
+which rotor features to replace and which finish to apply to the caliper.
+
+<FramedImage
+  src="/documentation-assets/pages/zookeeper/zookeeper-doc-2.png"
+  alt="A request to replace drilled vents with 12 swept slots and finish the caliper in red, followed by Zookeeper's change summary"
+  aspect="427 / 294"
+  maxWidthPx={360}
+/>
+
+## Selection awareness
+
+In the example below, we select one edge of a mounting plate. Check that Zookeeper shows one
+selected edge before sending the prompt. (On your own model, select an edge you want to round.)
+
+> Add a 1 mm fillet to the selected edge. Leave the other edges sharp.
+
+<FramedImage
+  src="/documentation-assets/pages/zookeeper/zookeeper-doc-5.jpeg"
+  alt="An edge on a mounting plate is highlighted and the Zookeeper prompt shows one selected edge"
+  aspect="1008 / 591"
+  maxWidthPx={630}
+/>
+
+For a feature that doesn't exist yet, use [Zoodle](/docs/zoo-design-studio/features/ml-ai/zoodle)
+to mark its location on the viewport. Select **Attach to chat**, add dimensions in the prompt,
+then send the request.
+
+## Check a model or a reference
+
+Ask a question without requesting an edit. For example, ask for the finished volume of a plate
+after a cutout, including the holes. Specify the units and ask which bodies the answer covers.
+
+> What is the volume of the finished plate in cubic centimeters? Use the current model.
+> Don't change the geometry.
+
+<FramedImage
+  src="/documentation-assets/pages/zookeeper/zookeeper-doc-4.jpeg"
+  alt="A notched plate and Zookeeper's volume calculation for the finished part"
+  aspect="1214 / 831"
+  maxWidthPx={706}
+/>
+
+You can also ask about surface area, mass, or center of mass. Check the units, selected bodies,
+and any material or density assumptions before using the answer. For an external specification,
+ask for a link and check the source against the part number and revision you need.
+
+## Agent modes
+
+Open **Reasoning effort** in the prompt controls before sending a request. **Auto** chooses for
+you. **Standard** suits a quick question or a small change. **Thoughtful** gives a more involved
+design task additional reasoning time. The disk tutorials use **Pro**.
+The selectable options depend on your account. To check your simulation settings,
+see [Before you send the request](#before-you-send-the-request).
+See [Modes](/docs/zoo-design-studio/features/ml-ai/modes).
 
 ## Using multiple agents
 
-With Multi-chat, you can start a task in one project and send a prompt in
-another while Zookeeper is still working on the first. Keep Design Studio
-open while the tasks run. Closing it stops them.
-
-<video
-  aria-label="Multi-chat demo showing how to run Zookeeper across projects"
-  width="100%"
-  controls
-  playsInline
-  muted
-  preload="none"
-  poster="/documentation-assets/pages/zookeeper/run-zookeeper-in-parallel-poster.jpg"
->
-  <source
-    src="/documentation-assets/pages/zookeeper/run-zookeeper-in-parallel.mp4"
-    type="video/mp4"
-  />
-</video>
+Zookeeper can work on different projects at the same time. Within one project, only one chat
+can run at a time. Keep Zoo Design Studio open while work is running.
 
 ### From the Projects view
 
-<FramedImage
-  src="/documentation-assets/pages/zookeeper/multi-agent-projects.png"
-  alt="Project cards showing Zookeeper questions, completed tasks, and a follow-up prompt"
-  aspect="966 / 305"
-  maxHeightPx={305}
-/>
-
-Type a prompt at the bottom of a project card and click the send arrow. The card
-will show the current status of the prompt. You can hover over the state to see
-the prompt.  Hover over **Question** to make a quick-response pop up. When the
-task is done, click **Next** to send a follow-up in the same chat.
-
-Additional prompts can be queued by pressing on the plus (+) button.
-
-A prompt can be cancelled by pressing the (x) button.
-
-Projects here are sorted by most recently updated / touched.
+Open the first project and send its prompt. While it runs, open the second project in another
+tab. Check its name in Zookeeper and send the second prompt. Use **Chats** to return to the
+first conversation.
 
 ### From the Modeling view
 
+Open **Chats** and choose **By project**, as shown below. Select a conversation under the
+project name to inspect the result or answer a question. (Choose **Recent** to browse by activity.)
+
 <FramedImage
-  src="/documentation-assets/pages/zookeeper/multi-agent-modeling.png"
-  alt="The Modeling drawer showing Zookeeper chats grouped by project"
-  aspect="592 / 937"
-  maxHeightPx={720}
+  src="/documentation-assets/docs/zoo-design-studio/zookeeper/chats-by-project.webp"
+  alt="Chats grouped by project with separate conversations for Workshop Plate and Apex Brake"
+  aspect="683 / 322"
+  maxWidthPx={576}
 />
 
-While modeling, hover over a project thumbnail in the drawer on the right to see
-its chats. Select a chat to open it, or click the new chat button to start a
-separate chat for that project.
+For another step in the same project, [queue a follow-up or steer the active request](/docs/zoo-design-studio/features/ml-ai/queue-and-steer).
+Queue the next task when the current one should finish first. Use **Steer** if the current
+task needs a correction.
 
-You can click on the current project to toggle the chat pane.
+## Set project preferences
 
-A project can have several chats, but only one may run at a time. All chats in a
-project share the same model files.
+Use a follow-up prompt for a one-time change. For a convention you want to reuse, add it to
+[`AGENTS.md`](/docs/zoo-design-studio/features/ml-ai/project-instructions) in your project.
 
-Projects in the drawer are sorted by most recently updated / touched.
+> Use millimeters. Name the parameters that control mating dimensions. Keep sketches at the
+> top level so I can edit them in Modeling.
+
+Zookeeper keeps sketches at the top level by default. You can ask for reusable
+[KCL functions](/docs/kcl-lang/functions), but sketches inside a function body currently require
+code edits. Zookeeper may maintain other Markdown files to track its work. You control `AGENTS.md`.
 
 ## Migrate to latest KCL version
 
-Zookeeper can migrate your KCL 2.0 project to KCL 3.0 **for free**, without
-using your Credits.
+For a project that declares `kclVersion = 2.0`, run the file and look for **Migrate to KCL 3**
+in Zookeeper. When available, this action updates the project and imported KCL files, then
+compares the geometry with the original. Review the result before sending another prompt.
+See [Migrating to KCL 3.0](/docs/kcl-lang/migrating-to-kcl-3) for the language changes.
 
-The **Migrate to KCL 3** button appears when the file you run declares
-`kclVersion = 2.0`.
-
-<FramedImage
-  src="/documentation-assets/pages/zookeeper/migrate-to-kcl-3.png"
-  alt="Zookeeper chat panel with the Migrate to KCL 3 button next to the send arrow"
-  aspect="832 / 376"
-  maxHeightPx={188}
-/>
-
-Zookeeper updates your project, including imported KCL files, and compares
-the migrated model's geometry with the original. For details about the
-language changes, see [Migrating to KCL 3.0](/docs/kcl-lang/migrating-to-kcl-3).
-
-> You can make up to five migration attempts across all your projects in any
-> 24-hour period. Attempts that fail final validation don't count toward this
-> limit. Restoring does not refund a migration attempt. Follow-up prompts are
-> billed normally.
+The migration action uses no credits. You can make up to five attempts across your projects
+in 24 hours. Attempts that fail final validation don't count toward the limit. Restoring
+files doesn't refund an attempt. Follow-up prompts are billed normally.
 
 ### Restore your original files
 
-You can undo a migration until you send another prompt in the same project.
-In the migration chat, select **Restore original files**, then **Restore files**.
-This undoes all changes to the original files since migration began, including
-your edits and any partial changes from a failed or canceled migration.
-
-## CAD as Collaboration
-
-Taken together, these capabilities change how CAD systems are used.
-
-Instead of isolated tools that rely on constant manual input, they become collaborative systems—able to reason about intent, suggest next steps, and act alongside the user.
-
-The goal is to give engineers more time to focus on high-value design decisions by removing unnecessary friction from their workflow—enabling faster iteration, clearer intent, better communication, and fewer opportunities for context to be lost.
-
-## Closing Thoughts
-
-Zoo brings conversation, execution, and model context into a single system.
-
-By keeping intent close to geometry—and reducing friction between thinking, editing, and evaluation—it supports faster, clearer engineering work.
+Before sending another prompt in the project, open the migration chat. Select **Restore original
+files**, then **Restore files**. This discards changes to the original files since migration
+began, including manual edits and partial changes from a failed or canceled migration.
