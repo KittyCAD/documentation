@@ -23,15 +23,14 @@ Before importing a STEP file, make sure it is in the Zoo Design Studio project. 
 workflow is to drag the `.step` or `.stp` file directly into the Project Files panel.
 
 <FramedImage
-  src="/documentation-assets/docs/zoo-design-studio/features/data-management/import/step/drag-and-drop-to-zds.gif"
-  alt="Dragging a STEP file into the Project Files panel in Zoo Design Studio"
-  aspect="1378 / 1216"
-  maxHeightPx={520}
+  src="/documentation-assets/docs/zoo-design-studio/features/data-management/import/step/step-project-files.webp"
+  alt="Project Files lists flange.step and main.kcl in the same project"
+  aspect="536 / 332"
+  maxWidthPx={403}
 />
 <br />
 <div>
-  Drop the STEP file into Project Files when you want Zoo Design Studio to add it to the current
-  project
+  Check that `flange.step` appears in Project Files alongside `main.kcl`.
 </div>
 
 In the desktop app, you can also add the file outside Zoo Design Studio by placing it in the project
@@ -39,14 +38,14 @@ folder next to `main.kcl`. After it is added, confirm that the STEP file appears
 before referencing it from KCL.
 
 <FramedImage
-  src="/documentation-assets/docs/zoo-design-studio/features/data-management/import/step/drag-and-drop-to-folder.gif"
-  alt="Dragging a STEP file into the same project folder as main.kcl"
-  aspect="1378 / 1216"
-  maxHeightPx={520}
+  src="/documentation-assets/docs/zoo-design-studio/features/data-management/import/step/step-preview.webp"
+  alt="Read-only preview of flange.step in Modeling"
+  aspect="1584 / 985"
+  maxHeightPx={460}
 />
 <br />
 <div>
-  Drag the STEP file into the project folder so it sits beside `main.kcl`
+  Select `flange.step` to preview it before importing it into KCL.
 </div>
 
 ## Add the STEP import to KCL
@@ -76,9 +75,9 @@ clonedFlange = clone(flange)
 
 <FramedImage
   src="/documentation-assets/docs/zoo-design-studio/features/data-management/import/step/clone-and-translate-step.webp"
-  alt="A cloned STEP flange translated above the original flange in Zoo Design Studio"
-  aspect="2560 / 1466"
-  maxHeightPx="780"
+  alt="The blue clone sits 10 mm above the original STEP flange"
+  aspect="1435 / 988"
+  maxHeightPx={470}
 />
 <br />
 <div>
@@ -110,14 +109,13 @@ Imported STEP geometry:
 
 <FramedImage
   src="/documentation-assets/docs/zoo-design-studio/features/data-management/import/step/transform-step-import.webp"
-  alt="An imported STEP flange scaled, rotated, and measured in Zoo Design Studio"
-  aspect="2560 / 1466"
-  maxHeightPx="780"
+  alt="A single imported flange after scaling and a 30-degree rotation"
+  aspect="1440 / 692"
+  maxHeightPx={380}
 />
 <br />
 <div>
-  Imported STEP geometry can be measured and transformed in the scene, but it remains external
-  geometry rather than editable native KCL feature history
+  This flange was scaled by 1.5 and rotated 30 degrees. The source file stays unchanged.
 </div>
 
 If you need parametric edits or modeling operations that interact with other geometry, recreate the
@@ -132,10 +130,10 @@ authored as a 50 mm part but the current file unit is inches, that same edge mea
 import.
 
 <FramedImage
-  src="/documentation-assets/docs/zoo-design-studio/features/data-management/import/step/step-scene-unit-measure.webp"
-  alt="A 50 millimeter STEP flange imported into an inch scene and measured as 50 inches"
-  aspect="2560 / 1466"
-  maxHeightPx="780"
+  src="/documentation-assets/docs/zoo-design-studio/features/data-management/import/step/step-inch-units.webp"
+  alt="The Modeling status bar shows inches and one selected edge"
+  aspect="588 / 72"
+  maxWidthPx={448}
 />
 <br />
 <div>
@@ -167,13 +165,13 @@ flangeInInches = flange
 
 <FramedImage
   src="/documentation-assets/docs/zoo-design-studio/features/data-management/import/step/step-scaled-to-inches.webp"
-  alt="A millimeter STEP flange scaled in an inch scene and measured as 1.9685 inches"
-  aspect="2560 / 1466"
-  maxHeightPx="780"
+  alt="Feature Tree showing the mmToIn factor of 0.039370 and the scaled flangeInInches feature"
+  aspect="713 / 191"
+  maxWidthPx={540}
 />
 <br />
 <div>
-  After scaling by `1 / 25.4`, the 50 mm source edge measures about 1.9685 in
+  For a 50 mm source edge, the expected length in inches is `50 / 25.4`, or about 1.9685 in.
 </div>
 
 STEP does not use the KCL `lengthUnit` import attribute. That override is for formats documented with

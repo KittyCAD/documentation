@@ -4,7 +4,22 @@ excerpt: Add hole features to solid bodies in Zoo Design Studio.
 sidebarPosition: 3
 ---
 
-Use Hole to create intelligent circular cut features driven by explicit hole geometry parameters rather than manually sketching each pocket. Hole features are parametric, supporting industry-standard configurations for clearance holes, threaded holes, counterbores, and countersinks.
+Use **Hole** to cut a circular opening into a flat face. You can change its position, diameter,
+and depth later. Try a **Simple** hole on a copy of the [practice disk](/docs/zoo-design-studio/getting-started#from-2d-to-3d).
+
+<FramedImage
+  src="/documentation-assets/docs/zoo-design-studio/getting-started/disk-finished.webp"
+  alt="The finished practice disk before adding a hole. The flat circular end is the starting face."
+  aspect="588 / 334"
+  maxHeightPx={334}
+/>
+
+1. Open **Hole** from the [Command Bar](/docs/zoo-design-studio/features/workspace/command-bar).
+   For **Face**, select the flat circular end of the disk.
+2. Set **Hole Location** so the preview is inside the rim. The coordinates use the selected face's local axes.
+3. Choose **Simple**, set **Hole Diameter** to `6 mm`, and choose **Through**.
+   (For a pocket that stops inside the part, choose **Blind** and set a depth smaller than the disk thickness.)
+4. Confirm the feature. Rotate the disk to check the other face. A through-hole has an opening on both sides.
 
 ## Options
 

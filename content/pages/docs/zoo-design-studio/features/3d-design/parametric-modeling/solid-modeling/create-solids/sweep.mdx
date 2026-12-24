@@ -50,7 +50,6 @@ The selected region is carried along the path to create the solid volume. If the
     Place the profile at the guide path start for predictable sweep orientation
 </div>
 
-
 ## Path
 Select the segment or segments that define the sweep trajectory. Path segments are not chained automatically: select each path segment one by one in the order the profile should travel. For the cleanest result, adjacent path segments should touch and be tangent to each other so the sweep transitions smoothly through corners and arcs.
 
@@ -73,31 +72,21 @@ Select the segment or segments that define the sweep trajectory. Path segments a
     Select every guide segment needed for the full path
 </div>
 
-
 ## Sectional
-Enable this to keep the profile perpendicular to the path as it sweeps. Disable to maintain a fixed orientation relative to the world coordinate system.
 
-
+In KCL 2, **Sectional** splits a sweep into separate operations for the segments of the path.
+In KCL 3, this option has no effect and produces a warning. To control how the profile turns
+along the path, use **Relative To**.
 
 <FramedImage
-    src="/documentation-assets/docs/zoo-design-studio/features/3d-design/parametric-modeling/solid-modeling/create-solids/sweep-solid/sectional-on.webp"
-    alt="Sectional sweep ON"
-    aspect="3000 / 1940"
-    maxHeightPx={360}
-/>
-<div style={{textAlign: 'center', marginBottom: '1em', fontStyle: 'italic'}}>
-    Sectional ON: profile stays perpendicular to the path
-</div>
-<FramedImage
-    src="/documentation-assets/docs/zoo-design-studio/features/3d-design/parametric-modeling/solid-modeling/create-solids/sweep-solid/sectional-off.webp"
-    alt="Sectional sweep OFF"
-    aspect="3000 / 1940"
-    maxHeightPx={360}
+  src="/documentation-assets/docs/zoo-design-studio/features/3d-design/parametric-modeling/solid-modeling/create-solids/sweep-solid/sectional-on.webp"
+  alt="A rectangular profile swept along two straight segments and a tangent arc"
+  aspect="760 / 650"
+  maxHeightPx={360}
 />
 <div style={{textAlign: 'center', marginBottom: '1.5em', fontStyle: 'italic'}}>
-    Sectional OFF: profile keeps a fixed orientation
+  On this guide, the profile follows two straight segments and a tangent arc.
 </div>
-
 
 ## Relative To
 Controls the coordinate frame the sweep uses while the profile follows the path.
@@ -111,10 +100,10 @@ If the preview looks rotated or rolled differently than expected, this is the fi
 Chooses the sweep algorithm version. Leave this unset, or use `0`, for the default algorithm. If the sweep looks twisted, pinched, inside-out, or otherwise wrong even though the profile and path selections are correct, try another version and compare the preview.
 
 <FramedImage
-    src="/documentation-assets/docs/zoo-design-studio/features/3d-design/parametric-modeling/solid-modeling/create-solids/sweep-solid/version-1.webp"
-    alt="Sweep result using a different sweep algorithm version"
-    aspect="2762 / 2114"
-    maxHeightPx={420}
+  src="/documentation-assets/docs/zoo-design-studio/features/3d-design/parametric-modeling/solid-modeling/create-solids/sweep-solid/version-1.webp"
+  alt="A channel with two straight legs joined by a smooth bend using version 1"
+  aspect="760 / 650"
+  maxHeightPx={405}
 />
 <div style={{textAlign: 'center', marginBottom: '1.5em', fontStyle: 'italic'}}>
     If a sweep looks wrong, try another algorithm version and compare the result
@@ -128,7 +117,6 @@ Tag the start face (where the profile begins) or end face (where it finishes) to
 
 ## Body Type
 Choose whether to create a <b>solid body</b> (watertight volume) or a <b>surface body</b> (shell with no thickness). Most mechanical parts use <b>solid body</b>.
-
 
 <FramedImage
     src="/documentation-assets/docs/zoo-design-studio/features/3d-design/parametric-modeling/solid-modeling/create-solids/sweep-solid/body-type-surface.webp"
@@ -148,7 +136,7 @@ profile, not its boundary segments.
 
 `path`: The sweep trajectory. Select path segments one by one, or use a helix/path reference in code.
 
-`sectional`: Breaks the sweep into sub-sweeps based on the path components.
+`sectional`: In KCL 2, splits the sweep by path component. KCL 3 ignores this option and issues a warning.
 
 `tolerance`: Sets the coincidence/intersection threshold for very small geometry checks. Usually
 leave this at the default.
@@ -163,24 +151,6 @@ leave this at the default.
 
 `version`: Chooses the sweep algorithm version. Use the default first, then compare versions if the
 result looks wrong.
-
-
-## Prefer to learn by watching?
-If you want to find out more in a different way, check out our video walkthrough:
-
-<div className="mx-auto w-full max-w-[800px]">
-    <div className="relative w-full aspect-video">
-        <iframe
-            src="https://www.youtube.com/embed/ovrVbMHKrCo"
-            allowFullScreen="allowfullscreen"
-            mozallowfullscreen="mozallowfullscreen"
-            msallowfullscreen="msallowfullscreen"
-            oallowfullscreen="oallowfullscreen"
-            webkitallowfullscreen="webkitallowfullscreen"
-            className="absolute inset-0 h-full w-full border-0"
-        />
-    </div>
-</div>
 
 ## Are you interested in code?
 

@@ -1,53 +1,199 @@
 ---
 title: Point-and-Click Tutorials
-excerpt: Learn the core point-and-click modeling workflow in Zoo Design Studio.
+excerpt: Draw two circles, extrude a spacer, bevel the outside rim, and edit the thickness in the Feature Tree.
 sidebarPosition: 2
 ---
 
-Learn the core Zoo Design Studio workflow through this nine-part video series. Start with the
-interface and sketching, then continue through solid creation, body modifications, Boolean
-operations, transforms, construction geometry, and patterns.
+A spacer keeps two parts a set distance apart. The hole through its center is called a
+**bore**. In these five lessons you'll build one from a single sketch, then change its
+thickness without redrawing it.
 
-The player below contains the complete series. Use its playlist menu or previous and next controls
-to move between lessons without leaving the docs, or
-[watch the full playlist on YouTube](https://www.youtube.com/playlist?list=PLInwIcwpMOys).
+<nav aria-label="Jump to a modeling step" style={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: "clamp(6px, 1vw, 14px)", margin: "20px auto 22px", maxWidth: "800px" }}>
+  <a href="#draw-two-circles-with-the-same-center" style={{ display: "flex", flexDirection: "column", color: "#eff3ff", background: "#1d1d1d", border: "1px solid #414650", borderRadius: "10px", overflow: "hidden", textDecoration: "none" }}>
+    <img src="/documentation-assets/docs/zoo-design-studio/point-and-click-tutorials/concentric-sketch.webp" alt="Two circles with the same center" width="780" height="442" style={{ display: "block", width: "100%", height: "auto", margin: 0, filter: "brightness(2.36) contrast(1.62)", pointerEvents: "none" }} />
+    <span style={{ display: "flex", flex: 1, alignItems: "center", justifyContent: "center", alignContent: "center", flexWrap: "wrap", gap: "4px 0", padding: "12px 6px", borderTop: "1px solid #363940", fontSize: "clamp(13px, 2.4vw, 16px)", lineHeight: 1.25, fontWeight: 550 }}><span style={{ color: "#94b4ff", fontSize: "0.9em", textAlign: "center", minWidth: "2ch", width: "clamp(0px, (650px - 100vw) * 100, 100%)" }}>01</span><span style={{ display: "grid", placeItems: "center", padding: "0 5px", textAlign: "center", textWrap: "balance", minHeight: "clamp(0px, (650px - 100vw) * 100, 2.5em)" }}>Draw two circles</span><span aria-hidden="true" style={{ color: "#94b4ff", width: "clamp(0px, 100vw - 650px, 14px)", overflow: "hidden", whiteSpace: "nowrap" }}>↓</span></span>
+  </a>
+  <a href="#extrude-the-ring" style={{ display: "flex", flexDirection: "column", color: "#eff3ff", background: "#1d1d1d", border: "1px solid #414650", borderRadius: "10px", overflow: "hidden", textDecoration: "none" }}>
+    <img src="/documentation-assets/docs/zoo-design-studio/point-and-click-tutorials/ring-solid.webp" alt="The open bore after extrusion" width="588" height="334" style={{ display: "block", width: "100%", height: "auto", margin: 0, pointerEvents: "none" }} />
+    <span style={{ display: "flex", flex: 1, alignItems: "center", justifyContent: "center", alignContent: "center", flexWrap: "wrap", gap: "4px 0", padding: "12px 6px", borderTop: "1px solid #363940", fontSize: "clamp(13px, 2.4vw, 16px)", lineHeight: 1.25, fontWeight: 550 }}><span style={{ color: "#94b4ff", fontSize: "0.9em", textAlign: "center", minWidth: "2ch", width: "clamp(0px, (650px - 100vw) * 100, 100%)" }}>02</span><span style={{ display: "grid", placeItems: "center", padding: "0 5px", textAlign: "center", textWrap: "balance", minHeight: "clamp(0px, (650px - 100vw) * 100, 2.5em)" }}>Extrude the ring</span><span aria-hidden="true" style={{ color: "#94b4ff", width: "clamp(0px, 100vw - 650px, 14px)", overflow: "hidden", whiteSpace: "nowrap" }}>↓</span></span>
+  </a>
+  <a href="#bevel-the-rim" style={{ display: "flex", flexDirection: "column", color: "#eff3ff", background: "#1d1d1d", border: "1px solid #414650", borderRadius: "10px", overflow: "hidden", textDecoration: "none" }}>
+    <img src="/documentation-assets/docs/zoo-design-studio/point-and-click-tutorials/ring-finish.webp" alt="A chamfer creates a narrow highlight around the outside rim" width="588" height="334" style={{ display: "block", width: "100%", height: "auto", margin: 0, pointerEvents: "none" }} />
+    <span style={{ display: "flex", flex: 1, alignItems: "center", justifyContent: "center", alignContent: "center", flexWrap: "wrap", gap: "4px 0", padding: "12px 6px", borderTop: "1px solid #363940", fontSize: "clamp(13px, 2.4vw, 16px)", lineHeight: 1.25, fontWeight: 550 }}><span style={{ color: "#94b4ff", fontSize: "0.9em", textAlign: "center", minWidth: "2ch", width: "clamp(0px, (650px - 100vw) * 100, 100%)" }}>03</span><span style={{ display: "grid", placeItems: "center", padding: "0 5px", textAlign: "center", textWrap: "balance", minHeight: "clamp(0px, (650px - 100vw) * 100, 2.5em)" }}>Bevel the rim</span><span aria-hidden="true" style={{ color: "#94b4ff", width: "clamp(0px, 100vw - 650px, 14px)", overflow: "hidden", whiteSpace: "nowrap" }}>↓</span></span>
+  </a>
+</nav>
 
-<div className="mx-auto w-full max-w-[800px]">
-    <div className="relative w-full aspect-video">
-        <iframe
-            src="https://www.youtube.com/embed/videoseries?list=PLInwIcwpMOys"
-            title="Zoo Design Studio point-and-click tutorial playlist"
-            allowFullScreen="allowfullscreen"
-            mozallowfullscreen="mozallowfullscreen"
-            msallowfullscreen="msallowfullscreen"
-            oallowfullscreen="oallowfullscreen"
-            webkitallowfullscreen="webkitallowfullscreen"
-            className="absolute inset-0 h-full w-full border-0"
-        />
-    </div>
-</div>
+Start a [new project](/docs/zoo-design-studio/getting-started#creating-a-new-project)
+called `Spacer` with **Millimeters** as the unit. In **Design**, expand the **Feature Tree**
+and keep **Modeling** in view. If you're new to the controls, try the
+[solid disk](/docs/zoo-design-studio/getting-started#sketch-basics) first.
+
+| Measurement | Starting value | Where to set it |
+| --- | --- | --- |
+| Outside diameter | 40 mm | Outer circle in the sketch |
+| Bore diameter | 24 mm | Inner circle in the sketch |
+| Thickness | 5 mm | Extrude length |
+| Bevel | 0.5 mm | Chamfer length |
 
 ## Lessons
 
-1. **UI Overview** introduces the main areas of the Design Studio
-   [workspace](/docs/zoo-design-studio/features/workspace).
-2. **Sketch Basics** shows how to start a
-   [sketch](/docs/zoo-design-studio/features/3d-design/parametric-modeling/sketching) and create the
-   profiles used by downstream features.
-3. **2D to 3D: Extrude, Sweep, Loft & Revolve** covers the primary
-   [solid-creation tools](/docs/zoo-design-studio/features/3d-design/parametric-modeling/solid-modeling/create-solids).
-4. **3D Modifications: Shell & Hole** demonstrates two ways to modify an existing
-   [solid body](/docs/zoo-design-studio/features/3d-design/parametric-modeling/solid-modeling/modify-solids).
-5. **3D Modifications: Fillet & Chamfer** covers edge finishing in
-   [Modify Solids](/docs/zoo-design-studio/features/3d-design/parametric-modeling/solid-modeling/modify-solids).
-6. **Boolean Operations: Union, Subtract & Intersect** shows how to
-   [combine and cut bodies](/docs/zoo-design-studio/features/3d-design/parametric-modeling/solid-modeling/boolean-operations).
-7. **Transformations: Translate, Rotate, Scale, Clone & Mirror** covers the main
-   [transform tools](/docs/zoo-design-studio/features/3d-design/parametric-modeling/transforms).
-8. **Construction Geometry: Offset Plane & Helix** introduces
-   [construction references](/docs/zoo-design-studio/features/3d-design/parametric-modeling/construction-geometry).
-9. **Patterns: Linear & Circular Pattern** demonstrates the
-   [pattern tools](/docs/zoo-design-studio/features/3d-design/parametric-modeling/transforms/patterns).
+### Draw two circles with the same center
 
-Each lesson is also embedded on the corresponding reference page, where you can find detailed
-instructions for the tools shown in the video.
+<div className="mx-auto w-full max-w-[800px]">
+  <video
+    aria-label="Place two circles on the same origin"
+    controls
+    playsInline
+    preload="metadata"
+    poster="/documentation-assets/docs/zoo-design-studio/point-and-click-tutorials/two-circles.webp"
+    className="w-full aspect-video"
+  >
+    <source src="/documentation-assets/docs/zoo-design-studio/point-and-click-tutorials/two-circles.mp4" type="video/mp4" />
+  </video>
+</div>
+
+1. Select **Start Sketch**. Choose **Top plane XY** in the Feature Tree.
+2. Select [Center Circle](/docs/zoo-design-studio/features/3d-design/parametric-modeling/sketching/sketch-geometry/circle).
+   Click the origin, the small dot in the middle of the view. Move outward and click to
+   place the rim.
+3. Keep **Center Circle** active. Move back to the same origin. Wait for the point to
+   highlight, then click once. Move outward and click inside the first circle.
+4. Press **Esc** once to stop drawing. Stay in the sketch.
+
+Look for two circles with an even gap between them. The exact sizes come next.
+
+### Set the outside and bore diameters
+
+<div className="mx-auto w-full max-w-[800px]">
+  <video
+    aria-label="Set the outside diameter and bore"
+    controls
+    playsInline
+    preload="metadata"
+    poster="/documentation-assets/docs/zoo-design-studio/point-and-click-tutorials/spacer-dimensions.webp"
+    className="w-full aspect-video"
+  >
+    <source src="/documentation-assets/docs/zoo-design-studio/point-and-click-tutorials/spacer-dimensions.mp4" type="video/mp4" />
+  </video>
+</div>
+
+1. Select the outside circle's outline, then choose **Dimension**. A line with arrows
+   spans the circle. Repeat with the inner outline.
+2. Drag the two number labels apart so you can read both. Follow each arrow to see
+   which circle it measures. (Skip this step when the labels are already clear.)
+3. Double-click the number for the outer circle, enter `40mm`, and press **Enter** or **Return**.
+4. Double-click the inner circle's number, enter `24mm`, and confirm.
+   The gap should be 8 mm on each side. That's half the difference between the two diameters.
+5. Select **Exit Sketch**. Open the arrow beside the view cube and choose **Zoom to fit**
+   to bring both circles into view.
+
+**If the ring looks thinner on one side**
+
+The image below shows a mistake. The center of the smaller circle is to the right of the origin.
+If your circles are centered, continue to the extrusion.
+
+<FramedImage
+  src="/documentation-assets/docs/zoo-design-studio/features/3d-design/parametric-modeling/sketching/dimensions/diameter/diameter-edit-result.webp"
+  alt="A 24 mm circle is offset to the right, making the ring thinner on the right than on the left"
+  aspect="610 / 639"
+  maxHeightPx={320}
+/>
+
+Double-click the sketch in the Feature Tree to reopen it. Apply a
+[Coincident constraint](/docs/zoo-design-studio/features/3d-design/parametric-modeling/sketching/constraints/coincident)
+to the offset center point and the origin. Exit the sketch and check the gap again.
+
+### Extrude the ring
+
+<div className="mx-auto w-full max-w-[800px]">
+  <video
+    aria-label="Extrude the ring to make a spacer"
+    controls
+    playsInline
+    preload="metadata"
+    poster="/documentation-assets/docs/zoo-design-studio/point-and-click-tutorials/extrude-ring.webp"
+    className="w-full aspect-video"
+  >
+    <source src="/documentation-assets/docs/zoo-design-studio/point-and-click-tutorials/extrude-ring.mp4" type="video/mp4" />
+  </video>
+</div>
+
+1. Click inside the band between the circles. This band and the middle disk are separate
+   [regions](/docs/zoo-design-studio/features/3d-design/parametric-modeling/sketching/regions).
+   You only want the band.
+2. Choose **Extrude**. Check that **Profiles** shows **1 region** and that only the band
+   highlights. The center should remain dark.
+3. Set **Length** to `5` and select **Submit**.
+4. Click a corner of the view cube. You should see a flat ring with a hole all the way through.
+
+If you see a solid disk, select **Undo**. A small disk means you chose the center. A large
+disk means you included both regions. Select just the band and extrude again.
+
+### Bevel the rim
+
+A [chamfer](/docs/zoo-design-studio/features/3d-design/parametric-modeling/solid-modeling/modify-solids/chamfer)
+cuts a narrow, flat slope into a sharp edge. Here you'll bevel just the top outside rim.
+
+<div className="mx-auto w-full max-w-[800px]">
+  <video
+    aria-label="Bevel the outside rim of a spacer"
+    controls
+    playsInline
+    preload="metadata"
+    poster="/documentation-assets/docs/zoo-design-studio/point-and-click-tutorials/bevel-edge.webp"
+    className="w-full aspect-video"
+  >
+    <source src="/documentation-assets/docs/zoo-design-studio/point-and-click-tutorials/bevel-edge.mp4" type="video/mp4" />
+  </video>
+</div>
+
+1. Move the pointer over the top outside rim. Click when only that circular edge highlights.
+   If the whole face highlights, move closer to the outer boundary.
+2. Choose **Chamfer** in the toolbar. Check that **Selection** reads **1 edge**.
+3. Replace **Length** with `0.5`. Leave the other options at their defaults.
+   (Try `1` in the preview to compare widths, then return to `0.5` to match the video.)
+4. Select **Submit**. Look for a narrow band along the outside edge. The bore should
+   still have a sharp rim.
+
+### Change the thickness
+
+<div className="mx-auto w-full max-w-[800px]">
+  <video
+    aria-label="Change the thickness without losing the chamfer"
+    controls
+    playsInline
+    preload="metadata"
+    poster="/documentation-assets/docs/zoo-design-studio/point-and-click-tutorials/edit-spacer.webp"
+    className="w-full aspect-video"
+  >
+    <source src="/documentation-assets/docs/zoo-design-studio/point-and-click-tutorials/edit-spacer.mp4" type="video/mp4" />
+  </video>
+</div>
+
+1. In the **Feature Tree**, find `extrude001` above `chamfer001`.
+   Double-click the extrusion to edit the thickness. The chamfer controls the bevel.
+2. Change **Length** from `5` to `8`, then select **Submit**.
+3. Check the side wall, the hole, and the top bevel. The spacer is thicker, the bore
+   is open, and the bevel still follows the rim. (Use **Undo** to compare the two thicknesses.)
+
+**Try a wider bore**
+
+Double-click the original sketch in the Feature Tree. Double-click the inner diameter,
+enter `26mm`, confirm, and exit the sketch. The ring narrows from 8 mm to 7 mm on each side.
+The outside diameter stays at 40 mm. You can also
+[ask Zookeeper to edit the spacer](/docs/zoo-design-studio/zookeeper#make-a-spacer).
+
+## Choose your next exercise
+
+- **Create another solid.** [Revolve, Sweep, and Loft](/docs/zoo-design-studio/features/3d-design/parametric-modeling/solid-modeling/create-solids)
+  build shapes around an axis, along a path, or between profiles.
+- **Modify a body.** Use [Shell or Hole](/docs/zoo-design-studio/features/3d-design/parametric-modeling/solid-modeling/modify-solids)
+  to hollow a part or add an opening. Try **Fillet** for a rounded edge.
+- **Combine bodies.** Practice [Union, Subtract, and Intersect](/docs/zoo-design-studio/features/3d-design/parametric-modeling/solid-modeling/boolean-operations)
+  with two overlapping solids.
+- **Position a copy.** Use [transforms](/docs/zoo-design-studio/features/3d-design/parametric-modeling/transforms)
+  to clone the spacer, then translate the copy along its axis.
+- **Add a reference.** Use [construction geometry](/docs/zoo-design-studio/features/3d-design/parametric-modeling/construction-geometry)
+  to start a sketch on an offset plane.
+- **Repeat a feature.** Use a [circular pattern](/docs/zoo-design-studio/features/3d-design/parametric-modeling/transforms/patterns/circular-pattern)
+  to space holes evenly around a flange.

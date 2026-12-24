@@ -6,6 +6,15 @@ sidebarPosition: 1
 
 Use Helix to create 3D helical curves or spiral paths around an axis. Helix is essential for modeling threads, springs, coils, augers, and any geometry that combines rotational and linear motion.
 
+<FramedImage
+  src="/documentation-assets/docs/zoo-design-studio/features/3d-design/parametric-modeling/construction-geometry/spring.webp"
+  alt="A round profile swept along a five-turn helical path to form a coil"
+  aspect="664 / 825"
+  maxHeightPx={389}
+/>
+
+For this spring, the helix defines the path. A circular profile swept along that path gives the wire its thickness.
+
 Helix generates a 3D curve that spirals around a specified axis, advancing linearly while rotating. The helix can be defined by either a constant radius (cylindrical helix) or variable radius (conical spiral), with parameters controlling pitch, number of revolutions, and rotation direction.
 
 ## Parameters
@@ -87,17 +96,3 @@ Helix creates the 3D curve path. To create actual threaded geometry:
 1. Create helix with appropriate pitch and radius
 2. Create thread profile sketch (triangular, square, etc.)
 3. Use Sweep to carry profile along helix path
-
-<div className="mx-auto w-full max-w-[800px]">
-    <div className="relative w-full aspect-video">
-        <iframe
-            src="https://www.youtube.com/embed/EgtNfXFnthk"
-            allowFullScreen="allowfullscreen"
-            mozallowfullscreen="mozallowfullscreen"
-            msallowfullscreen="msallowfullscreen"
-            oallowfullscreen="oallowfullscreen"
-            webkitallowfullscreen="webkitallowfullscreen"
-            className="absolute inset-0 h-full w-full border-0"
-        />
-    </div>
-</div>

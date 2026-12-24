@@ -8,13 +8,13 @@ Queue and Steer keeps AI Chat moving while Zookeeper is working. Queue captures 
 Steer redirects the current task.
 
 <FramedImage
-  src="/documentation-assets/docs/zoo-design-studio/features/ml-ai/queue-and-steer.gif"
-  alt="Queueing and steering follow-up prompts in Zoo Design Studio AI Chat"
-  aspect="681 / 734"
-  maxHeightPx={520}
+  src="/documentation-assets/docs/zoo-design-studio/features/ml-ai/queue-and-steer/queue-follow-up.webp"
+  alt="Zookeeper Pro chat with the follow-up field available while an edit runs"
+  aspect="832 / 238"
+  maxWidthPx={500}
 />
 <div style={{textAlign: 'center', marginBottom: '1.5em', fontStyle: 'italic'}}>
-  Queue follow-up prompts while Zookeeper works, then steer the active task when direction changes
+  Type the next request in the follow-up field while Zookeeper works.
 </div>
 
 ## Queue
@@ -28,5 +28,12 @@ or asking for a check after the current edit finishes.
 Steer promotes a queued prompt into guidance for the work already in progress. Use it when the
 current task is still running and you want to correct, narrow, or redirect it without starting the
 conversation over.
+
+<FramedImage
+  src="/documentation-assets/docs/zoo-design-studio/features/ml-ai/queue-and-steer/steer.webp"
+  alt="A queued follow-up with Steer on the right, beside the Pro label"
+  aspect="435 / 65"
+  maxWidthPx={366}
+/>
 
 For the full chat workflow, see [AI Chat](/docs/zoo-design-studio/features/workspace/ai-chat).

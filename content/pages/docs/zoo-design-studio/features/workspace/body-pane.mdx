@@ -1,15 +1,12 @@
 ---
 title: Bodies Pane
-excerpt: Select and control the visibility of current bodies from the Feature Tree in Zoo Design Studio.
+excerpt: Find, hide, show, and delete individual solids in the Bodies area.
 sidebarPosition: 4
 ---
 
-The Bodies pane appears below the operation history when you open the
-[Feature Tree](/docs/zoo-design-studio/features/workspace/feature-tree). It lists the 3D bodies that
-currently result from your model, with one row for each body.
-
-Use the Feature Tree to understand how the model was built. Use the Bodies pane when you want to
-work with the resulting geometry without finding the operation that created it.
+Choose **Bodies** from an area's menu to see the current 3D bodies. To see the
+operations that produced them, open the [Feature Tree](/docs/zoo-design-studio/features/workspace/feature-tree)
+in another area.
 
 ## What You Can Do
 
@@ -18,21 +15,22 @@ work with the resulting geometry without finding the operation that created it.
 - Hide or show a body with the eye control on its row.
 - Right-click a body and choose **Delete** to remove it from the model.
 - Select and control individual copies created by a pattern. Each pattern instance has its own row.
-- Resize the Bodies pane and Feature Tree by dragging the divider between them.
+- Place Bodies beside the Feature Tree with **Arrange** and drag the divider to resize them.
 
 ## Control Body Visibility
 
-Hover over a body row to reveal its eye control. Click the control to hide the body, then click it
-again to show the body.
+1. Select a body in **Bodies** and check which solid highlights in **Modeling**.
+2. Hover over its row and select the eye control. The solid disappears from the viewport.
+   (Try this on one copy of a pattern to see the part behind it.)
+3. Select the eye again to bring the solid back.
 
 Visibility changes update the model's KCL with a `hide()` operation. A hidden body remains part of
-the design and can still be restored from the pane; hiding it does not delete its geometry.
+the design and can still be restored from the pane. Its geometry stays in the project.
 
 ## Delete a Body
 
-Right-click a body row and choose **Delete**. This immediately adds a Remove feature to the model
-history and removes that body from the Scene and the Bodies pane. Undo the operation, or remove the
-Remove feature, to restore the body.
+Right-click a body row and choose **Delete**. This adds an operation to the Feature Tree and removes the
+body from the scene and the list. Use **Undo** to restore the body.
 
 See [Delete](/docs/zoo-design-studio/features/3d-design/parametric-modeling/transforms/delete) for deleting multiple bodies and the differences between deleting, hiding, and deleting a feature.
 
@@ -52,10 +50,3 @@ possible to select or hide one instance at a time.
 - Use the pane to inspect sketches, construction planes, faces, edges, or individual modeling
   operations. Use the Feature Tree for those items.
 - Treat visibility as deletion. Hidden bodies remain in the model and in its KCL.
-
-## Key Differences in This Area
-
-- The Feature Tree shows the ordered operations that build the model; the Bodies pane shows the
-  current body-level results.
-- Selecting a body works at the geometry level while remaining linked to its source code.
-- Visibility is parametric model state recorded in KCL, not a temporary viewport-only setting.

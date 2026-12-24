@@ -1,68 +1,43 @@
 ---
 title: Modes
-excerpt: Choose between Auto, Standard, and Thoughtful modes in Zookeeper.
+excerpt: Choose the reasoning effort for a Zookeeper request in Zoo Design Studio.
 sidebarPosition: 0
 ---
 
-Zookeeper has three modes: Auto, Standard, and Thoughtful. Modes change how much reasoning
-Zookeeper applies before it responds. Use Auto when you want Zookeeper to choose for you, Standard
-for quick work, and Thoughtful for complex CAD tasks that benefit from deeper reasoning.
-
-<FramedImage
-  src="/documentation-assets/docs/zoo-design-studio/features/ml-ai/zookeeper-shaft-prompt.webp"
-  alt="Zoo Design Studio Zookeeper prompt field with a secondary shaft prompt"
-  aspect="992 / 622"
-  maxHeightPx={460}
-/>
-<div style={{textAlign: 'center', marginBottom: '1.5em', fontStyle: 'italic'}}>
-  Open the prompt controls to choose a mode before sending your request
-</div>
+In **Zookeeper**, open **Reasoning effort** in the prompt controls before sending a request.
+The selector shows which options your account can use. The [disk video](/docs/zoo-design-studio/zookeeper#change-one-dimension)
+shows **Pro**. To try the same prompt with another available mode, choose it before
+selecting **Send**. Check the dimensions in the model after the edit.
 
 ## Auto
 
-Auto chooses the model and reasoning effort for the task. Start here when you want Zookeeper to
-balance speed, cost, and capability automatically.
-
-## Thoughtful
-
-Thoughtful takes more time, but gives Zookeeper more reasoning depth. Use it for complex CAD
-modeling, multi-step edits, and workflows where quality matters more than response speed.
+Choose **Auto** to let Zookeeper choose a model for your request. This is a good starting
+point if you're switching between questions and edits.
 
 ## Standard
 
-Standard prioritizes faster responses with less reasoning depth. Use it for simple geometry
-changes, quick iterations, web search, documentation lookup, or general questions about a design.
+Choose **Standard** for a quick question or a small, well-defined edit. For example, ask
+Zookeeper to change a single extrusion length while keeping the sketch fixed.
+
+## Thoughtful
+
+Choose **Thoughtful** for work that involves several connected decisions, such as moving a
+bolt pattern while keeping it aligned with the holes in a second part. Allow more time for
+Zookeeper to work through the request.
+
+## Pro
+
+The disk tutorials use **Pro** to update the thickness and prepare a structural study.
+You can see the selected reasoning effort beside the send button. If you want to
+[run a simulation](/docs/zoo-design-studio/zookeeper#run-a-simulation), check the
+simulation permissions in Settings first. Selecting a reasoning effort doesn't change
+whether your plan includes simulations.
 
 ## Availability
 
-Your plan determines which modes you can select. Modes that are not included in your plan still
-appear in the selector with upgrade messaging, so you can see what is available on paid plans.
+Options can vary by account and plan. If a mode is disabled, check the message in the selector.
+You can choose another available mode and continue in the same chat.
 
-Free users can select Auto only. Paid plans include all three modes: Auto, Standard, and Thoughtful.
-
-### Free plan
-
-On the Free plan, Auto is selectable. Standard and Thoughtful stay visible but disabled until your
-plan includes them.
-
-<FramedImage
-  src="/documentation-assets/pages/zookeeper/zookeeper-mode-selector-free.png"
-  alt="Zookeeper mode selector for a Free user with Standard and Thoughtful unavailable and Auto selected"
-  aspect="359 / 454"
-  maxHeightPx={454}
-/>
-
-### Paid plans
-
-On paid plans, Auto, Standard, and Thoughtful are all selectable. Use Auto for automatic selection,
-Standard for speed, or Thoughtful for deeper CAD reasoning.
-
-<FramedImage
-  src="/documentation-assets/pages/zookeeper/zookeeper-mode-selector-paid.png"
-  alt="Zookeeper mode selector for a paid user with Standard, Thoughtful, and Auto available"
-  aspect="308 / 436"
-  maxHeightPx={436}
-/>
-
-For the full assistant workflow, see [Zookeeper](/docs/zoo-design-studio/zookeeper) and
-[AI Chat](/docs/zoo-design-studio/features/workspace/ai-chat).
+See [Zookeeper](/docs/zoo-design-studio/zookeeper) for example prompts and
+[Queue and Steer](/docs/zoo-design-studio/features/ml-ai/queue-and-steer) for handling
+follow-ups while a task is running.

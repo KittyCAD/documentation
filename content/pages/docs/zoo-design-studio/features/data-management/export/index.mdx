@@ -6,37 +6,31 @@ sidebarPosition: 1
 
 Export workflows send design data from Zoo Design Studio to external CAD systems, manufacturing equipment, visualization tools, and collaboration platforms. Zoo supports industry-standard export formats ensuring compatibility with downstream processes.
 
+<FramedImage
+  src="/documentation-assets/docs/zoo-design-studio/features/data-management/export/model-formats.webp"
+  alt="Export 3D model with the Type menu open and glTF, OBJ, STL, STEP, PLY, and 3DM listed"
+  aspect="1149 / 861"
+  maxWidthPx={496}
+/>
+
+Open **Export 3D model** and choose a file format under **Type**.
+
 To save a PNG of the current viewport instead of exporting model geometry, use
 [Capture Screenshot](/docs/zoo-design-studio/features/data-management/export/capture-screenshot).
-
-<div className="mx-auto w-full max-w-[800px]">
-    <div className="relative w-full aspect-video">
-        <iframe
-            src="https://www.youtube.com/embed/45fIx1zDuWk"
-            title="Import and Export in Zoo Design Studio"
-            allowFullScreen="allowfullscreen"
-            mozallowfullscreen="mozallowfullscreen"
-            msallowfullscreen="msallowfullscreen"
-            oallowfullscreen="oallowfullscreen"
-            webkitallowfullscreen="webkitallowfullscreen"
-            className="absolute inset-0 h-full w-full border-0"
-        />
-    </div>
-</div>
 
 ## Supported Export Formats
 
 {/* Keep this table in sync with modeling-app's Export command options. */}
 
 These are the formats currently exposed by Zoo Design Studio's **Export 3D model** command. The Engine API may
-support additional conversion formats that are not available in the Design Studio UI.
+support additional conversion formats that are not available in the Zoo Design Studio UI.
 
 ### CAD and Engineering Formats
 
 **SolidWorks Part (.sldprt)**
 
 If SolidWorks export is enabled for your account or organization, open a KCL
-model and choose **SLDPRT** in **Export 3D model**. Design Studio
+model and choose **SLDPRT** in **Export 3D model**. Zoo Design Studio
 prompts you to save or downloads the part when the export is ready. Contact Zoo
 Support to request access.
 

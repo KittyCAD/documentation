@@ -6,6 +6,17 @@ sidebarPosition: 2
 
 Use Intersect to create a new solid body representing only the shared volume between two or more input bodies. Intersect is essential when design intent is defined by the exact overlap between bodies rather than the full extent of each body.
 
+<div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 240px), 1fr))", gap: "1rem", alignItems: "start", marginBlock: "1.5rem" }}>
+  <figure style={{ margin: 0 }}>
+    <img src="/documentation-assets/docs/zoo-design-studio/features/3d-design/parametric-modeling/solid-modeling/boolean-operations/overlap.webp" alt="Two overlapping solids, a blue block and a gold cylinder" width={911} height={785} style={{ width: "100%", height: "auto", borderRadius: "8px" }} />
+    <figcaption style={{ marginTop: "0.45rem" }}>The cylinder overlaps one side of the block.</figcaption>
+  </figure>
+  <figure style={{ margin: 0 }}>
+    <img src="/documentation-assets/docs/zoo-design-studio/features/3d-design/parametric-modeling/solid-modeling/boolean-operations/intersect.webp" alt="The shared volume with a curved side and a flat cut face" width={809} height={803} style={{ width: "100%", height: "auto", borderRadius: "8px" }} />
+    <figcaption style={{ marginTop: "0.45rem" }}>Intersect keeps only the volume inside both bodies.</figcaption>
+  </figure>
+</div>
+
 ## Options
 
 ### Solids
@@ -35,17 +46,3 @@ Analyze material overlap in multi-body assemblies:
 - Identify weld zones in welded structures
 - Calculate interference fits for press-fit assemblies
 - Determine required clearance modifications
-
-<div className="mx-auto w-full max-w-[800px]">
-    <div className="relative w-full aspect-video">
-        <iframe
-            src="https://www.youtube.com/embed/-uTzBtl76pE"
-            allowFullScreen="allowfullscreen"
-            mozallowfullscreen="mozallowfullscreen"
-            msallowfullscreen="msallowfullscreen"
-            oallowfullscreen="oallowfullscreen"
-            webkitallowfullscreen="webkitallowfullscreen"
-            className="absolute inset-0 h-full w-full border-0"
-        />
-    </div>
-</div>

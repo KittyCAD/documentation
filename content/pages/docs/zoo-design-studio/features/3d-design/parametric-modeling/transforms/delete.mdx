@@ -4,25 +4,25 @@ excerpt: Remove selected bodies from the model with Delete in Zoo Design Studio.
 sidebarPosition: 6
 ---
 
-Delete removes whole bodies from the model and records a Remove feature in the Feature Tree.
+Delete removes whole bodies from the model and adds a **Delete** operation to the Feature Tree.
 Use it to discard unwanted results after splitting a body or to remove geometry once it has served
-its purpose. The command is named **Delete** in the app.
+its purpose.
 
 ## Delete from the toolbar or Command Bar
 
-1. Choose **Delete** from the **Transform** dropdown in the toolbar, or search for **Delete** in the
-   [Command Bar](/docs/zoo-design-studio/features/workspace/command-bar).
-2. Select the body or bodies to remove in the Scene. You can also select a body from the
-   [Bodies pane](/docs/zoo-design-studio/features/workspace/body-pane).
-3. Check the **Objects** selection in the Delete dialog, then click **Submit**.
+1. Choose **Delete** from the **Transform** menu in the toolbar. (You can also search for
+   **Delete** in the [Command Bar](/docs/zoo-design-studio/features/workspace/command-bar).)
+2. Select the body to remove in **Modeling**. (Select its row in
+   [Bodies](/docs/zoo-design-studio/features/workspace/body-pane) if another part blocks the view.)
+3. Check **Objects** in the dialog. Select **Submit** only when the intended body is selected.
 
 You can select bodies before starting the command. Multiple bodies can be removed in one Delete
 feature.
 
 ## Delete from the Bodies pane
 
-Open the [Feature Tree](/docs/zoo-design-studio/features/workspace/feature-tree), then right-click a
-body in the Bodies pane and choose **Delete**. This applies the operation immediately to that body.
+Open [Bodies](/docs/zoo-design-studio/features/workspace/body-pane) from the area menu, then
+right-click a body and choose **Delete**. This applies the operation immediately to that body.
 
 <FramedImage
   src="/documentation-assets/docs/zoo-design-studio/features/3d-design/parametric-modeling/transforms/delete/before-delete.png"
@@ -35,8 +35,8 @@ body in the Bodies pane and choose **Delete**. This applies the operation immedi
 </div>
 
 The body disappears from the Scene and the Bodies pane. The features that created it remain in the
-model history. Undo the operation, or remove its Remove feature from the Feature Tree, to restore
-the body.
+model history. To restore the body, undo the deletion or remove the **Delete** operation
+from the Feature Tree.
 
 <FramedImage
   src="/documentation-assets/docs/zoo-design-studio/features/3d-design/parametric-modeling/transforms/delete/after-delete.png"

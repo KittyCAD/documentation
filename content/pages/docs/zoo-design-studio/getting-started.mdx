@@ -1,162 +1,347 @@
 ---
 title: Getting Started
-excerpt: Zoo Design Studio quick-start reference.
+excerpt: Start a blank project, sketch a 40 mm circle and extrude it into a solid disk. Follow the step-by-step CAD tutorial without writing code.
 sidebarPosition: 1
 ---
 
-## Getting started
+<p id="getting-started">
+  Make your first part in Zoo Design Studio. Start with a blank project, draw a circle,
+  and turn it into a solid disk <strong>40 mm across</strong> and <strong>5 mm thick</strong>.
+  You can follow the entire lesson without writing code.
+</p>
 
-Browse [Features](/docs/zoo-design-studio/features) for an overview of Zoo Design Studio’s tools.
+<nav aria-label="Jump to a modeling step" style={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: "clamp(6px, 1vw, 14px)", margin: "20px auto 22px", maxWidth: "800px" }}>
+  <a href="#creating-a-new-project" style={{ display: "flex", flexDirection: "column", color: "#eff3ff", background: "#1d1d1d", border: "1px solid #414650", borderRadius: "10px", overflow: "hidden", textDecoration: "none" }}>
+    <img src="/documentation-assets/docs/zoo-design-studio/getting-started/project-planes.webp" alt="Three colored reference planes in an empty project" width="780" height="442" style={{ display: "block", width: "100%", height: "auto", margin: 0, filter: "brightness(2.54) contrast(1.77)", pointerEvents: "none" }} />
+    <span style={{ display: "flex", flex: 1, alignItems: "center", justifyContent: "center", alignContent: "center", flexWrap: "wrap", gap: "4px 0", padding: "12px 6px", borderTop: "1px solid #363940", fontSize: "clamp(13px, 2.4vw, 16px)", lineHeight: 1.25, fontWeight: 550 }}><span style={{ color: "#94b4ff", fontSize: "0.9em", textAlign: "center", minWidth: "2ch", width: "clamp(0px, (650px - 100vw) * 100, 100%)" }}>01</span><span style={{ display: "grid", placeItems: "center", padding: "0 5px", textAlign: "center", textWrap: "balance", minHeight: "clamp(0px, (650px - 100vw) * 100, 2.5em)" }}>Create a project</span><span aria-hidden="true" style={{ color: "#94b4ff", width: "clamp(0px, 100vw - 650px, 14px)", overflow: "hidden", whiteSpace: "nowrap" }}>↓</span></span>
+  </a>
+  <a href="#sketch-basics" style={{ display: "flex", flexDirection: "column", color: "#eff3ff", background: "#1d1d1d", border: "1px solid #414650", borderRadius: "10px", overflow: "hidden", textDecoration: "none" }}>
+    <img src="/documentation-assets/docs/zoo-design-studio/getting-started/disk-sketch.webp" alt="A circle centered on the origin" width="648" height="368" style={{ display: "block", width: "100%", height: "auto", margin: 0, filter: "brightness(3.28) contrast(2.8)", pointerEvents: "none" }} />
+    <span style={{ display: "flex", flex: 1, alignItems: "center", justifyContent: "center", alignContent: "center", flexWrap: "wrap", gap: "4px 0", padding: "12px 6px", borderTop: "1px solid #363940", fontSize: "clamp(13px, 2.4vw, 16px)", lineHeight: 1.25, fontWeight: 550 }}><span style={{ color: "#94b4ff", fontSize: "0.9em", textAlign: "center", minWidth: "2ch", width: "clamp(0px, (650px - 100vw) * 100, 100%)" }}>02</span><span style={{ display: "grid", placeItems: "center", padding: "0 5px", textAlign: "center", textWrap: "balance", minHeight: "clamp(0px, (650px - 100vw) * 100, 2.5em)" }}>Sketch a circle</span><span aria-hidden="true" style={{ color: "#94b4ff", width: "clamp(0px, 100vw - 650px, 14px)", overflow: "hidden", whiteSpace: "nowrap" }}>↓</span></span>
+  </a>
+  <a href="#from-2d-to-3d" style={{ display: "flex", flexDirection: "column", color: "#eff3ff", background: "#1d1d1d", border: "1px solid #414650", borderRadius: "10px", overflow: "hidden", textDecoration: "none" }}>
+    <img src="/documentation-assets/docs/zoo-design-studio/getting-started/disk-finished.webp" alt="The finished disk viewed from an angle" width="588" height="334" style={{ display: "block", width: "100%", height: "auto", margin: 0, pointerEvents: "none" }} />
+    <span style={{ display: "flex", flex: 1, alignItems: "center", justifyContent: "center", alignContent: "center", flexWrap: "wrap", gap: "4px 0", padding: "12px 6px", borderTop: "1px solid #363940", fontSize: "clamp(13px, 2.4vw, 16px)", lineHeight: 1.25, fontWeight: 550 }}><span style={{ color: "#94b4ff", fontSize: "0.9em", textAlign: "center", minWidth: "2ch", width: "clamp(0px, (650px - 100vw) * 100, 100%)" }}>03</span><span style={{ display: "grid", placeItems: "center", padding: "0 5px", textAlign: "center", textWrap: "balance", minHeight: "clamp(0px, (650px - 100vw) * 100, 2.5em)" }}>Extrude the disk</span><span aria-hidden="true" style={{ color: "#94b4ff", width: "clamp(0px, 100vw - 650px, 14px)", overflow: "hidden", whiteSpace: "nowrap" }}>↓</span></span>
+  </a>
+</nav>
 
-1. Open [Zoo Design Studio](https://zoo.dev/design-studio) and sign in or create an account.
-2. Choose the browser app or download the desktop app for your operating system.
-3. Create a project from scratch or choose **Create from Sample** on the project dashboard.
+<nav aria-label="Explore workspaces" style={{ display: "flex", alignItems: "baseline", gap: "14px", margin: "0 auto 22px", maxWidth: "800px" }}>
+  <strong style={{ color: "#b4caff", background: "#203356", padding: "2px 7px", fontSize: "12px", borderRadius: "4px", letterSpacing: "0.04em" }}>NEW!</strong>
+  <span style={{ display: "flex", flexWrap: "wrap", gap: "8px 22px" }}>
+    <a href="#manufacturing-workspace" style={{ color: "#a9c2ff", textDecoration: "underline", textUnderlineOffset: "4px" }}>Manufacturing Workspace</a>
+    <a href="#interface-workspace" style={{ color: "#a9c2ff", textDecoration: "underline", textUnderlineOffset: "4px" }}>Interface Workspace</a>
+  </span>
+</nav>
 
-New browser projects use **Personal Cloud** by default when created from Home. You can choose
-another cloud library, and the desktop app also supports Local libraries. Cloud projects are
-read-only offline. Wait for saving to finish before switching devices.
-See [Cloud Storage](/docs/zoo-design-studio/features/data-management/cloud-sync) for details.
-
-## UI overview
-
-Start with this tour of the workspace, feature tree, KCL editor, project files, and settings.
-You'll also learn about project libraries, mouse controls, measurements, and the tools for importing
-and exporting your work.
-
-<div className="mx-auto w-full max-w-[800px]">
-    <div className="relative w-full aspect-video">
-        <iframe
-            src="https://www.youtube.com/embed/q9clNqGUMdY"
-            title="UI Overview in Zoo Design Studio"
-            allowFullScreen="allowfullscreen"
-            mozallowfullscreen="mozallowfullscreen"
-            msallowfullscreen="msallowfullscreen"
-            oallowfullscreen="oallowfullscreen"
-            webkitallowfullscreen="webkitallowfullscreen"
-            className="absolute inset-0 h-full w-full border-0"
-        />
-    </div>
-</div>
+[Open Zoo Design Studio in your browser](https://app.zoo.dev) or
+[download the desktop app](https://zoo.dev/design-studio/download) and sign in.
+Follow the steps below or play each short video as you go. You can pause a clip or
+open it full screen to see a control up close.
 
 ## Creating a new project
 
-In the video below, we’ll show you how to create a new, empty project in Zoo Design Studio and start designing from scratch. We’ll also walk through how to explore and use sample projects if you’d prefer a starting point you can inspect, modify, and build on. By the end, you’ll know how to choose the right way to begin, whether you want a blank canvas or an example to work from.
+Start on **Home**. The **Commands** button is in the top bar. You can also follow along
+from an open project, as shown in the video. Your new project opens in its own tab.
 
 <div className="mx-auto w-full max-w-[800px]">
-    <div className="relative w-full aspect-video">
-        <iframe
-            src="https://www.youtube.com/embed/300B-OpLWRs"
-            title="Creating Your First Project in Zoo Design Studio"
-            allowFullScreen="allowfullscreen"
-            mozallowfullscreen="mozallowfullscreen"
-            msallowfullscreen="msallowfullscreen"
-            oallowfullscreen="oallowfullscreen"
-            webkitallowfullscreen="webkitallowfullscreen"
-            className="absolute inset-0 h-full w-full border-0"
-        />
-    </div>
+  <video
+    aria-label="Start a project in millimeters"
+    controls
+    playsInline
+    preload="metadata"
+    poster="/documentation-assets/docs/zoo-design-studio/getting-started/new-project.webp"
+    className="w-full aspect-video"
+  >
+    <source src="/documentation-assets/docs/zoo-design-studio/getting-started/new-project.mp4" type="video/mp4" />
+  </video>
 </div>
+
+1. Select **Commands** in the top bar. (You can also press **Cmd+K** on Mac or **Ctrl+K**
+   on Windows and Linux.)
+2. Type `Create project`. Select **Create project** from the results.
+3. Replace the selected title with `Disk`. (Choose another name if you already have a Disk project.)
+4. Check the fields at the top of the command. Use **Personal Cloud** for **Library** and
+   **Millimeters** for **Units**. Select a field to change its value.
+5. Select **Continue**. Wait for the **Design** workspace to open.
+
+Look for the project name on the active tab and `main.kcl` in **Project Files**.
+This is the file where Zoo Design Studio records the steps that build your part. The three colored
+sheets in the center are **reference planes**. You'll choose one to draw on.
+
+<details style={{ borderLeft: "2px solid #688ce3", padding: "6px 16px", margin: "18px 0 24px" }}>
+  <summary style={{ cursor: "pointer", fontWeight: 550 }}>Starting from an existing project or working offline?</summary>
+
+- On **Home**, use the **Create Project** button in **Projects** to open the same command.
+- To open an existing project, search for its name in **Projects**. Select **+** beside the tabs
+  to open Home without closing your design.
+- To start with a community model, [browse Aquarium](/docs/zoo-design-studio/features/data-management/aquarium).
+
+Cloud projects save as you work. Wait for **Saving** to finish before switching devices.
+Cloud projects are read-only offline. The desktop app also supports
+[local project libraries](/docs/zoo-design-studio/features/data-management/project-libraries).
+
+</details>
+
+## UI overview
+
+For this part you need two areas. **Modeling** is where you draw. The **Feature Tree**
+lists each step that builds the disk. The labels may be in different places if your
+workspace is arranged differently.
+
+<details style={{ borderLeft: "2px solid #688ce3", padding: "6px 16px", margin: "18px 0 24px" }}>
+  <summary style={{ cursor: "pointer", fontWeight: 550 }}>Where do I find an area that isn't visible?</summary>
+
+Select a collapsed area's icon to expand it. To change what an area displays, open the
+menu beside its name and choose **Feature Tree** or **Modeling**. To keep your existing areas,
+select **Arrange**, choose **Add Area**, and select **Done** after placing the new area.
+[Watch how to arrange a workspace](#make-more-room-for-the-model).
+
+</details>
 
 ## Sketch basics
 
-Learn how to draw lines, circles, arcs, and rectangles, trim sketch geometry, and add constraints
-and dimensions in this introductory lesson.
+A **sketch** is a flat drawing. You'll start on the **Top plane**, which gives you a view
+straight down at the disk.
+
+### Draw the circle
 
 <div className="mx-auto w-full max-w-[800px]">
-    <div className="relative w-full aspect-video">
-        <iframe
-            src="https://www.youtube.com/embed/Xmoc6A0pWoo"
-            title="Sketch Basics in Zoo Design Studio"
-            allowFullScreen="allowfullscreen"
-            mozallowfullscreen="mozallowfullscreen"
-            msallowfullscreen="msallowfullscreen"
-            oallowfullscreen="oallowfullscreen"
-            webkitallowfullscreen="webkitallowfullscreen"
-            className="absolute inset-0 h-full w-full border-0"
-        />
-    </div>
+  <video
+    aria-label="Sketch a circle on the Top plane"
+    controls
+    playsInline
+    preload="metadata"
+    poster="/documentation-assets/docs/zoo-design-studio/getting-started/sketch-circle.webp"
+    className="w-full aspect-video"
+  >
+    <source src="/documentation-assets/docs/zoo-design-studio/getting-started/sketch-circle.mp4" type="video/mp4" />
+  </video>
 </div>
 
-To begin creating geometry, open a project. Before starting your sketch, ensure your desired units (e.g., mm, inches) are set.
-Once ready, click the Start Sketch button. This will prompt you for a plane on which to sketch, and then you will enter 2D sketching mode. This will allow you to:
+1. In **Modeling**, select **Start Sketch**. The prompt asks you to select a plane or face.
+2. In the **Feature Tree**, select **Top plane XY**. (You can also select that plane in
+   Modeling.) Wait for the view cube to say **Top** and the sketch tools to appear.
+3. Select **Center Circle**, the plain circle icon. Move to the small dot in the middle of the
+   view. This is the **origin**, the point where the horizontal and vertical coordinates are both zero.
+4. Click once when the origin highlights. Move away from it without holding the mouse button.
+   Click again to place the rim. The exact size comes next.
+5. Press **Esc** once to stop drawing circles. Stay in the sketch for the next step.
 
--   Draw geometric elements such as lines, arcs, and circles on the active workplane.
--   Add dimensions and constraints to control the size, shape, and position of your geometry. Dimensions can also be based on parameters and formulas, allowing for powerful parametric design.
+**Check your sketch.** You should see one circle with the origin at its center.
 
-When finished, click Exit Sketch and select a 3D feature such as Extrude, Revolve, or Sweep from the feature toolbar to create a solid model.
-These tools open [modeling dialogs](/docs/zoo-design-studio/features/workspace/command-bar#modeling-dialogs)
-to select geometry and set parameters.
+<details style={{ borderLeft: "2px solid #688ce3", padding: "6px 16px", margin: "18px 0 24px" }}>
+  <summary style={{ cursor: "pointer", fontWeight: 550 }}>Why is another circle following my pointer?</summary>
 
-For holes and cutouts, continue to the [Hole](/docs/zoo-design-studio/features/3d-design/parametric-modeling/solid-modeling/modify-solids/hole) and [Boolean operations](/docs/zoo-design-studio/features/3d-design/parametric-modeling/solid-modeling/boolean-operations) guides.
+**Center Circle** stays active so you can draw more than one circle. Press **Esc** once.
+If you already placed an extra circle, select **Undo** once and check the sketch.
+
+</details>
+
+### Set the diameter
+
+The diameter is the full distance across the circle through its center. A diameter of
+40 mm gives the disk a radius of 20 mm.
+
+<div className="mx-auto w-full max-w-[800px]">
+  <video
+    aria-label="Set the circle diameter and fit the sketch"
+    controls
+    playsInline
+    preload="metadata"
+    poster="/documentation-assets/docs/zoo-design-studio/getting-started/set-diameter.webp"
+    className="w-full aspect-video"
+  >
+    <source src="/documentation-assets/docs/zoo-design-studio/getting-started/set-diameter.mp4" type="video/mp4" />
+  </video>
+</div>
+
+1. Click the circle's outline. Select **Dimension** in the sketch toolbar.
+   A line with two arrows appears across the circle.
+2. Double-click the number beside the line. Replace it with `40mm` and press **Enter** or
+   **Return**. (If the dimension already exists, start by double-clicking its number.)
+3. Select **Exit Sketch** to return to Modeling.
+4. Open **View settings** using the small arrow beside the view cube. Choose **Zoom to fit**.
+   (Skip this if the entire circle is already visible.)
+
+<FramedImage
+  src="/documentation-assets/docs/zoo-design-studio/features/3d-design/parametric-modeling/sketching/dimensions/diameter/diameter-result.webp"
+  alt="A 40 mm diameter dimension spans the circle through its center"
+  aspect="610 / 639"
+  maxHeightPx={340}
+/>
+
+A large change in diameter can put the outline outside the view. **Zoom to fit** changes
+the camera while preserving the 40 mm dimension. To edit that number later, double-click
+the sketch in the Feature Tree.
 
 ## From 2D to 3D
 
-Turn sketch profiles into solid bodies with Extrude, Sweep, Loft, and Revolve. This lesson shows
-how to select profiles, set feature inputs, and reuse dimensions through variables.
-
-**Follow along:** To try the first example, start a sketch on the XY plane, draw a circle, and
-exit the sketch. Select its filled region with Extrude and use a length of 5 mm. The video uses
-prepared sketches for its other examples; find the author's starting KCL in the
-[video's YouTube comments](https://www.youtube.com/watch?v=KRYgKR6it60).
+An **extrusion** gives a flat shape depth. The area enclosed by the circle is a **region**.
+Selecting that region tells Zoo Design Studio which area to turn into a solid.
 
 <div className="mx-auto w-full max-w-[800px]">
-    <div className="relative w-full aspect-video">
-        <iframe
-            src="https://www.youtube.com/embed/KRYgKR6it60"
-            title="Extrude, Sweep, Loft, and Revolve in Zoo Design Studio"
-            allowFullScreen="allowfullscreen"
-            mozallowfullscreen="mozallowfullscreen"
-            msallowfullscreen="msallowfullscreen"
-            oallowfullscreen="oallowfullscreen"
-            webkitallowfullscreen="webkitallowfullscreen"
-            className="absolute inset-0 h-full w-full border-0"
-        />
-    </div>
+  <video
+    aria-label="Turn a circle into a solid disk"
+    controls
+    playsInline
+    preload="metadata"
+    poster="/documentation-assets/docs/zoo-design-studio/getting-started/extrude-disk.webp"
+    className="w-full aspect-video"
+  >
+    <source src="/documentation-assets/docs/zoo-design-studio/getting-started/extrude-disk.mp4" type="video/mp4" />
+  </video>
 </div>
 
-### Continue the point-and-click series
+1. Click inside the circle, away from its outline.
+2. Select **Extrude**, the cube icon in the modeling toolbar.
+   (You can also search for **Extrude** in **Commands**.)
+3. Check **Profiles**. It should show **1 region**. If the field is empty, select it
+   and click inside the circle again.
+4. Set **Length** to `5`. Leave the other settings at their defaults and select **Submit**.
+5. Move the pointer to a corner of the view cube. When the corner highlights, click it.
+   (Drag the cube to choose your own angle.)
 
-Follow the [Point-and-Click Tutorials](/docs/zoo-design-studio/point-and-click-tutorials) for the
-remaining lessons on shell and hole features, fillets and chamfers, Boolean operations, transforms,
-construction geometry, and patterns.
+**Your disk is complete.** From an angle, you should see a flat top and a side wall.
+Look for `extrude001` in the Feature Tree. That operation gives the disk its 5 mm thickness.
+
+<details style={{ borderLeft: "2px solid #688ce3", padding: "6px 16px", margin: "18px 0 24px" }}>
+  <summary style={{ cursor: "pointer", fontWeight: 550 }}>Why does the disk still look flat?</summary>
+
+From directly above, a solid disk looks like a circle. Check for `extrude001` in the
+Feature Tree. If it's there, click a corner of the view cube to see the side. If you still
+see **Exit Sketch**, select it, click inside the circle, and choose **Extrude**.
+
+</details>
+
+## Continue the point-and-click series
+
+To change the thickness, double-click `extrude001`, set **Length** to `8`, and select **Submit**.
+Watch [how the edit changes the model and its code](/docs/zoo-design-studio/features#edit-a-feature).
+To build a part with an open center, start the
+[spacer tutorial](/docs/zoo-design-studio/point-and-click-tutorials) in a new project.
+
+## Manufacturing Workspace
+
+Try preparing a quote without sending a request. Start with the
+[disk from this lesson](#creating-a-new-project) or open a project with one saved solid part.
+
+1. Wait for **Disk** to finish saving. On the active project tab, select **Design** to open
+   the workspace menu. Choose **Manufacture**.
+2. In **Manufacturing**, select **+ New Job** (or **Submit a New Job** if your list is empty).
+   On **Parts**, check that the project name is **Disk**.
+3. Select **+ Add a Part**. In **Project Files**, choose `main.kcl` and wait for analysis to finish.
+   (For your own project, choose the saved file that contains the part you want made.)
+4. To match the example, set **Material** to **6061 Aluminum**, **Finish** to **Anodized**
+   and **Quantity** to **1**. Look for **Ready** on the part card.
+
+<FramedImage
+  src="/documentation-assets/docs/zoo-design-studio/getting-started/disk-part.jpg"
+  alt="Ready part card for main.kcl with one disk in 6061 Aluminum and an Anodized finish. Cancel and Done are at the lower left."
+  aspect="738 / 317"
+  maxWidthPx={600}
+/>
+
+**Practicing with the disk?** **Ready** means analysis is complete. Both the 5 mm disk and the 8 mm variation
+are thinner than the [12.7 mm minimum](/docs/manufacturing/getting-started#check-your-dimensions).
+Select **Cancel** on the part card, then **All jobs**. Open the
+workspace menu again and choose **Design** to return to the disk.
+
+**Using your own part?** Select **Done** to add the part to the job. Follow the
+[quote guide](/docs/manufacturing/requesting-a-quote/zds) to check which files will be
+shared and complete **Shipping** and **Review**. **Done** alone doesn't send a request.
+
+<span id="api-workspace" aria-hidden="true" style={{ display: "block", scrollMarginTop: "calc(var(--header-height, 100px) + 24px)" }} />
+
+## Interface Workspace
+
+Open any project in Zoo Design Studio to explore how an app could calculate a part's volume or surface area.
+You can browse the examples without writing code or creating an API token.
+
+1. On the active project tab, open the workspace menu by selecting **Design**
+   (or the name of your current workspace). Choose **Interface**.
+2. In **API reference**, find **Geometry Analysis** on the map. Select **Volume and area**
+   to open the example. Its numbers are sample results. Opening the card doesn't measure your disk.
+3. Select **POST /file/volume** for the amount of material in a solid, or
+   **POST /file/surface-area** for the area you might coat. Each link opens the instructions
+   for that API request. (If you already know the request name, use **Find an endpoint**.)
+
+<FramedImage
+  src="/documentation-assets/docs/zoo-design-studio/getting-started/api-workspace.jpg"
+  alt="API reference map with Volume and area selected on the right. The example links to the volume and surface area endpoints."
+  aspect="918 / 632"
+  maxHeightPx={632}
+/>
+
+**Try a first request.** Select **Make your first API call** below the map. Look for
+`pong` in the browser. That reply confirms you reached the Zoo API. Return to Zoo Design Studio
+and choose **Design** from the workspace menu to keep modeling.
+
+**Looking for a specific operation?** Under **Find an endpoint**, enter `simulation permission`.
+Choose **GET** to read your saved setting or **PUT** to see how an application changes it.
+Opening a reference page leaves your settings unchanged. To explore more tasks, open the
+[API reference](/docs/developer-tools/api).
 
 ## Zookeeper basics
 
-In this video, we introduce Zookeeper’s core capabilities and show how to work with it effectively. You’ll learn how to ask Zookeeper for actions, explanations, and guidance, and how to use conversation to explore designs, make changes, and understand design decisions. By the end, you’ll have a solid foundation for using Zookeeper as part of your design workflow.
+Open **Zookeeper** in the Disk project. Check the project name above the prompt, type a
+question, and select **Send**.
 
-<div className="mx-auto w-full max-w-[800px]">
-    <div className="relative w-full aspect-video">
-        <iframe
-            src="https://www.youtube.com/embed/oWvExe3ZFdk"
-            title="What Is Zookeeper? A Tour of the Conversational CAD Agent"
-            allowFullScreen="allowfullscreen"
-            mozallowfullscreen="mozallowfullscreen"
-            msallowfullscreen="msallowfullscreen"
-            oallowfullscreen="oallowfullscreen"
-            webkitallowfullscreen="webkitallowfullscreen"
-            className="absolute inset-0 h-full w-full border-0"
-        />
-    </div>
-</div>
+> Which operation sets the disk thickness? Explain how to change it without editing the model.
+
+When you're ready to change the part, follow the
+[Zookeeper video](/docs/zoo-design-studio/zookeeper#change-one-dimension) to increase the thickness
+to 12 mm and verify that the diameter stays at 40 mm.
+
+**Try a simulation.** With the disk open, [ask Zookeeper how it responds to a load](/docs/zoo-design-studio/zookeeper#run-a-simulation).
+You can stop at the approval card or [watch the results](/docs/zoo-design-studio/zookeeper#run-the-disk-study)
+without starting your own calculation. Running a simulation uses credits.
 
 ## KCL basics
 
-Zoo Design Studio uses a custom programming language, KCL, for geometry creation. When you use point-and-click or Zookeeper to create geometry by sketching and extruding, our system generates KCL. However, you can also write KCL directly, allowing you to create complex models using commands and functions. We also store your KCL code in text files with .kcl extension—so we refer to these as KCL files.
+[KCL](/docs/kcl) is the language Zoo Design Studio uses to describe your model. Select `main.kcl`
+in **Project Files** and open **Text Editor**. Look for `diameter` in the sketch and
+`extrude` below it. The value after `length =` controls the thickness. It can be a number
+or a name that refers to a value elsewhere in the file.
 
-While you can achieve a lot with the point-and-click, directly editing or writing KCL unlocks advanced capabilities. This includes creating complex parametric models, automating design tasks through scripting, and defining geometries that might be challenging with GUI tools alone. It also makes Zoo designs highly portable and readily version-controllable with tools such as [git](https://git-scm.com/).
+You can keep working in the Feature Tree while the editor is open. Both show the same part.
+[Compare the values after an edit](/docs/zoo-design-studio/zookeeper#check-the-edit)
+to see how these views relate.
 
-A range of KCL-based sample parts are provided as reference models for use within Zoo Design Studio. To access these:
+To model the same disk in ChatGPT, Codex, Claude or Grok, [use Zoo MCP and check the volume](/docs/developer-tools/mcp#make-and-measure-a-part).
 
-Click Create from Sample on the project dashboard to browse available KCL examples or read the [KCL book](https://zoo.dev/docs/kcl-book/intro.html).
+## Make more room for the model
+
+The video shows how to widen **Modeling** in a turntable project. Try it with your disk
+or keep your current layout.
+The video labels the code area **Code**. In the current build, look for **Text Editor**.
+
+<div className="mx-auto w-full max-w-[800px]">
+  <video
+    aria-label="Move Code below the Feature Tree and resize both areas"
+    controls
+    playsInline
+    preload="metadata"
+    poster="/documentation-assets/docs/zoo-design-studio/getting-started/arrange-workspace.webp"
+    className="w-full aspect-video"
+  >
+    <source src="/documentation-assets/docs/zoo-design-studio/getting-started/arrange-workspace.mp4" type="video/mp4" />
+  </video>
+</div>
+
+1. Select **Arrange**. (To add another area to your layout, select **Add Area**.)
+2. Drag **Code** toward the bottom edge of the **Feature Tree**. Release when the preview says
+   **Code · Below**. (Try a different edge to preview another position, or drag to the center
+   to **Swap** the areas.)
+3. Drag the horizontal divider up to see more code. Drag the vertical divider left to widen
+   **Modeling**.
+4. Select **Done** to keep the layout. (Choose **Cancel** to discard the changes.)
 
 ## Importing and exporting files
 
-Zoo Design Studio supports various file formats for interoperability with other CAD systems:
-
--   **Importing**: Add external models to your project by selecting Import from the top command bar.
-    See [Supported Import Formats](/docs/zoo-design-studio/features/data-management/import#supported-import-formats) for file extensions and support status.
--   **Exporting** — Choose **File → Export** and select a format such as **STEP**, **STL**, or **3DM**
-    for Rhino. See [Supported Export Formats](/docs/zoo-design-studio/features/data-management/export#supported-export-formats) for the full list.
--   For models created with Zookeeper, your generated geometry is automatically saved in the project folder and can be exported to any supported format at any time.
-
-See [Features](/docs/zoo-design-studio/features) for more guides on modeling and managing projects.
+- **Open another Zoo Design Studio project.** Use [Import project](/docs/zoo-design-studio/features/data-management/import#import-a-project)
+  for a folder or ZIP containing KCL files.
+- **Add an external part.** Add the file to **Project Files**, then use
+  [Import](/docs/zoo-design-studio/features/data-management/import#import-into-a-model) to bring its geometry into the model.
+- **Share the disk.** In **Commands**, choose **Export 3D model**. Select **STEP** for
+  a CAD solid or **STL** for a mesh. Review the options, confirm, and save the file.
+  See [supported formats](/docs/zoo-design-studio/features/data-management/export#supported-export-formats).

@@ -1,30 +1,35 @@
 ---
 title: Status Bar
-excerpt: The status bar at the bottom of Zoo Design Studio shows global and local context.
+excerpt: Find the active file, modeling units, selection details, and viewport tools.
 sidebarPosition: 11
 ---
 
-The Status Bar is the always-visible bar at the bottom of Zoo Design Studio while you are working
-in a project. It gives you live context about where you are, what you are doing, and what the app
-is doing around you.
+Zoo Design Studio separates workspace controls from tools that act on a particular view.
+Check which file and view are active before editing a model.
 
-## Left and Right Sides
+## Workspace status
 
-The left side is used for global information and actions, such as network or connection state and
-the camera button for
-[capturing a screenshot](/docs/zoo-design-studio/features/data-management/export/capture-screenshot).
+Look below the tabs for the active file name, **Undo**, **Redo**, and **Arrange**.
+In **Design**, select the file name to reveal it in
+[Project Files](/docs/zoo-design-studio/features/workspace/file-explorer).
 
-The right side is used for local, context-specific information, such as the current selection in the
-workspace.
+## Modeling view status
 
-## Why It Matters
+Look along the bottom of **Modeling**. The example below shows **Measure**. Select the ruler
+to open it, then select an edge to inspect its length. (Use the scales icon to open
+**Physical analysis** for the part.)
 
-- It keeps global app state visible without interrupting modeling work
-- It shows context-specific details without forcing you into another panel
-- It helps you understand what the current workspace focus or selection is doing
-- It provides quick access to viewport actions such as Capture Screenshot
+<FramedImage
+  src="/documentation-assets/docs/zoo-design-studio/features/workspace/measure-tool-status-bar.webp"
+  alt="Measure open above the camera, ruler, analysis, units, and selection controls in Modeling"
+  aspect="363 / 150"
+  maxWidthPx={310}
+/>
 
-## Related Areas
+- Use the camera to [capture a screenshot](/docs/zoo-design-studio/features/data-management/export/capture-screenshot).
+- Check **File units** before entering a dimension.
+- Use the selection filter to narrow what you can pick. The selection summary shows what
+  you've selected. If it reads **No selection**, choose geometry in the viewport.
 
-- Use [Top Bar](/docs/zoo-design-studio/features/workspace/top-bar) for navigation, sharing, and account controls
-- Use [Workspace](/docs/zoo-design-studio/features/workspace) for the broader interface structure
+See [View Controls](/docs/zoo-design-studio/features/workspace/modeling-area/view-controls)
+for ways to change the camera angle.

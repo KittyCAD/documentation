@@ -1,37 +1,34 @@
 ---
 title: Zoo Design Studio
-excerpt: Guide to the Zoo Design Studio.
+excerpt: Choose how to build your first CAD model in Zoo Design Studio. Start with a sketch, a Zookeeper prompt or KCL, then explore projects in Aquarium.
 sidebarPosition: 0
 ---
 
 ## Introduction
 
-Zoo Design Studio is a unified CAD suite for engineering and manufacturing companies.
-Like traditional CAD applications, Zoo Design Studio allows users to create and edit 3D
-models of parts and assemblies.
+[Start with your first part](/docs/zoo-design-studio/getting-started) to learn Zoo Design Studio
+by building a disk. You'll draw a circle, give it a diameter, and turn it into a solid.
+Each step has a short video and written instructions.
 
-However, unlike traditional CAD applications, Zoo Design Studio offers more than one approach
-to geometry creation. It also includes **Zookeeper**, a conversational CAD agent that enables
-design engineers to use AI to create and iterate on complex designs.
+## What would you like to do?
 
-By supporting traditional point-and-click interactions, programmatic
-geometry creation with code, and natural-language interactions via Zookeeper, Zoo Design Studio
-allows users to flexibly weave edits to their designs between these three approaches.
+| Goal | Where to start |
+| --- | --- |
+| Make a part from a blank project | [Create a project and sketch a disk](/docs/zoo-design-studio/getting-started#creating-a-new-project) |
+| Practice a second part | [Build a spacer with a through-hole and a beveled rim](/docs/zoo-design-studio/point-and-click-tutorials) |
+| Ask for a design change | [Use Zookeeper to change a dimension](/docs/zoo-design-studio/zookeeper#change-one-dimension) |
+| Model a part from ChatGPT, Codex, Claude or Grok | [Connect Zoo MCP and measure a disk](/docs/developer-tools/mcp) |
+| Explore how a part responds to a force | [Set up a simulation in Zookeeper](/docs/zoo-design-studio/zookeeper#run-a-simulation) |
+| See the code behind a feature | [Change an extrusion and watch its KCL update](/docs/zoo-design-studio/features#edit-a-feature) |
+| Start from a community design | [Find and open a model in Aquarium](/docs/zoo-design-studio/features/data-management/aquarium) |
+| Bring in an existing file | [Import a project or add a CAD part](/docs/zoo-design-studio/features/data-management/import) |
 
-Zoo Design Studio is built using a proprietary geometry engine, and is GPU-based,
-cloud-implemented, API-accessible, and dynamically scalable.
+## How the tools work together
 
-This guide will help you get started with Zoo Design Studio, and is intended for
-first-time users. It covers the following topics:
+In **Design**, a sketch and an extrusion show up as steps in the **Feature Tree**.
+Zoo Design Studio records those steps in [KCL](/docs/kcl), the language that describes the model.
+Open **Text Editor** to see the same design in code. An edit in the Feature Tree, a change
+to the KCL, or a request to **Zookeeper** can all update the same part.
 
-- [Getting started](/docs/zoo-design-studio/getting-started#getting-started)
-- [Point-and-click tutorials](/docs/zoo-design-studio/point-and-click-tutorials)
-- [Creating a new project](/docs/zoo-design-studio/getting-started#creating-a-new-project)
-- [Zookeeper basics](/docs/zoo-design-studio/getting-started#zookeeper-basics)
-- [Sketch basics](/docs/zoo-design-studio/getting-started#sketch-basics)
-- [KCL basics](/docs/zoo-design-studio/getting-started#kcl-basics)
-- [Importing and exporting files](/docs/zoo-design-studio/getting-started#importing-and-exporting-files)
-
-For a guided introduction to modeling with the visual tools, follow the
-[Point-and-Click Tutorials](/docs/zoo-design-studio/point-and-click-tutorials). For more tips and
-deeper dives, visit our <a href="https://www.youtube.com/@zoodotdev" target="_blank">YouTube channel</a>.
+To set up your screen, [arrange the areas in your workspace](/docs/zoo-design-studio/getting-started#make-more-room-for-the-model).
+For a particular tool, use the [Features guide](/docs/zoo-design-studio/features).

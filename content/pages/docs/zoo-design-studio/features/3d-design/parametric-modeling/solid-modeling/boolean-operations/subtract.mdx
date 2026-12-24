@@ -6,34 +6,15 @@ sidebarPosition: 1
 
 Use Subtract to remove one or more tool bodies from target bodies, creating cavities, cutaways, pockets, and negative-space features. Subtract is the primary boolean operation for body-against-body material removal in complex assemblies.
 
-<div className="mx-auto w-full max-w-[800px]">
-    <div className="relative w-full aspect-video">
-        <iframe
-            src="https://www.youtube.com/embed/b6QxAg09JUs"
-            allowFullScreen="allowfullscreen"
-            mozallowfullscreen="mozallowfullscreen"
-            msallowfullscreen="msallowfullscreen"
-            oallowfullscreen="oallowfullscreen"
-            webkitallowfullscreen="webkitallowfullscreen"
-            className="absolute inset-0 h-full w-full border-0"
-        />
-    </div>
-</div>
-
-Material removal.
-
-<div className="mx-auto w-full max-w-[800px]">
-    <div className="relative w-full aspect-video">
-        <iframe
-            src="https://www.youtube.com/embed/1Aqmm0abGJI"
-            allowFullScreen="allowfullscreen"
-            mozallowfullscreen="mozallowfullscreen"
-            msallowfullscreen="msallowfullscreen"
-            oallowfullscreen="oallowfullscreen"
-            webkitallowfullscreen="webkitallowfullscreen"
-            className="absolute inset-0 h-full w-full border-0"
-        />
-    </div>
+<div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 240px), 1fr))", gap: "1rem", alignItems: "start", marginBlock: "1.5rem" }}>
+  <figure style={{ margin: 0 }}>
+    <img src="/documentation-assets/docs/zoo-design-studio/features/3d-design/parametric-modeling/solid-modeling/boolean-operations/overlap.webp" alt="Two overlapping solids, a blue block and a gold cylinder" width={911} height={785} style={{ width: "100%", height: "auto", borderRadius: "8px" }} />
+    <figcaption style={{ marginTop: "0.45rem" }}>The cylinder overlaps one side of the block.</figcaption>
+  </figure>
+  <figure style={{ margin: 0 }}>
+    <img src="/documentation-assets/docs/zoo-design-studio/features/3d-design/parametric-modeling/solid-modeling/boolean-operations/subtract.webp" alt="Blue block with a curved pocket cut into one side" width={1057} height={911} style={{ width: "100%", height: "auto", borderRadius: "8px" }} />
+    <figcaption style={{ marginTop: "0.45rem" }}>Subtract removes the part of the block inside the cylinder.</figcaption>
+  </figure>
 </div>
 
 ## Options

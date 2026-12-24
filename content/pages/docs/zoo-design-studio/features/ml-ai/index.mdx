@@ -1,95 +1,87 @@
 ---
 title: ML / AI
-excerpt: AI-assisted modeling and analysis workflows in Zoo Design Studio.
+excerpt: Use Zookeeper to create or edit a model, set up a simulation, and check the result.
 sidebarPosition: 3
 ---
 
-Zoo Design Studio includes AI-assisted workflows for geometry creation, design analysis, and
-iterative refinement.
+[Zookeeper](/docs/zoo-design-studio/zookeeper) is the CAD agent in Zoo Design Studio.
+Open a project in **Design**, expand **Zookeeper**, and check the project name above
+the message box. Choose a task below to try it on a practice part.
+
+| I want to… | Start here |
+| --- | --- |
+| Understand a model before editing it | [Ask which feature controls the thickness](/docs/zoo-design-studio/zookeeper#start-a-chat) |
+| Create a part from a description | [Make a spacer with three named dimensions](/docs/zoo-design-studio/zookeeper#make-a-spacer) |
+| Change one dimension | [Thicken a disk and check the edit](/docs/zoo-design-studio/zookeeper#change-one-dimension) |
+| Point to a specific edge | [Ask for a fillet on a selection](/docs/zoo-design-studio/zookeeper#selection-awareness) |
+| Test how a part responds to a force | [Set up a structural simulation](/docs/zoo-design-studio/zookeeper#run-a-simulation) |
+
+## Simulation
+
+With the [disk from Getting Started](/docs/zoo-design-studio/getting-started#from-2d-to-3d)
+open, describe how the disk is held, where the force acts, and which material to use.
 
 <FramedImage
-  src="/documentation-assets/docs/zoo-design-studio/features/ml-ai/zookeeper-shaft-prompt.webp"
-  alt="Zoo Design Studio Zookeeper prompt field with a secondary shaft prompt"
-  aspect="992 / 622"
-  maxHeightPx={460}
+  src="/documentation-assets/docs/zoo-design-studio/zookeeper/disk-simulation-prompt.jpg"
+  alt="Zookeeper Pro prompt asking for a fixed bottom face, a total downward force of 10 N on top, and aluminum 6061-T6"
+  aspect="526 / 185"
+  maxWidthPx={462}
 />
-<div style={{textAlign: 'center', marginBottom: '1.5em', fontStyle: 'italic'}}>
-  Describe the part or edit in the Zookeeper prompt, then refine the model with follow-up prompts
-</div>
 
-Most in-app ML and AI workflows route through
-[Zookeeper](/docs/zoo-design-studio/zookeeper), Zoo Design Studio's conversational CAD agent. Start
-there for the main user workflow around AI-assisted geometry creation, modification, and design
-reasoning.
+A run uses credits. Before you send the request, [check Simulation permissions](/docs/zoo-design-studio/zookeeper#before-you-send-the-request).
+The [walkthrough](/docs/zoo-design-studio/zookeeper#describe-the-test) shows how to review
+the proposed calculation and cancel it for practice. The [Simulation guide](/docs/zoo-design-studio/features/simulation)
+explains how to read a proposal and inspect a completed run.
 
 ## Image previews
 
-Click an image or snapshot returned by Zookeeper to open an enlarged preview. The image fits inside
-the dialog. Press Escape, click outside the dialog, or use **Close preview** to close it.
-
-Use **Download** beside the image filename to save a copy.
+Select an image in a Zookeeper response to enlarge it. Press **Esc**, click outside the dialog,
+or choose **Close preview** to return to chat. Use **Download** beside the filename to save it.
 
 ## Modes
 
-[Modes](/docs/zoo-design-studio/features/ml-ai/modes) covers Auto, Standard, and Thoughtful modes,
-including how each mode balances reasoning depth and speed, and how plan availability affects the
-selector.
+Open **Reasoning effort** beside the send button. The videos use **Pro**.
+See [Modes](/docs/zoo-design-studio/features/ml-ai/modes) to compare the options on your account.
 
 ## Queue and Steer
 
-[Queue and Steer](/docs/zoo-design-studio/features/ml-ai/queue-and-steer) lets you add follow-up
-prompts while Zookeeper is still working and redirect the active task when your intent changes.
+Use **Queue** to save a follow-up until the current task finishes. Use **Steer** to correct
+the current task while it's running. See [Queue and Steer](/docs/zoo-design-studio/features/ml-ai/queue-and-steer).
 
 ## Zoodle
 
-[Zoodle](/docs/zoo-design-studio/features/ml-ai/zoodle) lets you draw directly on the model viewport
-and send that visual guidance to Zookeeper. Use it when a marked-up region, edge, or face is clearer
-than a text-only instruction.
+To show where a feature should go, [draw on the model with Zoodle](/docs/zoo-design-studio/features/ml-ai/zoodle).
+Select **Attach to chat** and add the dimensions you need in the message.
 
 ## Revertible AI Changes
 
-[Revertible AI Changes](/docs/zoo-design-studio/features/ml-ai/revertible-ai-changes) lets you
-explore larger Zookeeper edits with undo and redo. Use it to compare an AI-generated result against
-the previous design state, move through manual and AI edits together, and restore files created or
-deleted by Zookeeper.
+After a request finishes, check which history controls are available. **Undo** steps back
+through recorded changes. **Redo** reapplies the last change you undid.
+See [Revertible AI Changes](/docs/zoo-design-studio/features/ml-ai/revertible-ai-changes).
 
 ## Project Instructions
 
-[Project Instructions](/docs/zoo-design-studio/features/ml-ai/project-instructions) explains how to
-add an `AGENTS.md` file to a project for durable Zookeeper preferences such as units, naming,
-modeling conventions, and custom-function policy.
+If you repeat the same instructions in several prompts, put them in `AGENTS.md` in the project.
+For example, specify the units and naming conventions for new parts.
+See [Project Instructions](/docs/zoo-design-studio/features/ml-ai/project-instructions).
 
 ## Troubleshooting unexpected Zookeeper behavior
 
-If Zookeeper takes a strange path, gets stuck, or produces a result that should have been simpler,
-ask it why. The answer can give useful context for your next step and help decide whether the
-behavior should be reported. For example:
-
-> This should have been a simple two-feature operation, but it took much longer and produced poor
-> results. What pushed you toward that strategy?
-
-That reply can help separate prompt ambiguity from a connection or runtime issue, reasoning failure,
-KCL or modeling-kernel issue, or system-prompt problem.
-
-If it still looks like a product issue, use **Export conversation** from the Zookeeper menu and send
-the export with what you expected and what happened. The export lets Zoo engineers inspect the
-reasoning, map it back to the actual steps Zookeeper took, and make targeted fixes.
+1. Check the project name and your selection. Open **View activity** to see where work stopped.
+2. In the same chat, explain what you expected and what changed. For example, ask
+   “I wanted to change the thickness only. Which edit changed the diameter?”
+3. To report an issue, open the **…** menu beside **New chat** and select **Export conversation**.
+   Include the steps that led to the issue, what you expected, and what happened.
+   Review the export for private project details before sharing it.
 
 <FramedImage
-  src="/documentation-assets/docs/zoo-design-studio/features/ml-ai/zookeeper-export-conversation.webp"
-  alt="Zookeeper menu showing the Export conversation action"
-  aspect="888 / 474"
-  maxHeightPx="360"
+  src="/documentation-assets/docs/zoo-design-studio/features/ml-ai/zookeeper-export-conversation.jpg"
+  alt="Export conversation in the menu beside New chat"
+  aspect="441 / 70"
+  maxWidthPx={370}
 />
-<br />
-<div style={{textAlign: 'center', marginBottom: '1.5em', fontStyle: 'italic'}}>
-  Export the Zookeeper conversation when you need to report unexpected behavior
-</div>
 
-Support channels:
-
-- [Zoo Community Forum](https://community.zoo.dev/) for workflow questions and public discussion.
-- [Discord](https://discord.gg/JQEpHR7Nt2) for faster back-and-forth with the team and other users.
-- [GitHub](https://github.com/KittyCAD/modeling-app/issues/new) for public bug reports.
-- For direct help, email [support@zoo.dev](mailto:support@zoo.dev) or use the
-  [support form](/contact?type=support).
+For direct help, email [support@zoo.dev](mailto:support@zoo.dev) or use the
+[support form](/contact?type=support). Ask a public question on the
+[Zoo Community Forum](https://community.zoo.dev/) or [Discord](https://discord.gg/JQEpHR7Nt2).
+You can also [report a public bug on GitHub](https://github.com/KittyCAD/modeling-app/issues/new).
