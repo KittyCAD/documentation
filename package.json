@@ -3,7 +3,7 @@
     "version": "0.1.0",
     "private": false,
     "scripts": {
-        "build": "contentlayer2 build",
+        "build": "node scripts/build.mjs",
         "test:metadata": "node --test scripts/metadata-validation.test.mjs",
         "check:images": "node --test scripts/check-framed-image-aspects.test.mjs && node scripts/check-framed-image-aspects.mjs",
         "dev": "contentlayer2 dev"
@@ -15,7 +15,9 @@
         "remark-math": "^6.0.0"
     },
     "devDependencies": {
+        "@mdx-js/mdx": "^3.1.1",
         "image-size": "^2.1.0",
-        "react": "^19.3.1"
+        "react": "^19.3.1",
+        "remark-frontmatter": "^5.0.0"
     }
 }
