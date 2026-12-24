@@ -1,9 +1,11 @@
 ---
 title: 'CLI Manual'
-excerpt: 'The command-line interface for Zoo.'
+excerpt: Install the Zoo CLI, sign in and automate CAD tasks from your terminal. Use Zoo MCP to work from ChatGPT, Codex, Claude or Grok instead.
 ---
 
 Zoo CLI, or `zoo`, is a command-line interface to Zoo for use in your terminal or your scripts.
+
+For interactive CAD in ChatGPT, Codex, Claude or Grok, [connect Zoo MCP](/docs/developer-tools/mcp). Use the CLI for repeatable scripts and batch conversions.
 
 -   [Available commands](/docs/cli/manual/zoo)
 

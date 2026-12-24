@@ -1,149 +1,171 @@
 ---
 title: Zoo MCP
-excerpt: Use Zoo from Claude, Codex, and other MCP-compatible AI tools while keeping your CAD workflow editable and inspectable.
+excerpt: Connect ChatGPT, Codex, Claude or Grok to Zoo for parametric CAD. Build an editable KCL model, measure geometry and convert STEP files to STL.
 sidebarPosition: 2
 ---
 
-Zoo MCP connects Zoo to AI tools that support the Model Context Protocol, or MCP.
+<span id="what-it-is" />
+<span id="what-it-gives-you" />
+<span id="why-people-use-it" />
 
-In plain English, that means you can use the AI tool you already like, such as Claude or Codex, and let it call Zoo's modeling, file, and CAD utilities behind the scenes.
+Zoo MCP is a **Model Context Protocol (MCP) server for computer-aided design (CAD)**.
+It lets an AI assistant use Zoo to build a 3D part, preview it and measure the geometry.
+The model is defined in [KCL](/docs/kcl), so you can change a dimension later without redrawing the part.
 
-You stay in your preferred assistant. Zoo provides the engineering infrastructure.
+**Choose your assistant**
 
-## What it is
+[ChatGPT](#connect-chatgpt) · [Codex](#connect-codex) · [Claude](#connect-claude) · [Grok](#connect-grok)
 
-Zoo MCP is a bridge between an AI client and Zoo's design tools.
+**Already connected?** [Make and measure a part](#make-and-measure-a-part) or
+[inspect a CAD file and convert STEP to STL](#inspect-and-convert-cad-files).
 
-Instead of asking a general-purpose AI model to guess at CAD, you let that AI tool call supported Zoo utilities for CAD work.
+<span id="chatgpt-and-claude-plugins" />
+<span id="how-it-works" />
 
-At a high level, that means Zoo MCP is a way to bring Zoo-backed CAD generation and editing workflows into other AI tools.
+## Connect ChatGPT
 
-The official package describes it as an MCP server that houses various Zoo-built utilities. In practice, the value is that those utilities are connected to Zoo's engineering stack instead of a generic model guessing at geometry.
+1. Open the [Zoo plugin for ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6b19bd8263fc819183aada67727cdb8f),
+   select **Connect** and sign in to your Zoo account. Review the access requested.
+2. Start a new chat. Type `@` and select **Zoo**. This uses Zoo’s hosted server.
+   You can skip the local installation and API token.
+3. Ask “Use Zoo to look up the KCL function for extruding a sketch. Show me the reference.”
+   Check that the response points to [extrude](/docs/kcl-std/functions/std-sketch-extrude).
 
-That difference matters. The AI tool is still the interface you talk to, but Zoo is doing the engineering work underneath.
+If Zoo isn't listed, check which [plugins are available in your workspace](https://learn.chatgpt.com/docs/plugins).
 
-## What it gives you
+## Connect Codex
 
-With Zoo MCP, an MCP-compatible AI client can work through Zoo-backed utilities instead of trying to invent CAD from scratch.
+If your Codex environment offers **Zoo** in **Plugins**, install it and connect your Zoo account.
+Open a new chat and try the reference lookup above.
 
-That means the workflow can stay closer to real engineering outputs:
+For a project on your computer, you can run the [local Zoo MCP server](https://github.com/KittyCAD/mcp)
+with Codex. Choose one connection to start so it’s clear which server is handling the request.
 
-- supported Zoo CAD utilities
-- Zoo-backed model generation and editing flows
-- outputs you can review in a real design workflow instead of treating them as throwaway AI artifacts
+### Local setup
 
-That is the key point. Zoo MCP is not "an AI chatbot with a CAD vibe." It is a way to give AI tools access to Zoo-backed CAD workflows.
+1. [Install uv](https://docs.astral.sh/uv/getting-started/installation/) and check that
+   `uvx --version` works in your terminal.
+2. [Create a Zoo API token](/account/developer). Set the
+   `ZOO_API_TOKEN` environment variable in the shell that starts Codex.
+   Keep the token out of prompts, project files and version control.
+3. Add the following entry to `~/.codex/config.toml`. If you already have a
+   `[mcp_servers.zoo]` section, update that section instead of adding a second one.
 
-## Why people use it
-
-Zoo MCP is useful because it lets engineers keep the AI tool they already know while getting results that fit a real CAD workflow.
-
-The important part is not "AI integration" by itself. The important part is that the output can stay closer to something you can inspect, edit, and keep working on.
-
-Engineers use it because they want:
-
-- editable outputs instead of throwaway AI geometry
-- a path toward parametric CAD instead of dead-end meshes
-- Zoo-backed generation and editing instead of pure text guessing
-- the ability to inspect files and model results in [Zoo Design Studio](/docs/zoo-design-studio) while the AI tool is working
-- a way to use Claude, Codex, or another preferred client without giving up engineering control
-
-The language here should stay simple, but the value is very engineering-specific: better CAD outcomes, better editability, and a cleaner path from AI assistance into real design work.
-
-## Why Zoo MCP instead of a general AI tool alone
-
-General AI tools are good at language. They are not, by themselves, a CAD engine, a file conversion pipeline, or a parametric modeling system.
-
-Zoo MCP gives those tools access to systems that are purpose-built for engineering work.
-
-That matters because Zoo is a strong choice when you want:
-
-- editable parametric CAD workflows
-- better file-format handling across design pipelines
-- real geometry and analysis tools instead of text-only guesses
-- a path from AI-generated output into a workflow your team can keep editing
-
-If you want to use your own AI tools to generate fully editable parametric CAD, Zoo MCP is the point of connection.
-
-## How it works
-
-1. Connect your AI tool to Zoo MCP.
-2. Ask it to create, edit, convert, or inspect a model.
-3. The AI tool calls Zoo tools through MCP.
-4. Review the resulting files, models, or KCL in Zoo.
-
-A simple way to work is to keep your AI tool open on one side and Zoo Design Studio on the other.
-
-That way you can watch the assistant create or edit files while you inspect the results in a real CAD environment.
-
-## Typical workflow
-
-Here is the practical version:
-
-1. Open Claude Code, Codex, or another MCP-compatible client.
-2. Connect it to Zoo MCP.
-3. Ask it to generate a part, modify a design, or convert a file.
-4. Open the output in Zoo Design Studio.
-5. Review the geometry, inspect the files, and keep editing.
-
-This is a good fit for teams that want AI-assisted modeling without giving up the ability to inspect and revise the result.
-
-## Example walkthrough
-
-Here is a simple version using Codex or Claude Code:
-
-1. Open your MCP-compatible AI client.
-2. Connect Zoo MCP with `uvx zoo-mcp` and your `ZOO_API_TOKEN`.
-3. Ask for something concrete, for example: "Create a simple mounting bracket with two bolt holes."
-4. Have the assistant save `main.kcl` and any required project files in a dedicated CAD project folder using the client's authorized file-editing tools.
-5. Have it execute the saved project through Zoo MCP using `kcl_path` and inspect the geometry.
-6. Deliver the saved KCL project.
-
-This is the practical benefit of Zoo MCP. You can stay inside the AI tool you already like while still checking the resulting CAD work in Zoo Design Studio.
-
-## ChatGPT and Claude Plugins
-
-The ChatGPT plugin and Claude connector use Zoo's hosted MCP server. You can sign in with your Zoo account without installing a local server or creating an API token.
-
-- **ChatGPT** — Open the [Zoo plugin](https://chatgpt.com/plugins/plugin_asdk_app_6b19bd8263fc819183aada67727cdb8f) and select **Connect**. After signing in, type `@` in a new chat and select **Zoo**. See [OpenAI's guide to installing and using plugins](https://learn.chatgpt.com/docs/plugins#install-and-use-a-plugin).
-- **Claude** — Open the [Zoo connector](https://claude.ai/plugins/id/plugin_014npPJ4CcC8j9bzRZe9TYk3) or search for **Zoo** in the [Connectors Directory](https://claude.ai/connectors). Select **Connect** and approve the requested access. See [Anthropic's guide to connecting a service to Claude](https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities#h_815337b08c).
-
-## Local Setup
-
-You need a Zoo API token first.
-
-Create one here: [Create an API Token](/account/developer)
-
-Zoo MCP does not have a separate fee, but tools that use Zoo's hosted services count as API usage outside Zoo Design Studio. See the [API pricing FAQ](/docs/faq#faq-api-pricing) for current billing details.
-
-If your MCP client uses separate form fields, a simple setup looks like this:
-
-| Field | Value |
-| --- | --- |
-| Command | `uvx` |
-| Arguments | `zoo-mcp` |
-| Environment variable | `ZOO_API_TOKEN=your-token` |
-| Working directory | your project folder |
-
-If your client only accepts a single command, use:
-
-```bash
-uvx zoo-mcp
+```toml
+[mcp_servers.zoo]
+command = "uvx"
+args = ["zoo-mcp"]
+env_vars = ["ZOO_API_TOKEN"]
 ```
 
-If your client supports environment-variable passthrough, pass through `ZOO_API_TOKEN`.
+4. Restart Codex. If you use the CLI, run `codex mcp list` and look for `zoo`.
+   Try the KCL reference lookup in a new chat. For more options, see
+   [MCP configuration in Codex](https://learn.chatgpt.com/docs/extend/mcp?surface=cli).
 
-## Good fit if
+Other local MCP clients can launch `uvx zoo-mcp` and pass through `ZOO_API_TOKEN`.
+The server runs on your computer, but modeling and some file operations still send data to Zoo.
+Only use files you’re allowed to share.
 
-Zoo MCP is especially useful if you want to:
+## Connect Claude
 
-- use Claude or Codex instead of switching to a brand-new AI interface
-- generate CAD with infrastructure that was built for engineering tasks
-- keep outputs editable and reviewable
-- move between AI assistance and Zoo Design Studio without losing control of the model
+Open the [Zoo connector for Claude](https://claude.ai/plugins/id/plugin_014npPJ4CcC8j9bzRZe9TYk3),
+select **Connect** and sign in with Zoo. Approve the requested access, then try the
+example below. The hosted connector doesn’t require a local server or API token.
 
-## Next steps
+## Connect Grok
 
-- [Create an API Token](/account/developer)
-- [Open Zoo Design Studio docs](/docs/zoo-design-studio)
-- [Read the API overview](/docs/developer-tools/api)
+If your workspace allows [custom MCP connectors](https://docs.grok.com/grok/connectors),
+you can connect Grok to Zoo’s hosted server.
+
+1. Open [Grok Connectors](https://grok.com/connectors), select **New Connector** and choose **Custom**.
+2. Enter `https://api.zoo.dev/mcp` as the server URL. If Grok asks for a name, enter `Zoo`.
+3. Sign in to Zoo and review the requested permissions. Open a new chat with the connector enabled.
+4. Ask “Use Zoo to look up the KCL function for extruding a sketch. Show me the reference.”
+   Check for a Zoo tool call and a link to [extrude](/docs/kcl-std/functions/std-sketch-extrude).
+
+If **Custom** is unavailable, ask your workspace admin about connector access.
+
+### Grok Build terminal
+
+If you use [Grok Build in the terminal](https://docs.grok.com/build/features/mcp-servers),
+you can add the hosted server from the command line.
+
+```sh
+grok mcp add --transport http zoo https://api.zoo.dev/mcp
+grok mcp list
+```
+
+Look for `zoo` in the list. Approve the sign-in prompt in your browser on first use.
+If the connection fails, run `grok mcp doctor zoo` to check the configuration.
+
+<span id="example-walkthrough" />
+<span id="typical-workflow" />
+
+## Make and measure a part
+
+Try a simple disk using the circle and extrusion from [Getting Started](/docs/zoo-design-studio/getting-started#from-2d-to-3d).
+This example checks whether the geometry matches your request.
+
+> Use Zoo to create a solid disk 40 mm in diameter and 5 mm thick. Use named KCL parameters
+> for diameter and thickness. Show me the KCL, an isometric preview, the bounding box in mm
+> and the volume in cubic millimeters.
+
+Look for three dimensions of **40 × 40 × 5 mm** when the disk lies flat.
+The expected volume is about **6,283 mm³**. You can check it with the cylinder formula,
+π × radius² × thickness, using a 20 mm radius.
+
+> Change only the thickness to 8 mm. Evaluate the updated KCL and compare both volumes.
+
+The diameter should stay at 40 mm. The volume should increase by 60% to about **10,053 mm³**.
+If you only see a calculation, ask the assistant to run the model in Zoo and report the measured value.
+
+### Keep the editable model
+
+A preview image doesn’t contain the source. Copy the KCL into `main.kcl` in a new
+[Zoo Design Studio project](/docs/zoo-design-studio/getting-started#creating-a-new-project).
+Open [Code Editor](/docs/zoo-design-studio/features/workspace/code-editor) to change a parameter.
+
+In Codex, you can ask the client to save `main.kcl` in an empty project folder it can write to.
+Then ask it to evaluate the saved file with Zoo MCP using `kcl_path`. Running inline
+KCL alone doesn’t save the source. Keep any imported files with the project.
+
+## Inspect and convert CAD files
+
+For these examples, use a client and server that can read your file. A hosted connection
+can’t open a path on your computer just because you typed it into chat. For a local file,
+use the Codex setup above and open the folder containing the part.
+
+- **Measure a part.** “Use Zoo to report the bounding box, surface area and volume of
+  `bracket.step`. Label the units and tell me which axis is longest.”
+- **Convert STEP to STL.** “Convert `bracket.step` to `bracket-print.stl` with Zoo.
+  Leave the original untouched. Stop if the output file already exists.”
+- **Check machining limits.** “Look up Zoo’s CNC design guidelines. Compare this part’s
+  dimensions with the published size limits and list what still needs review.”
+
+Keep the STEP or KCL source for future changes. STL stores a mesh.
+A size check is only one part of a [manufacturing review](/docs/manufacturing/preparing-parts).
+To submit your design, [request a quote](/docs/manufacturing/requesting-a-quote).
+
+<span id="why-zoo-mcp-instead-of-a-general-ai-tool-alone" />
+<span id="good-fit-if" />
+<span id="next-steps" />
+
+## Choose the right Zoo tool
+
+| What you want to do | Where to start |
+| --- | --- |
+| Work on a CAD model from ChatGPT, Codex, Claude or Grok | Zoo MCP |
+| Design in Zoo Design Studio or run a structural simulation | [Zookeeper](/docs/zoo-design-studio/zookeeper#choose-when-zookeeper-can-run-simulations) |
+| Repeat a file conversion in a terminal or script | [Zoo CLI](/docs/developer-tools/cli/manual) |
+| Add CAD modeling or conversion to your own software | [Engine API](/docs/developer-tools/engine-api) or [File Format API](/docs/developer-tools/file-format-api) |
+| Send a natural language CAD request from your application | [Agent API](/docs/developer-tools/agent-api) |
+
+## Access and usage
+
+Zoo MCP has no separate fee. Calls to hosted Zoo services can count as API usage
+outside Zoo Design Studio. Check [endpoint billing](/docs/developer-tools/api/billing)
+and the [API pricing FAQ](/docs/faq#faq-api-pricing) before running a large batch.
+
+Available actions depend on your client and account. Check the project and destination
+before approving a file change, deletion or hosted job. For a first test, use a copy
+of a project or start with the disk above.
