@@ -116,6 +116,8 @@ leave this at the default.
 Zoo Design Studio writes KCL behind the scenes. Here’s an example of a solid loft in KCL:
 
 ```kcl
+@settings(kclVersion = 3.0)
+
 rectangleSketch = sketch(on = XY) {
     line1 = line(start = [var -6.34mm, var 5.82mm], end = [var 6.42mm, var 5.82mm])
     line2 = line(start = [var 6.42mm, var 5.82mm], end = [var 6.42mm, var -5.95mm])
