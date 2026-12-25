@@ -253,6 +253,8 @@ geometry with `MERGE`.
 Zoo Design Studio writes KCL behind the scenes. Here’s an example of a solid extrude in KCL:
 
 ```kcl
+@settings(kclVersion = 3.0)
+
 mySketch = sketch(on = XY) {
   circle1 = circle(start = [var -3mm, var 1mm], center = [var -4mm, var 2mm])
 }
