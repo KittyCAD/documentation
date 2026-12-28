@@ -4,30 +4,31 @@ excerpt: Interface and display settings in Zoo Design Studio.
 sidebarPosition: 12
 ---
 
-Settings covers workspace-level preferences and display controls used while modeling in Zoo Design
-Studio. This section is for interface options that affect how geometry is shown or how the workspace
-behaves, rather than for geometry-editing features themselves.
+Use the search box in the Settings sidebar to find a preference by name, or select a category
+such as **App** or **Modeling**. Select [Keybindings](/docs/zoo-design-studio/features/workspace/settings/keybindings)
+to look up keyboard shortcuts.
 
-<FramedImage
-  src="/documentation-assets/docs/zoo-design-studio/features/workspace/settings/settings.webp"
-  alt="Zoo Design Studio settings"
-  aspect="1594 / 1498"
-  maxHeightPx={460}
-/>
+## Choose where a change applies
 
-ZDS organizes settings into four main groups:
+Open a project and select **Modeling**. Next to **Default Unit**, choose **User** to set a
+default for your projects or **This project** to set a different unit for the open project.
+Changing the selector alone leaves both values untouched.
 
-- [User Settings](/docs/zoo-design-studio/features/workspace/settings/user-settings), which apply
-  globally to your account and are stored in `user.toml`
-- [This Project](/docs/zoo-design-studio/features/workspace/settings/this-project), which apply only
-  to the current project and are stored in `project.toml`
-- [Keybindings](/docs/zoo-design-studio/features/workspace/settings/keybindings), which show
-  keyboard shortcuts grouped by workflow
-- `Plugins`, which lets you turn optional bundled features, such as
-  [Export to Slicer](/docs/zoo-design-studio/features/data-management/export/export-to-slicer), on
-  or off
+- [User settings](/docs/zoo-design-studio/features/workspace/settings/user-settings) are stored in
+  `settings.toml`. A project uses these values unless it has an override.
+- [Project settings](/docs/zoo-design-studio/features/workspace/settings/this-project) are stored in
+  `project.toml`. Select **This project** and reset the field to the user preference to follow
+  future changes to your default.
 
-In the app, you switch between these groups using the tabs at the top of the Settings dialog:
-`User`, `This project`, `Keybindings`, and `Plugins`.
+A setting labeled **User only** or **Project only** has a single editing scope. In a read-only
+project, you can still change your user defaults.
 
-Some settings only appear at the user or project level, depending on their purpose.
+## Manage plugins
+
+Open **Core plugins** for bundled features or **Community plugins** for locally registered
+plugins. Turn a plugin on to see its settings page in the sidebar if it provides one. Turning
+the plugin off removes that page and its settings from search. The toggle stays on the
+management page so you can enable the plugin again.
+
+For example, turning off **Code editor** hides its preferences. **Autosave** stays available
+under **App** because it applies across editors.
