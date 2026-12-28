@@ -26,7 +26,8 @@ test('the documentation build rejects invalid metadata instead of omitting pages
   try {
     // Run the real build/config in isolation without modifying source content or
     // the developer's generated output. Reuse the locked, installed dependencies.
-    for (const file of ['contentlayer.config.js', 'package.json']) {
+    mkdirSync(path.join(root, 'scripts'))
+    for (const file of ['contentlayer.config.js', 'package.json', 'scripts/build.mjs']) {
       copyFileSync(path.join(repositoryRoot, file), path.join(root, file))
     }
     symlinkSync(path.join(repositoryRoot, 'node_modules'), path.join(root, 'node_modules'), 'dir')
@@ -52,6 +53,32 @@ test('the documentation build rejects invalid metadata instead of omitting pages
       const posts = JSON.parse(readFileSync(path.join(root, '.contentlayer/generated/BlogPost/_index.json'), 'utf8'))
       assert.equal(posts.length, 1)
       assert.equal(posts[0].slug, 'bens-build-logs-single-engine-aircraft')
+    })
+
+    await t.test('incoming manuals use React class names without editing examples or source files', () => {
+      const manual = path.join(root, 'content/pages/docs/cli/manual')
+      const alias = path.join(root, 'content/pages/docs/developer-tools')
+      mkdirSync(manual, { recursive: true })
+      mkdirSync(alias, { recursive: true })
+      symlinkSync('../cli', path.join(alias, 'cli'), 'dir')
+      const file = path.join(manual, 'zoo_example.md')
+      const source = [
+        '---', 'title: Example', 'excerpt: CLI manual', '---',
+        '<dl class="flags"><dt class="option">Name</dt></dl>',
+        '', '`<div class="inline" />`', '', '```html', '<dl class="flags">', '```',
+        '', '<model-viewer class="example" />', '',
+      ].join('\n')
+      writeFileSync(file, source)
+      const result = build(validPost)
+      assert.equal(result.status, 0, result.output)
+      const docs = JSON.parse(readFileSync(path.join(root, '.contentlayer/generated/Doc/_index.json'), 'utf8'))
+      assert.ok(docs.length > 0)
+      for (const doc of docs) assert.equal(doc.body.raw, docs[0].body.raw)
+      assert.match(docs[0].body.raw, /<dl className="flags"><dt className="option">/)
+      assert.match(docs[0].body.raw, /`<div class="inline" \/>`/)
+      assert.match(docs[0].body.raw, /```html\n<dl class="flags">/)
+      assert.match(docs[0].body.raw, /<model-viewer class="example" \/>/)
+      assert.equal(readFileSync(file, 'utf8'), source)
     })
 
     await t.test('an unclosed ogImage.url quote fails even after a successful cached build', () => {
