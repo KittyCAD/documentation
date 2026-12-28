@@ -32,6 +32,22 @@ Distance dimensions can be applied directly to a line to control its length, or 
 references to control their spacing. Double-click an existing distance, angle, radius, or diameter
 dimension label to edit its value.
 
+You can select sketch geometry before choosing Smart Dimension, or equip Smart Dimension first and
+then select the geometry. With the tool equipped, an unmodified line click starts a length dimension;
+clicking an arc creates a radius dimension, and clicking a circle creates a diameter dimension.
+To select a line as the first of two references, hold Shift while clicking it, then click the second
+reference.
+
+Shift-click a selected reference again to remove it while Smart Dimension stays equipped. Removing
+one of two references cancels the dimension preview and keeps the other selected, ready for a
+replacement.
+
+When the requested dimension already exists, Smart Dimension highlights it quietly while hovering.
+A warning appears only when clicking to place that duplicate, and no additional copy is added.
+Different angle sectors for the same two lines count as one angle
+dimension. Radius and diameter dimensions on the same arc or circle also count as the same size
+dimension. Edit the existing label to change its value.
+
 If a sketch becomes over-constrained, Zoo Design Studio highlights the conflicting sketch geometry
 or dimension in red. Remove or edit one of the competing dimensions or constraints to loosen the
 sketch until it can solve again.
