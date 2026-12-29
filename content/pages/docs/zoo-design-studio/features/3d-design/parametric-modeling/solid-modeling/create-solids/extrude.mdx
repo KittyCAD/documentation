@@ -59,6 +59,28 @@ Instead of specifying a fixed distance, select an existing face as the endpoint.
     maxHeightPx={340}
 />
 
+## Through All
+
+Enable **Through all** to calculate the extrusion distance from the bounds of all existing KCL
+solid bodies. The extent adapts when bodies change size or move. It follows the ordinary
+extrusion direction, which defaults to the positive sketch normal for sketches on planes or
+faces. Enable **Symmetric** to extend through bodies on both sides of the sketch plane.
+Camera framing does not affect the extent.
+
+Through all preserves the chosen **Method**: `NEW` creates a separate body, while `MERGE`
+uses the normal extrusion merge behavior. To make a cut, create a tool body and then use a
+separate Boolean subtraction:
+
+```kcl
+tool = extrude(profile, throughAll = true, method = NEW, symmetric = true)
+result = subtract(targetBodies, tools = tool)
+```
+
+At least one existing KCL solid body is required to determine the extent. Through all cannot
+be combined with a length, target reference, or bidirectional length. Other extrusion options
+retain their normal behavior. Foreign CAD/mesh reference assets and bodies created later in
+the program are outside the extent calculation's scope.
+
 ## Symmetric
 Enable this to extrude equally in both directions from the sketch plane. The total length gets split evenly: half goes forward, half goes backward. This keeps your feature centered on the sketch plane, which is useful when the sketch represents a critical centerline or datum.
 
@@ -201,12 +223,17 @@ Choose whether to create a `solid body` (watertight volume) or a `surface body` 
 `sketches`: The selected sketch profile or profiles. In the UI, select filled regions for solid
 extrudes, not the boundary segments.
 
-`length`: A fixed extrusion distance. Cannot be used at the same time as `to`.
+`length`: A fixed extrusion distance. Cannot be used at the same time as `to` or `throughAll = true`.
 
 `to`: A point, axis, plane, edge, face, sketch, solid, or tagged reference to extrude until. Cannot
 be used with `length` or `twistAngle`.
 
-`symmetric`: Splits the extrusion equally to both sides of the sketch plane.
+`throughAll`: Calculates the extrusion extent from all existing KCL solid bodies, including
+from a standalone plane. Recalculates when bodies move or change. The selected `method` keeps
+its normal behavior; subtraction is a separate operation.
+
+`symmetric`: Splits the extrusion equally to both sides of the sketch plane. With `throughAll = true`,
+extends through the existing solid bodies in both directions.
 
 `direction`: Overrides the sketch plane normal. Accepts a 3D vector, sketch segment, body edge,
 tagged edge, or queried edge.
