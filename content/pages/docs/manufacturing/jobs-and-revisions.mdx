@@ -1,11 +1,12 @@
 ---
 title: Managing jobs and revisions
-excerpt: Find a Zoo Manufacturing job, change individual parts or drawings, and check which saved versions are included.
+excerpt: Find a Zoo Manufacturing job, review a quote, pay on the website, or revise individual parts and drawings.
 sidebarPosition: 3
 ---
 
 You can find all of your manufacturing jobs on the [Manufacturing dashboard](https://zoo.dev/account/manufacturing).
 Make sure you're signed in with the same account you used to request your quote.
+From the job details in Zoo Design Studio, select **View job in Zoo Manufacturing** to open that job on the dashboard.
 
 If your design changes after you've submitted a job, you can revise it without starting over.
 You only need to replace the parts that have changed.
@@ -19,14 +20,26 @@ Uploading the files as a new job would give you a separate request.
 
 ## Review a quote in Zoo Design Studio
 
-In **Manufacturing**, expand the job and select **View quote**.
-You can also select **View quote** from **View Job Details**.
-Check which parts are included, the delivery estimate, and the total.
+- **In Zoo Design Studio:** Expand the job in **Manufacturing** and select **View quote** there or from **View Job Details**.
+  Choose **Review and pay on website** to continue.
+- **On the website:** Open the [Manufacturing dashboard](https://zoo.dev/account/manufacturing) and select **View quote** for your job.
 
-To place an order, choose **Review and pay on website**.
-On the website, use the personal account or organization that owns the job to review its current quote.
-Select **Review Payment**, check the amount and payment method, then select **Accept quote and pay**.
-If a payment is already underway, use **Continue payment on website** to check its status or verify your card.
+Use the personal account or organization that owns the job.
+Check the parts, delivery estimate, and total.
+You need a valid default card only if the amount due is greater than $0.
+
+- If the card is missing or expired, select **Change or add a card** to set the default card in **Billing → Payment Methods**.
+  You can do this for your personal account or as an organization admin.
+- If you're an organization member without billing access, ask an admin to update the default card.
+- After the update, return to the quote and select **Refresh payment method**.
+
+Select **Review Payment** and check the amount due and any card shown.
+When you're ready, select **Accept quote and pay**.
+If you owe a balance, Zoo charges the default card immediately.
+If the amount due is $0, the same button confirms the quote without a charge.
+**Accepting the quote locks the files and specifications for this revision.**
+
+If a payment is already underway, use **Continue payment on website** in Studio to check its status or verify your card.
 If you leave the quote open, Studio refreshes it when you return.
 Refresh pauses while you confirm or complete a cancellation.
 
@@ -37,7 +50,6 @@ You can still decline an expired quote when the job is waiting for your decision
 ## Revising a job from the web portal
 
 1. Open the current job on the [Manufacturing dashboard](https://zoo.dev/account/manufacturing) and select **Edit job** if available.
-   Once you accept a quote, the files and specifications are locked.
    If editing is unavailable, [contact support](https://zoo.dev/contact?type=support).
 2. Replace only the models that changed.
    In a multi-part job, if you keep a PDF when replacing its model, check that it still matches and select the confirmation checkbox.
@@ -58,8 +70,9 @@ The viewer shows your working design, which may differ from the submitted model.
 Saving your project doesn't change a submitted job.
 A revision starts with the models and drawings you last submitted and keeps the existing shipping details.
 
-1. Select **Revise job** and expand the part you want to change in **Parts**.
-2. Choose what to update:
+1. Select **Revise job**.
+   If you see **Open linked project**, select it to access the job's models and drawings.
+2. In **Parts**, expand the part you want to change or choose **+ Add a Part** to [add another model](/docs/manufacturing/requesting-a-quote/zds#configure-a-part).
    - **Specifications only:** Edit the quantity, material, finish, or notes directly.
      If you see **Model has changed**, choose **Keep submitted version** to leave the model alone.
    - **A newer save of the same model:** Choose **Update model** when Zoo Design Studio flags the part.
@@ -67,9 +80,11 @@ A revision starts with the models and drawings you last submitted and keeps the 
      It doesn't tell you whether the shape changed.
    - **A replacement file:** Choose **Replace model**, select a saved KCL, STEP, or STP file from **Project Files**, then select **Use this model** to analyze it.
      You can switch formats, for example from `pin.kcl` to `pin.stp`.
-     The card keeps the quantity, material, finish, and notes.
-     Check any [model warnings](/docs/manufacturing/requesting-a-quote/zds#check-model-warnings) before continuing.
+     The card keeps the original quantity, material, finish, and notes.
+     Check those details and any [model warnings](/docs/manufacturing/requesting-a-quote/zds#check-model-warnings) before continuing.
      Choose **Cancel** to keep the original model and continue editing the revision.
+   - **Remove a part:** If the job has more than one part, select the trash icon (**Remove from this job**) next to the filename.
+     If you add the model again, check its quantity, material, finish, and notes, and attach the matching drawing if needed.
 3. Check the drawings for each updated model.
    Choose **Keep** if the PDF still matches, **Replace** to select an updated PDF, or **Remove** if it no longer applies.
    Select **Update Part** to finish editing the card.

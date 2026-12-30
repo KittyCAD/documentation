@@ -35,8 +35,8 @@ For multiple copies, adjust **Quantity** on the same card.
   maxWidthPx={504}
 />
 
-**Ready** means the model has finished analysis. Zoo reviews the design for machinability after submission.
-Choose **Done** to add the part to your job. You'll complete **Shipping** and **Review** before submitting.
+When the card shows **Ready**, choose **Done** to add the part to your job.
+Zoo reviews the design for machinability after submission.
 
 ## Which cloud project will I use?
 
@@ -46,6 +46,7 @@ Choose **Done** to add the part to your job. You'll complete **Shipping** and **
 - **If you're working on your computer**, save your edits first.
   **Save and submit** copies all the saved files in your project to the cloud, including files you didn't select for your quote.
   Check the file count and destination before you confirm.
+  If you need to leave files out, create a separate project with just the models, KCL helpers, and drawings you want to share.
   Your local folder stays as it is and doesn't sync with the cloud copy.
 - **If you're using Personal Cloud on your own account**, save your changes and use the project you already have.
   You don't need another copy.
@@ -63,9 +64,9 @@ New quote requests go through **Parts → Shipping → Review**.
    If you fix and save the same file and it still shows **Invalid model**, select **Cancel** on that card, then **+ Add a Part** and select the file again.
    Canceling clears that card's entries.
    If the modeling engine is temporarily unavailable, select **Retry** when available to analyze the same file again.
-   Set the quantity, material, and finish.
+   Enter a positive whole number for **Quantity** and choose a material and finish.
    If you choose **Other** for material or finish, describe what you need in that part's **Notes**.
-   Attach any supporting PDFs to the part, then select **Done**.
+   Attach any supporting PDFs from the same project to the part, then select **Done**.
    For [threaded holes](/docs/manufacturing/preparing-parts#threaded-holes-and-drawings), include the thread callouts in the PDF.
    **Do not model the threads themselves.**
 
@@ -81,7 +82,7 @@ New quote requests go through **Parts → Shipping → Review**.
    Ask an organization admin to save it for future jobs.
    Select **Request expedited shipping** if needed.
    Select **Next** to check the address.
-   If Zoo Design Studio suggests a correction, compare the addresses and choose **Use suggested address** or **Edit address**.
+   If **Address Validation** appears, compare the addresses and choose **Use suggested address** or **Edit address**.
    If verification is unavailable, try again later.
 3. **Review:** Check the parts, drawings, and delivery details.
    To correct a part, select **Edit part details**, make your changes, then select **Update Part**.
@@ -133,11 +134,14 @@ You can still request a quote after checking them.
   Keep both cards only if you want each file quoted as a separate part.
 
 **Invalid model** blocks submission.
-If Zoo Design Studio confirms multiple solids, choose a file with just one solid or export each part separately.
+If your model contains only surfaces, choose a model with one solid body.
+If it contains multiple solids, select a single part or export each part separately.
+If Zoo Design Studio reports an incomplete STEP file, export it again and add the complete file to the project.
 For [multiple solid bodies in KCL](/docs/manufacturing/preparing-parts#fix-multiple-solid-bodies-in-a-kcl-file), **Ask Zookeeper for help** requests a plan without editing files or submitting a job.
 
 ## Return to an unfinished request
 
+If you open multiple **Manufacturing** panes in the same session, they share one draft.
 Select **All jobs** to leave a quote or revision in progress.
 Switching projects also returns you to the jobs list.
 Select **Resume draft** to reopen the original project and continue where you left off.
