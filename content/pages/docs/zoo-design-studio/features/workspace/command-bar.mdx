@@ -295,10 +295,17 @@ beside the model. The toolbar and Command Bar open the same dialog.
   Switching selection fields keeps the geometry already chosen for the other fields.
 - When creating an operation, use the trash icon beside a selection to remove it.
 - Edit parameter fields directly. Leave an optional field blank to use its default behavior.
+- Select **KCL** beside a Boolean, color, **Body type**, or Extrude **Method** field to enter an
+  expression. For example, set **Symmetric** to a Boolean variable, or check **Create new variable**
+  to save a new one.
+- Enter vector coordinates separately, or choose **Use KCL expression** to enter a vector variable or formula.
+- For an angle without a unit, Zoo writes the file's default angle unit into KCL.
 - Expand **Advanced** for additional options when the command provides them.
 - Click **?** beside an argument to open its documentation.
 - Drag the dialog by its header if it covers geometry you need to select.
 - Use Bodies or the Feature Tree to show or hide geometry as needed while the dialog is open.
+- Select **Preview code** to see the proposed KCL changes in the Text Editor. The preview updates
+  as you edit. **Back to code** hides the preview and keeps the dialog open.
 - Click **Submit** to apply the operation, or **Cancel** or Esc to discard the draft.
 - If a validation error appears at the bottom, correct the arguments and submit again. Your draft
   is preserved.
@@ -307,7 +314,9 @@ Double-click a supported operation in the Feature Tree to reopen its dialog. Exi
 selections are read-only during an edit. Change those references in KCL when needed, or delete the
 operation and recreate it.
 
-Commands such as settings, project management, Import, and Export continue to use palette prompts.
+Switching projects or entering a sketch discards an unfinished modeling dialog.
+
+Settings, project management, and Import use palette prompts.
 
 ### Recent Commands
 
