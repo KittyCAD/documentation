@@ -51,6 +51,8 @@ Trim is an interactive sketch-editing tool in Zoo Design Studio. The resulting s
 but the exact generated code depends on which segment pieces remain after the edit.
 
 ```kcl
+@settings(kclVersion = 3.0)
+
 profile = sketch(on = XY) {
   edge1 = line(start = [var 0mm, var 0mm], end = [var 20mm, var 0mm])
   edge2 = line(start = [var 20mm, var 0mm], end = [var 20mm, var 12mm])

@@ -157,6 +157,8 @@ result looks wrong.
 Zoo Design Studio writes KCL behind the scenes. Here’s an example of a solid sweep in KCL:
 
 ```kcl
+@settings(kclVersion = 3.0)
+
 profileSketch = sketch(on = XZ) {
     line4 = line(start = [var 15mm, var 30mm], end = [var -15mm, var 30mm])
     line5 = line(start = [var -15mm, var 30mm], end = [var -15mm, var -30mm])

@@ -62,6 +62,8 @@ For the full parameter reference, visit the solid modeling section.
 Zoo Design Studio writes KCL behind the scenes. A surface revolve is just a `revolve` call with `bodyType = SURFACE`, applied to a sketch segment or profile.
 
 ```kcl
+@settings(kclVersion = 3.0)
+
 mySketch = sketch(on = XZ) {
   arc(
     start = [var -8mm, var 6mm],

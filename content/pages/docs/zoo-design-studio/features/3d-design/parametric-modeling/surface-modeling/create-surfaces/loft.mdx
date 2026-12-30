@@ -69,6 +69,8 @@ For the full parameter reference, visit the solid modeling section.
 Zoo Design Studio writes KCL behind the scenes. A surface loft is just a `loft` call with `bodyType = SURFACE`, applied to multiple sketches.
 
 ```kcl
+@settings(kclVersion = 3.0)
+
 sketch1 = sketch(on = -XY) {
   arc(start = [var 2mm, var -7mm], end = [var 13mm, var -7mm], center = [var 7mm, var -6mm])
 }
