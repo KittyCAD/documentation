@@ -1,63 +1,112 @@
 ---
 title: Bill of Materials (Experimental)
-excerpt: Use the experimental Bill of Materials plugin to count imported parts and print the list or save it as a PDF.
+excerpt: Use the experimental Bill of Materials plugin to count parts in a KCL assembly and save the list as a PDF.
 sidebarPosition: 1
 ---
 
 > 🧪 **Experimental feature**
 >
-> Bill of Materials counts only the parts that the open KCL file imports directly. It doesn’t
-> expand nested subassemblies or combine counts across the project. Check the quantities
-> against your assembly before ordering parts.
+> Studio counts only parts the open KCL file imports directly. It doesn’t expand nested
+> subassemblies or combine counts across the project. Check quantities before ordering.
 
-The **Bill of Materials** (BOM) plugin shows how many pieces you need of each part.
-You can print the list or save it as a PDF.
+This bench roller takes **six pieces** to build. Its **Bill of Materials** (BOM) lists
+**five parts**. Can you spot the pair?
+
+<FramedImage
+  src="/documentation-assets/docs/zoo-design-studio/features/3d-design/assemblies/bill-of-materials/six-pieces.webp"
+  alt="Exploded view of a bench roller. An orange roller, a gold collar and a steel axle line up with two matching blue supports above a base plate."
+  aspect="1728 / 960"
+  zoom
+/>
+
+<details style={{ borderLeft: "2px solid #688ce3", padding: "6px 16px", margin: "18px 0 24px" }}>
+  <summary style={{ cursor: "pointer", fontWeight: 550 }}>Check your answer</summary>
+
+The two blue **support brackets** come from the same KCL file. They share one row with
+**Qty 2**. The base plate, roller, axle pin and spacer collar each have **Qty 1**.
+That adds up to **5 parts · 6 pieces**.
+
+<FramedImage
+  src="/documentation-assets/docs/zoo-design-studio/features/3d-design/assemblies/bill-of-materials/two-brackets.webp"
+  alt="Studio lists five parts. The highlighted Support bracket row has a quantity of 2 and the total is 6 pieces."
+  aspect="1050 / 782"
+  maxHeightPx={340}
+  zoom
+/>
+
+</details>
 
 ## Open the bill of materials
 
-The plugin is off by default.
-
-1. Open [Settings](/docs/zoo-design-studio/features/workspace/settings) → **Plugins** and turn on **Bill of Materials**.
+1. Open [Settings](/docs/zoo-design-studio/features/workspace/settings) → **Plugins** and turn on **Bill of Materials (BOM)**. It’s off by default.
 2. Open the KCL file that imports the parts, usually `main.kcl`.
-3. Open the menu beside an area’s name and choose **Bill of Materials**. To keep the model
-   visible, [change a different area](/docs/zoo-design-studio/features/workspace#change-an-area).
+3. Open the menu beside an [area’s name](/docs/zoo-design-studio/features/workspace#change-an-area) and choose **Bill of Materials (BOM)**. Pick an area beside **Modeling** to keep your design in view.
 
-## Read the quantities
+<FramedImage
+  src="/documentation-assets/docs/zoo-design-studio/features/3d-design/assemblies/bill-of-materials/area-picker.webp"
+  alt="Searching for Bill of in the area menu brings up Bill of Materials under Other."
+  aspect="506 / 246"
+  maxHeightPx={150}
+/>
 
-An assembly with one plate, four identical bolts and two identical brackets shows
-**3 parts · 7 pieces**. Each distinct part gets one row.
+You can search for `BOM` in both Settings and the area menu. The recording shows the
+earlier label, **Bill of Materials**.
 
-<table aria-label="Example bill of materials">
-  <thead>
-    <tr><th scope="col">Part</th><th scope="col">Qty</th></tr>
-  </thead>
-  <tbody>
-    <tr><td>Plate</td><td>1</td></tr>
-    <tr><td>Bolt</td><td>4</td></tr>
-    <tr><td>Bracket</td><td>2</td></tr>
-  </tbody>
-</table>
+## Add a spare bracket
 
-Clone a bracket in `main.kcl` and the bracket quantity changes to **3**. The total becomes
-**3 parts · 8 pieces**. For linear and circular patterns, the instance count includes the
-original part. A pattern of four bolts contributes four pieces.
+What happens to the parts list if you make a spare? Watch the **Support bracket** row
+when we clone one in `main.kcl`.
 
-[Watch a bracket clone update the BOM](https://github.com/user-attachments/assets/14fd4698-e497-41de-86cd-93214dc77fc2).
+<div className="mx-auto w-full max-w-[800px]">
+  <video
+    aria-label="Open the bill of materials, clone a support bracket and find Print BOM"
+    controls
+    playsInline
+    preload="metadata"
+    poster="/documentation-assets/docs/zoo-design-studio/features/3d-design/assemblies/bill-of-materials/clone-a-bracket.webp"
+    className="w-full"
+    width="1440"
+    height="1028"
+    style={{ height: "auto", aspectRatio: "1440 / 1028" }}
+  >
+    <source src="/documentation-assets/docs/zoo-design-studio/features/3d-design/assemblies/bill-of-materials/clone-a-bracket.mp4" type="video/mp4" />
+  </video>
+</div>
+
+In the video, `bracket` is the imported support. This line makes a copy and moves it
+beside the roller so you can see it.
+
+```kcl
+spare = clone(bracket) |> translate(x = -60mm)
+```
+
+**Qty** goes from **2** to **3**. The spare shares the same row, so the total becomes
+**5 parts · 7 pieces**.
+
+For linear and circular patterns, the count includes the original. A four-bolt pattern
+counts as four pieces.
+
+## Print or save a PDF
+
+Select **Print BOM** above the quantities. In the print dialog, choose a printer or
+**Save as PDF** if your system offers it.
+
+<FramedImage
+  src="/documentation-assets/docs/zoo-design-studio/features/3d-design/assemblies/bill-of-materials/print-bom.webp"
+  alt="Print BOM beside the file name in the upper-right corner of the Bill of Materials area."
+  aspect="1074 / 166"
+  maxHeightPx={90}
+  zoom
+/>
 
 ## If the list is empty or incomplete
 
 - **No imported parts** means the open file has no parts to list. If you opened
-  `bolt.kcl`, switch back to the assembly file that imports it.
-- **Partial BOM** means Studio could not identify every part or quantity. Unresolved
+  `support-bracket.kcl`, switch back to the assembly file that imports it.
+- **Partial BOM** means Studio couldn’t identify every part or quantity. Unresolved
   quantities appear as **Unknown**, and Studio leaves out the total.
-
-## Print or save a PDF
-
-Select **Print BOM**. In the print dialog, choose a printer or **Save as PDF** if your
-system offers it.
 
 ## Coming soon
 
-You’ll be able to select a row in the BOM to find the corresponding part in the 3D
-scene. We also plan to show part numbers, supplier part numbers and descriptions alongside
-quantities.
+You’ll be able to select a row to find the corresponding part in the 3D scene. We also
+plan to show part numbers, supplier part numbers and descriptions alongside quantities.
