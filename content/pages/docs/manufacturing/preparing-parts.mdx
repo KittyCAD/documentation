@@ -62,8 +62,9 @@ The answer determines which files to select:
 
 - **Different pieces:** Keep `main.kcl` as the assembly.
   If you don't already have individual files, put the code that builds each block in its own file, such as `base.kcl` and `cap.kcl`.
-  Import those models into `main.kcl` and position them there.
-  Keep dimensions they share in a helper file that both parts can import.
+  Put new part files and shared helpers next to `main.kcl` in the project root.
+  Keep shared dimensions in a helper file that both parts can import.
+  Import the part models into `main.kcl` and position them there.
 - **Identical copies:** Make a file that builds one copy.
   Select it once and set **Quantity** to the number you need.
 - **Only one piece:** Select the file that builds just that piece.
@@ -117,7 +118,7 @@ In **Manufacture**, select the file directly from **Project Files** when you add
 For example, if a supplier gives you a finished `pin.stp`, you can select it alongside `leaf.kcl` for the hinge.
 Set the pin quantity to **1** and the leaf quantity to **2**.
 
-Zoo Design Studio can't quote a KCL model that imports STEP geometry.
+Zoo Design Studio can't quote a KCL model that imports STEP or other non-KCL geometry, even through a helper file.
 For example, scaling an imported bracket in KCL leaves the dimensions in the original STEP unchanged.
 [Export the finished part as a new STEP file](/docs/zoo-design-studio/features/data-management/export), check its dimensions, then add that export to your project and select it.
 
