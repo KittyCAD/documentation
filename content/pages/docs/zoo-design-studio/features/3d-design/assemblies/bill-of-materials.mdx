@@ -1,0 +1,59 @@
+---
+title: Bill of Materials
+excerpt: Count imported parts in a KCL assembly and print the list or save it as a PDF.
+sidebarPosition: 1
+---
+
+The **Bill of Materials** (BOM) plugin lists each imported part and how many pieces you need.
+This first version counts parts directly imported by the open KCL file. It doesn’t expand
+nested subassemblies or combine counts across the project.
+
+## Open the bill of materials
+
+The plugin is off by default.
+
+1. Open [Settings](/docs/zoo-design-studio/features/workspace/settings) → **Plugins** and turn on **Bill of Materials**.
+2. Open the KCL file that imports the parts, usually `main.kcl`.
+3. Open the menu beside an area’s name and choose **Bill of Materials**. To keep the model
+   visible, [change a different area](/docs/zoo-design-studio/features/workspace#change-an-area).
+
+## Read the quantities
+
+An assembly with one plate, four identical bolts and two identical brackets shows
+**3 parts · 7 pieces**. Each distinct part gets one row.
+
+<table aria-label="Example bill of materials">
+  <thead>
+    <tr><th scope="col">Part</th><th scope="col">Qty</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Plate</td><td>1</td></tr>
+    <tr><td>Bolt</td><td>4</td></tr>
+    <tr><td>Bracket</td><td>2</td></tr>
+  </tbody>
+</table>
+
+Clone a bracket in `main.kcl` and the bracket quantity changes to **3**. The total becomes
+**3 parts · 8 pieces**. For linear and circular patterns, the instance count includes the
+original part. A pattern of four bolts contributes four pieces.
+
+[Watch a bracket clone update the BOM](https://github.com/user-attachments/assets/14fd4698-e497-41de-86cd-93214dc77fc2).
+
+## If the list is empty or incomplete
+
+- **No imported parts** means the open file has no parts to list. If you opened
+  `bolt.kcl`, switch back to the assembly file that imports it.
+- **Partial BOM** means Studio could not identify every part or quantity. Unresolved
+  quantities appear as **Unknown**, and Studio leaves out the total. Check the assembly
+  before using the list to order parts.
+
+## Print or save a PDF
+
+Select **Print BOM**. In the print dialog, choose a printer or **Save as PDF** if your
+system offers it.
+
+## Coming soon
+
+You’ll be able to select a row in the BOM to find the corresponding part in the 3D
+scene. We also plan to show part numbers, supplier part numbers and descriptions alongside
+quantities.
