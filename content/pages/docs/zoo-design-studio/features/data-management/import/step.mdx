@@ -1,6 +1,6 @@
 ---
 title: STEP Import (Experimental)
-excerpt: Experimental support for importing STEP and STP files into Zoo Design Studio.
+excerpt: Import STEP geometry as a read-only reference or ask Zookeeper to rebuild it as editable KCL.
 sidebarPosition: 0
 ---
 
@@ -12,6 +12,9 @@ sidebarPosition: 0
 STEP import brings precise CAD geometry from other systems into Zoo Design Studio. Use it for
 supplier parts, mechanical assemblies, visual reference geometry, and CAD interchange with tools such
 as SolidWorks, CATIA, NX, Creo, Inventor, Fusion 360, and Onshape.
+
+Need to change a dimension such as the spacing between holes? You can
+[convert a STEP file to KCL](#convert-a-step-file-to-kcl) without importing it first.
 
 In **Design**, select a `.step` or `.stp` file in **Project Files** to see a read-only preview in **Modeling**.
 The preview opens in the same workspace and leaves your layout, the STEP file, and your KCL code unchanged.
@@ -118,9 +121,40 @@ Imported STEP geometry:
   This flange was scaled by 1.5 and rotated 30 degrees. The source file stays unchanged.
 </div>
 
-If you need parametric edits or modeling operations that interact with other geometry, recreate the
-feature natively in KCL and use the imported STEP file as a visual reference while rebuilding the
-part.
+## Convert a STEP file to KCL
+
+**Import in current file** references the read-only geometry. You can use it as a guide to
+rebuild the part yourself, or choose **Convert to KCL** to have
+[Zookeeper](/docs/zoo-design-studio/zookeeper#rebuild-a-step-part) reconstruct it as editable,
+parametric KCL. The original STEP file stays unchanged.
+
+Sign in with a **Pro**, **Team**, **Enterprise**, or **Enterprise Free** plan. On **Free**,
+select **View plans** to see upgrade options. Each conversion uses Zookeeper reasoning time.
+
+1. For a new project, start on **Home**. To use an existing project, open one you can edit.
+2. In the browser or desktop app, select [**Commands**](/docs/zoo-design-studio/features/workspace/command-bar)
+   and search for **Convert to KCL**. On desktop, you can also choose **File → Convert to KCL**.
+3. Choose a `.step` or `.stp` file. Check the filename and select **Continue**.
+   **Cancel** closes the dialog without sending anything to Zookeeper.
+4. If you started on Home, confirm or change the suggested title in **Create project**.
+   For `flange.step`, the default title is `flange`. An open project skips this step.
+
+Zoo Design Studio starts a new Zookeeper chat in the chosen project and sends the STEP file
+and a reconstruction prompt automatically.
+
+<FramedImage
+  src="/documentation-assets/docs/zoo-design-studio/features/data-management/import/step/convert-to-kcl.webp"
+  alt="Convert to KCL confirmation for flange.step with the reasoning time notice and Cancel and Continue buttons"
+  aspect="896 / 456"
+  maxWidthPx={448}
+/>
+
+**Don't show this message again** skips the usage warning for this account in the current
+browser or desktop app. Conversions still use reasoning time.
+
+You can also choose **Convert to KCL** from the project menu or by right-clicking a project
+on Home. To skip the file picker, right-click a STEP file in **Project Files** and choose
+**Convert to KCL**.
 
 ## Units and scale
 

@@ -281,6 +281,29 @@ which rotor features to replace and which finish to apply to the caliper.
   maxWidthPx={360}
 />
 
+## Rebuild a STEP part
+
+Open **Commands** and search for **Convert to KCL**. Choose a `.step` or `.stp` file.
+After you confirm, Zookeeper starts a new chat and uses reasoning time under your plan
+to rebuild the part as editable KCL.
+See [plan eligibility and project options](/docs/zoo-design-studio/features/data-management/import/step#convert-a-step-file-to-kcl).
+
+<FramedImage
+  src="/documentation-assets/docs/zoo-design-studio/zookeeper/convert-to-kcl-command.webp"
+  alt="Convert to KCL in the Command Bar search results"
+  aspect="1152 / 222"
+  maxWidthPx={576}
+/>
+
+Zookeeper infers features and dimensions from the geometry. The result can miss details,
+so compare it with the original before editing. For example, the
+[sample flange](/documentation-assets/docs/zoo-design-studio/features/data-management/import/step/flange.step)
+has two 5 mm holes spaced 40 mm apart, center to center. Check both holes, then try a follow-up
+in the same chat.
+
+> Make the hole spacing a named parameter and set it to 36 mm. Keep the pair centered and
+> both hole diameters at 5 mm.
+
 ## Selection awareness
 
 In the example below, we select one edge of a mounting plate. Check that Zookeeper shows one
