@@ -1,12 +1,17 @@
 ---
-title: Bill of Materials
-excerpt: Count imported parts in a KCL assembly and print the list or save it as a PDF.
+title: Bill of Materials (Experimental)
+excerpt: Use the experimental Bill of Materials plugin to count imported parts and print the list or save it as a PDF.
 sidebarPosition: 1
 ---
 
-The **Bill of Materials** (BOM) plugin lists each imported part and how many pieces you need.
-This first version counts parts directly imported by the open KCL file. It doesn’t expand
-nested subassemblies or combine counts across the project.
+> 🧪 **Experimental feature**
+>
+> Bill of Materials counts only the parts that the open KCL file imports directly. It doesn’t
+> expand nested subassemblies or combine counts across the project. Check the quantities
+> against your assembly before ordering parts.
+
+The **Bill of Materials** (BOM) plugin shows how many pieces you need of each part.
+You can print the list or save it as a PDF.
 
 ## Open the bill of materials
 
@@ -44,8 +49,7 @@ original part. A pattern of four bolts contributes four pieces.
 - **No imported parts** means the open file has no parts to list. If you opened
   `bolt.kcl`, switch back to the assembly file that imports it.
 - **Partial BOM** means Studio could not identify every part or quantity. Unresolved
-  quantities appear as **Unknown**, and Studio leaves out the total. Check the assembly
-  before using the list to order parts.
+  quantities appear as **Unknown**, and Studio leaves out the total.
 
 ## Print or save a PDF
 
