@@ -6,14 +6,15 @@ sidebarPosition: 1
 
 Export workflows send design data from Zoo Design Studio to external CAD systems, manufacturing equipment, visualization tools, and collaboration platforms. Zoo supports industry-standard export formats ensuring compatibility with downstream processes.
 
-<FramedImage
-  src="/documentation-assets/docs/zoo-design-studio/features/data-management/export/model-formats.webp"
-  alt="Export 3D model with the Type menu open and glTF, OBJ, STL, STEP, PLY, and 3DM listed"
-  aspect="1149 / 861"
-  maxWidthPx={496}
-/>
+Open the project menu and choose **Export 3D model**. Pick a **Format** in the dialog,
+adjust the options for that format, then select **Submit**.
 
-Open **Export 3D model** and choose a file format under **Type**.
+<FramedImage
+  src="/documentation-assets/docs/zoo-design-studio/features/data-management/export/model-formats.png"
+  alt="Export 3D model dialog with STEP, AP242, Z+ and Millimeters selected"
+  aspect="640 / 780"
+  maxWidthPx={320}
+/>
 
 To save a PNG of the current viewport instead of exporting model geometry, use
 [Capture Screenshot](/docs/zoo-design-studio/features/data-management/export/capture-screenshot).
@@ -109,8 +110,9 @@ create a project in a library from the exported ZIP.
 
 ## Export Options
 
-### Type
-Which file format to export:
+### Format
+Choose a format for the exported model.
+
 - **STEP** - CAD solid geometry (best for engineering)
 - **STL** - Mesh for 3D printing
 - **OBJ** - General mesh format
@@ -120,13 +122,14 @@ Which file format to export:
 
 ### STEP Schema
 
-When **Type** is **STEP**, choose **AP203 (edition 2)**, **AP214**, or **AP242** (default).
+When **Format** is **STEP**, choose **AP203 (edition 2)**, **AP214**, or **AP242** (default).
 Use the schema required by your receiving CAD software.
 
 ### Storage
 
 **Storage** controls how glTF, STL, and PLY files are encoded. The available encodings depend on
-the format.
+the format. For a single `.glb` file, choose **glTF** and **binary**. Switching formats and back
+restores your storage choice while the dialog is open.
 
 ### Up Axis
 
@@ -147,7 +150,7 @@ choose **Meters** to export a millimeter model in meters. The 3DM file records t
 3. **Select Export 3D model**
 4. **Choose file format** appropriate for downstream use
 5. **Set export options** for the chosen format
-6. **Confirm export**
+6. Select **Submit**
 7. **Save the file** in the desktop app or download it in the browser
 
 ### Multi-Body Export
