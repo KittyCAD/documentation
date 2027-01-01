@@ -27,6 +27,21 @@ source, keep [Text Editor](/docs/zoo-design-studio/features/workspace/code-edito
 
 [Watch the same edit in the Feature Tree and Text Editor](/docs/zoo-design-studio/features#edit-a-feature).
 
+## Edit one call to a custom function
+
+If two buildings use the same `highrise` function, you can change the floor count of just one building.
+
+1. Finish any active sketch. In the Feature Tree, double-click the **Function call** for the building
+   you want to change, or right-click it and choose **Edit**.
+2. Change `floorCount` from `20` to `25`. You can edit numbers, booleans and strings supplied in
+   the call. Keep quotes around strings.
+3. Select **Submit** to render the model or **Cancel** to leave the code unchanged.
+   **Undo** restores all the arguments you changed together. If automatic rendering is off,
+   select **Render code** after undoing the edit.
+
+Double-click the **Function definition** to open its KCL instead. Use the Text Editor to
+add omitted arguments or change geometry, arrays, objects and calls inside a function body.
+
 ## What You Can Do
 
 - Inspect ordered model history and grouped operations.
@@ -40,7 +55,7 @@ source, keep [Text Editor](/docs/zoo-design-studio/features/workspace/code-edito
 ## What You Cannot Do
 
 - Edit every operation from the tree. Some operation types are view-only or partially supported.
-- Edit user-defined function or module operations from the tree. Edit those in code instead.
+- Edit a function definition or a call in a different file from this tree. Open the source file to change it.
 - Rely on tree-based editing for every sketch-on-face or offset-plane workflow. Some of those still
   require scene-based editing.
 
